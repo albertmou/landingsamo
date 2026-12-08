@@ -41,7 +41,7 @@ export default function MenuDemoPage() {
     <div className="min-h-screen text-white font-inter">
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur px-6 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white">
-          <ArrowLeft className="h-4 w-4" /> Volver a Tkyo
+          <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
         <span className="font-mono text-xs text-[var(--accent)]">DEMO · menú digital</span>
       </header>
@@ -156,7 +156,7 @@ export default function MenuDemoPage() {
             </button>
           )}
           <p className="text-xs text-gray-500">
-            Demo de Tkyo con el menú real de Soda 506. En producción, el botón envía el pedido
+            Demo de Deep con el menú real de Soda 506. En producción, el botón envía el pedido
             directo al WhatsApp del negocio y el dueño actualiza precios desde un panel.
           </p>
         </aside>

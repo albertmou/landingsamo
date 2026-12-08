@@ -10,6 +10,7 @@ import {
   Brush,
   Gamepad2,
   Box,
+  Bug,
 } from "lucide-react";
 import Header from "./components/Header";
 import Banner from "./components/Banner";
@@ -24,7 +25,7 @@ const services = [
 ];
 
 const extras = [
-  { icon: Camera, text: "Fotografía de producto y de eventos. Próximamente, Tkyo F." },
+  { icon: Camera, text: "Fotografía de producto y de eventos. Próximamente, Deep F." },
   { icon: PartyPopper, text: "Eventos especiales, con todo organizado para que solo disfrutes." },
   { icon: GraduationCap, text: "Charlas y talleres para aprender el mundo digital sin tecnicismos." },
   { icon: Brush, text: "Arte, pintura y dibujo para guardar tus recuerdos de forma única." },
@@ -56,7 +57,7 @@ export default function WelcomePage() {
         {/* Intro */}
         <section className="text-center max-w-3xl mx-auto">
           <h2 className="font-mono text-3xl sm:text-4xl font-bold mb-6">
-            Bienvenidos a Tkyo
+            Bienvenidos a Deep
           </h2>
           <p className="text-gray-400 text-lg leading-relaxed">
             Somos un estudio pequeño que ayuda a emprendedores y negocios locales a dar el salto
@@ -107,6 +108,22 @@ export default function WelcomePage() {
                 <p className="text-sm text-gray-400">{text}</p>
               </div>
             ))}
+          </div>
+
+          {/* DeepBug */}
+          <div className="card mt-4 p-6 md:p-8 grid md:grid-cols-[auto_1fr] gap-6 items-center">
+            <div className="h-14 w-14 grid place-items-center rounded-xl border border-[var(--border)] bg-[var(--background)]">
+              <Bug className="h-7 w-7 text-[var(--accent)]" />
+            </div>
+            <div>
+              <p className="font-mono text-sm text-[var(--accent)] mb-1">$ deepbug --revisar</p>
+              <h3 className="font-mono font-bold text-xl mb-2">DeepBug</h3>
+              <p className="text-gray-400 max-w-3xl">
+                Revisamos a fondo tu sitio o aplicación: encontramos errores, fallas de seguridad
+                y lo que la hace lenta, y lo arreglamos. Te entregamos un informe claro de qué
+                cambiamos y por qué.
+              </p>
+            </div>
           </div>
         </section>
 

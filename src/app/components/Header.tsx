@@ -5,7 +5,7 @@ const Header = () => {
     <header className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur font-inter">
       <Link href="#" className="flex items-center gap-2 font-mono">
         <span className="text-[var(--accent)]">~/</span>
-        <span className="font-bold tracking-wide">tkyo</span>
+        <span className="font-bold tracking-wide">deep</span>
       </Link>
       <Link
         href="#contacto"

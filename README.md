@@ -1,6 +1,6 @@
-# Tkyo
+# Deep
 
-Sitio de Tkyo, estudio digital para emprendedores y negocios locales. Hecho con
+Sitio de Deep, estudio digital para emprendedores y negocios locales. Hecho con
 [Next.js](https://nextjs.org/) (App Router), React y Tailwind CSS.
 
 Incluye dos demos funcionales:
@@ -19,7 +19,7 @@ npm run lint
 
 ## Configuración
 
-- `NEXT_PUBLIC_SITE_URL`: URL pública del sitio (por ejemplo `https://tkyo.com`), usada
+- `NEXT_PUBLIC_SITE_URL`: URL pública del sitio (por ejemplo `https://tudominio.com`), usada
   en los metadatos, `sitemap.xml` y `robots.txt`. Se lee **durante el build** (las páginas
   son estáticas). En Vercel, si no se define, se usa el dominio de producción del proyecto.
 - El formulario de contacto envía a Formspree (`src/app/components/Footer.tsx`).
