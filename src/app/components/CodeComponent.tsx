@@ -20,7 +20,7 @@ const CodeComponent = () => {
           {"\n"}        trabajaremos mientras nos regales
           {"\n"}        tu confianza.
           {"\n"}
-          {"\n"}        ¿Por qué hablamos de Tkyo como si fuera alguien?
+          {"\n"}        ¿Por qué hablamos de Deep como si fuera alguien?
           {"\n"}
           {"\n"}        Porque queremos que sea más que un
           {"\n"}        nombre: una referencia de trabajo bien hecho.

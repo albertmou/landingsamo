@@ -49,7 +49,7 @@ export default function Footer() {
 
       <div className="mx-auto max-w-6xl mt-12 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-4">
         <span className="text-sm text-gray-400 font-mono">
-          © {new Date().getFullYear()} tkyo
+          © {new Date().getFullYear()} deep
         </span>
       </div>
     </footer>

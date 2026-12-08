@@ -13,7 +13,7 @@ type Entry = {
   date: string; // YYYY-MM-DD
 };
 
-const STORAGE_KEY = "tkyo-caja-demo";
+const STORAGE_KEY = "deep-caja-demo";
 // Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
 // adelantaba el día a partir de las 6 p. m.
 const today = () => {
@@ -108,7 +108,7 @@ export default function CajaDemoPage() {
     <div className="min-h-screen text-white font-inter">
       <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur px-6 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white">
-          <ArrowLeft className="h-4 w-4" /> Volver a Tkyo
+          <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
         <span className="font-mono text-xs text-[var(--accent)]">DEMO · control de caja</span>
       </header>
@@ -227,7 +227,7 @@ export default function CajaDemoPage() {
         </section>
 
         <p className="text-xs text-gray-500">
-          Demo de Tkyo. La versión para clientes suma usuarios, respaldo en la nube, categorías de
+          Demo de Deep. La versión para clientes suma usuarios, respaldo en la nube, categorías de
           gasto, reportes mensuales y cierre de caja.
         </p>
       </main>

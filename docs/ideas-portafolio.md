@@ -1,4 +1,4 @@
-# Ideas para ampliar el portafolio de Tkyo
+# Ideas para ampliar el portafolio de Deep
 
 Criterio: proyectos pequeños, que se construyen en 1 a 2 semanas, que reutilizan
 lo que ya existe y que un negocio local entiende de inmediato. Cada uno sirve
@@ -33,4 +33,4 @@ como demo publicada y también como oferta de servicio.
 - Terminar Hex App (el home hoy dice "ahorita lo hago") antes de promoverla.
 - Agregar capturas de pantalla de cada proyecto a las tarjetas.
 - Pedir permiso a Soda 506 para citarlos como cliente.
-- Considerar registrar el dominio propio de Tkyo y migrar desde `homesamod.vercel.app`.
+- Considerar registrar el dominio propio de Deep y migrar desde `homesamod.vercel.app`.

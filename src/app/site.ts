@@ -8,7 +8,7 @@ export const siteUrl = (() => {
   return "http://localhost:3000";
 })();
 
-export const siteName = "Tkyo";
+export const siteName = "Deep";
 export const siteDescription =
   "Estudio digital para emprendedores y negocios locales: diseño gráfico, diseño web, desarrollo de software y marketing.";
 
