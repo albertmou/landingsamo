@@ -23,3 +23,10 @@ npm run lint
   en los metadatos, `sitemap.xml` y `robots.txt`. Se lee **durante el build** (las páginas
   son estáticas). En Vercel, si no se define, se usa el dominio de producción del proyecto.
 - El formulario de contacto envía a Formspree (`src/app/components/Footer.tsx`).
+
+## Diseño
+
+El sistema de diseño viene de DeepBug, la revista tech de Deep: fondo casi negro, Fraunces
+para títulos, Space Grotesk para texto, Space Mono para código y una retícula de circuito
+de fondo. Hay un solo acento, el azul petróleo de marca (`--bug`, `#2a5a7a`), y su versión
+clara (`--bug-light`) para texto sobre negro. Los tokens están en `src/app/globals.css`.

@@ -10,13 +10,13 @@ const Portafolio = () => {
 
       {/* Trabajo con clientes */}
       <div className="mb-12">
-        <h3 className="font-mono text-lg font-bold">{soda506.name}</h3>
-        <p className="text-gray-400 mt-1 mb-4 max-w-2xl">{soda506.blurb}</p>
+        <h3 className="font-display text-[28px] leading-tight">{soda506.name}</h3>
+        <p className="text-[var(--paper-dim)] mt-1 mb-4 max-w-2xl">{soda506.blurb}</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {soda506.images.map((img) => (
             <div
               key={img.src}
-              className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[var(--border)]"
+              className="relative aspect-[4/5] rounded-[3px] overflow-hidden border border-[var(--line)]"
             >
               <Image
                 src={img.src}
@@ -31,25 +31,25 @@ const Portafolio = () => {
       </div>
 
       {/* Desarrollo */}
-      <h3 className="font-mono text-lg font-bold mb-4">Herramientas para tu negocio</h3>
+      <h3 className="font-display text-[28px] leading-tight mb-4">Herramientas para tu negocio</h3>
       <div className="grid md:grid-cols-2 gap-4">
         {projects.map((p) => (
           <article key={p.name} className="card p-6 flex flex-col gap-4">
             <div className="flex items-start justify-between gap-4">
-              <h4 className="font-bold text-lg">{p.name}</h4>
-              <span className="shrink-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs text-gray-400">
+              <h4 className="font-display text-[24px] leading-tight">{p.name}</h4>
+              <span className="shrink-0 rounded-[3px] border border-[var(--line)] px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-[var(--paper-dim)]">
                 {p.status}
               </span>
             </div>
-            <p className="text-xs uppercase tracking-wide text-gray-500">
-              Problema: <span className="normal-case tracking-normal text-gray-400">{p.problem}</span>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--accent-text)]">
+              Problema: <span className="normal-case tracking-normal text-[13px] text-[var(--paper-dim)]">{p.problem}</span>
             </p>
-            <p className="text-sm text-gray-300 leading-relaxed">{p.blurb}</p>
+            <p className="text-sm text-[var(--paper)] leading-relaxed">{p.blurb}</p>
             <ul className="flex flex-wrap gap-2">
               {p.stack.map((s) => (
                 <li
                   key={s}
-                  className="font-mono text-xs px-2 py-1 rounded bg-[var(--background)] text-[var(--accent)]"
+                  className="font-mono text-xs px-2 py-1 rounded-[3px] border border-[var(--line)] text-[var(--paper-dim)]"
                 >
                   {s}
                 </li>
@@ -60,7 +60,7 @@ const Portafolio = () => {
                 (p.demo.startsWith("/") ? (
                   <Link
                     href={p.demo}
-                    className="inline-flex items-center gap-1 hover:text-[var(--accent)]"
+                    className="inline-flex items-center gap-1 hover:text-[var(--accent-text)]"
                   >
                     Probar demo <ArrowUpRight className="h-4 w-4" />
                   </Link>
@@ -69,7 +69,7 @@ const Portafolio = () => {
                     href={p.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[var(--accent)]"
+                    className="inline-flex items-center gap-1 hover:text-[var(--accent-text)]"
                   >
                     Ver sitio <ArrowUpRight className="h-4 w-4" />
                   </a>
@@ -79,7 +79,7 @@ const Portafolio = () => {
                   href={p.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-gray-400 hover:text-[var(--accent)]"
+                  className="inline-flex items-center gap-1 text-[var(--paper-dim)] hover:text-[var(--accent-text)]"
                 >
                   <Github className="h-4 w-4" /> Código
                 </a>

@@ -1,17 +1,17 @@
 const CodeComponent = () => {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[#0f0f15] overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)]">
-        <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
-        <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
-        <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
-        <span className="ml-3 font-mono text-xs text-gray-500">saludos.tsx</span>
+    <div className="rounded-[3px] border border-[var(--line)] bg-[var(--ink-soft)] overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--line)]">
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--line)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--line)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[var(--bug)]" />
+        <span className="ml-3 font-mono text-xs text-[var(--paper-dim)]">saludos.tsx</span>
       </div>
-      <pre className="p-6 font-mono text-sm overflow-x-auto text-white">
+      <pre className="p-6 font-mono text-[13px] leading-relaxed overflow-x-auto text-[var(--paper-dim)]">
         <code>
-          <span className="text-[#C586C0]">const</span>{" "}
-          <span className="text-[#DCDCAA]">Saludos</span> = () =&gt; {"{"}
-          {"\n"}  <span className="text-[#C586C0]">return</span> (
+          <span className="text-[var(--accent-text)]">const</span>{" "}
+          <span className="text-[var(--paper)]">Saludos</span> = () =&gt; {"{"}
+          {"\n"}  <span className="text-[var(--accent-text)]">return</span> (
           {"\n"}    {"<>"}
           {"\n"}      {"<h2>"}Saludos a todos, {"</h2>"}
           {"\n"}      {"<p>"}
@@ -28,7 +28,7 @@ const CodeComponent = () => {
           {"\n"}        Nuestro lema:
           {"\n"}      {"</p>"}
           {"\n"}      {"<span>"}
-          {"\n"}        <span className="text-[var(--accent)]">Noblesse Oblige</span>
+          {"\n"}        <span className="text-[var(--accent-text)]">Noblesse Oblige</span>
           {"\n"}      {"</span>"}
           {"\n"}      Usa tus fortalezas, para ayudar a otros.
           {"\n"}    {"</>"}

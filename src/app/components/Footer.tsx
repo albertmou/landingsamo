@@ -2,12 +2,12 @@ export default function Footer() {
   return (
     <footer
       id="contacto"
-      className="w-full mt-20 border-t border-[var(--border)] bg-[var(--surface)] text-white py-16 px-6"
+      className="w-full mt-24 border-t border-[var(--line)] text-[var(--paper)] py-16"
     >
-      <div className="mx-auto max-w-6xl grid md:grid-cols-2 gap-12">
+      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12">
         <div>
           <h2 className="section-title">¡Hablemos!</h2>
-          <p className="text-gray-400 max-w-md">
+          <p className="text-[var(--paper-dim)] max-w-md">
             Cuéntanos tu idea y empecemos a construir juntos la identidad digital de tu negocio.
           </p>
         </div>
@@ -24,7 +24,7 @@ export default function Footer() {
               required
               autoComplete="email"
               placeholder="tu@correo.com"
-              className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
+              className="field p-4"
             />
             <label htmlFor="contacto-mensaje" className="sr-only">
               Tu mensaje
@@ -34,11 +34,11 @@ export default function Footer() {
               name="message"
               required
               rows={4}
-              className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
+              className="field p-4"
               placeholder="¿En qué podemos ayudarte?"
             />
             <button
-              className="p-4 bg-[var(--accent)] text-white font-semibold rounded-lg hover:brightness-110 transition-all"
+              className="btn btn-primary py-4 text-sm"
               type="submit"
             >
               Enviar mensaje
@@ -47,10 +47,12 @@ export default function Footer() {
         </form>
       </div>
 
-      <div className="mx-auto max-w-6xl mt-12 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="text-sm text-gray-400 font-mono">
-          © {new Date().getFullYear()} deep
-        </span>
+      <div className="mx-auto max-w-6xl px-6 mt-12">
+        <div className="pt-8 border-t border-[var(--line)] flex flex-col md:flex-row justify-between items-center gap-4">
+          <span className="text-[13px] text-[var(--paper-dim)]">
+            Deep · {new Date().getFullYear()}
+          </span>
+        </div>
       </div>
     </footer>
   );

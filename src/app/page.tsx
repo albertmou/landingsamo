@@ -49,17 +49,17 @@ const steps = [
 
 export default function WelcomePage() {
   return (
-    <div className="min-h-screen text-white font-inter">
+    <div className="min-h-screen text-[var(--paper)] font-body">
       <Header />
       <Banner />
 
       <main className="mx-auto max-w-6xl px-6 py-12 space-y-20">
         {/* Intro */}
         <section className="text-center max-w-3xl mx-auto">
-          <h2 className="font-mono text-3xl sm:text-4xl font-bold mb-6">
-            Bienvenidos a Deep
+          <h2 className="font-display font-light text-[clamp(36px,5vw,56px)] leading-none tracking-[-0.02em] mb-6">
+            Bienvenidos a <em className="font-normal">Deep</em>
           </h2>
-          <p className="text-gray-400 text-lg leading-relaxed">
+          <p className="text-[var(--paper-dim)] text-lg leading-relaxed">
             Somos un estudio pequeño que ayuda a emprendedores y negocios locales a dar el salto
             al mundo digital: diseño, desarrollo y estrategia, con trato cercano y sin
             complicaciones.
@@ -69,7 +69,7 @@ export default function WelcomePage() {
         {/* Código + imagen */}
         <section className="grid md:grid-cols-2 gap-8 items-start">
           <CodeComponent />
-          <div className="relative h-[420px] rounded-2xl overflow-hidden border border-[var(--border)]">
+          <div className="relative h-[420px] rounded-[3px] overflow-hidden border border-[var(--line)]">
             <Image
               src="/mainImages/Arte.jpeg"
               alt="Tubos de pintura al óleo sobre un cuaderno de dibujo"
@@ -86,8 +86,8 @@ export default function WelcomePage() {
           <div className="grid sm:grid-cols-2 gap-4">
             {purpose.map((p, i) => (
               <div key={p} className="card p-6 flex gap-4">
-                <span className="font-mono text-[var(--accent)] text-xl">0{i + 1}</span>
-                <p className="text-gray-300">{p}</p>
+                <span className="font-mono text-[var(--accent-text)]">0{i + 1}</span>
+                <p className="text-[var(--paper)]">{p}</p>
               </div>
             ))}
           </div>
@@ -96,32 +96,37 @@ export default function WelcomePage() {
         {/* Servicios */}
         <section>
           <h2 className="section-title">¿Qué hacemos?</h2>
-          <p className="text-gray-400 mb-6 max-w-2xl">
+          <p className="text-[var(--paper-dim)] mb-6 max-w-2xl">
             Nacimos para ayudar a quien lo necesite. Estos son los servicios con los que
             podemos acompañarte:
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--line)] border border-[var(--line)]">
             {services.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="card p-6">
-                <Icon className="h-7 w-7 text-[var(--accent)] mb-4" />
-                <h3 className="font-bold mb-2">{title}</h3>
-                <p className="text-sm text-gray-400">{text}</p>
+              <div
+                key={title}
+                className="bg-[var(--ink)] p-7 transition-colors duration-200 hover:bg-[var(--ink-soft)]"
+              >
+                <Icon className="h-6 w-6 text-[var(--accent-text)] mb-5" />
+                <h3 className="font-display text-[24px] leading-tight mb-2">{title}</h3>
+                <p className="text-sm text-[var(--paper-dim)]">{text}</p>
               </div>
             ))}
           </div>
 
           {/* DeepBug */}
-          <div className="card mt-4 p-6 md:p-8 grid md:grid-cols-[auto_1fr] gap-6 items-center">
-            <div className="h-14 w-14 grid place-items-center rounded-xl border border-[var(--border)] bg-[var(--background)]">
-              <Bug className="h-7 w-7 text-[var(--accent)]" />
+          <div className="card mt-6 p-7 md:p-10 grid md:grid-cols-[auto_1fr] gap-8 items-center">
+            <div className="font-display font-semibold text-[34px] leading-[0.82] tracking-[-0.02em]">
+              <span className="block">Deep</span>
+              <em className="block">Bug</em>
             </div>
             <div>
-              <p className="font-mono text-sm text-[var(--accent)] mb-1">$ deepbug --revisar</p>
-              <h3 className="font-mono font-bold text-xl mb-2">DeepBug</h3>
-              <p className="text-gray-400 max-w-3xl">
-                Revisamos a fondo tu sitio o aplicación: encontramos errores, fallas de seguridad
-                y lo que la hace lenta, y lo arreglamos. Te entregamos un informe claro de qué
-                cambiamos y por qué.
+              <p className="eyebrow mb-3 flex items-center gap-2">
+                <Bug className="h-4 w-4" /> Revista tech de Deep
+              </p>
+              <p className="text-[var(--paper-dim)] max-w-3xl">
+                Nuestra revista de tecnología en español: noticias y análisis de inteligencia
+                artificial, gaming y ciberseguridad, redactados y revisados a diario. También en
+                inglés y portugués.
               </p>
             </div>
           </div>
@@ -133,8 +138,8 @@ export default function WelcomePage() {
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {extras.map(({ icon: Icon, text }) => (
               <li key={text} className="card p-5 flex gap-4 items-start">
-                <Icon className="h-5 w-5 shrink-0 mt-0.5 text-[var(--accent)]" />
-                <span className="text-sm text-gray-300">{text}</span>
+                <Icon className="h-5 w-5 shrink-0 mt-0.5 text-[var(--accent-text)]" />
+                <span className="text-sm text-[var(--paper)]">{text}</span>
               </li>
             ))}
           </ul>
@@ -146,9 +151,9 @@ export default function WelcomePage() {
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {steps.map((step, i) => (
               <li key={step.title} className="card p-6">
-                <span className="font-mono text-[var(--accent)]">0{i + 1}</span>
-                <h3 className="font-bold mt-2 mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-400">{step.text}</p>
+                <span className="font-mono text-[var(--accent-text)]">0{i + 1}</span>
+                <h3 className="font-display text-[24px] leading-tight mt-2 mb-2">{step.title}</h3>
+                <p className="text-sm text-[var(--paper-dim)]">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -157,7 +162,7 @@ export default function WelcomePage() {
         {/* Equipo */}
         <section>
           <h2 className="section-title">Nuestro equipo</h2>
-          <p className="text-gray-400 mb-8">
+          <p className="text-[var(--paper-dim)] mb-8">
             Somos un equipo pequeño y vamos creciendo poco a poco. ¿Te gustaría sumarte o trabajar
             con nosotros?
           </p>
@@ -171,9 +176,9 @@ export default function WelcomePage() {
               />
             </div>
             <div className="p-6 flex flex-col justify-center">
-              <h3 className="font-mono font-bold text-xl">Christopher Monge</h3>
-              <p className="text-[var(--accent)] text-sm mb-3">Desarrollador y contador</p>
-              <p className="text-gray-400">
+              <h3 className="font-display text-[28px] leading-tight">Christopher Monge</h3>
+              <p className="eyebrow mt-1 mb-4">Desarrollador y contador</p>
+              <p className="text-[var(--paper-dim)]">
                 Desarrollo full stack con formación contable: leo un negocio como leo un código. Me gusta entender bien el problema de cada cliente y buscarle
                 una solución que funcione de verdad.
               </p>

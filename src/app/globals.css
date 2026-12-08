@@ -2,22 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   Deep — sistema de diseño
+   Tomado de DeepBug (revista hermana): negro editorial, serif
+   display de alto contraste (Fraunces), Space Grotesk para texto,
+   Space Mono para código y terminal, y la retícula de circuito
+   como firma. Un solo acento vivo: el azul petróleo de marca.
+   ============================================================ */
+
 :root {
-  --background: #0b0b0f;
-  --foreground: #171717;
-  --surface: #14141b;
-  --border: #26262f;
-  --accent: #ff4d6d;
-  --text: #f4f4f5;
+  --ink: #0a0a0b; /* fondo casi negro */
+  --ink-soft: #141416; /* superficies elevadas */
+  --paper: #f4f2ee; /* texto principal */
+  --paper-dim: #9a9a9f; /* texto secundario */
+  --line: #26262b; /* hairlines de circuito */
+  --bug: #2a5a7a; /* azul petróleo de marca: fondos, bordes, botones */
+  --bug-dim: #17303f;
+  --bug-light: #7fb0cf; /* el mismo azul, legible como texto sobre negro */
+  --green-light: #8fbf8c; /* solo para valores positivos en la demo de caja */
+
+  /* Alias que usan los componentes */
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --surface: var(--ink-soft);
+  --border: var(--line);
+  --text: var(--paper);
+  --accent: var(--bug);
+  --accent-text: var(--bug-light);
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.6;
+}
+
+/* El contenido va por encima del fondo de circuito */
+body > *:not(.bg-scene) {
+  position: relative;
+  z-index: 1;
 }
 
 textarea {
@@ -25,28 +54,127 @@ textarea {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--bug);
+  color: var(--paper);
 }
 
-/* custom styles */
+/* ---- Fondo con profundidad: retícula + nodos con paralaje
+   (BackgroundScene.tsx) y un brillo de acento que deriva solo ---- */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-layer {
+  position: absolute;
+  inset: -12% -12%;
+}
+.bg-grid {
+  opacity: 0.35;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 20%, transparent 75%);
+}
+.bg-nodes {
+  opacity: 0.4;
+  background-image: radial-gradient(rgba(154, 154, 159, 0.7) 1.4px, transparent 1.6px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 5%, #000 15%, transparent 70%);
+}
+.bg-glow {
+  top: 8%;
+  left: 60%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: var(--bug);
+  opacity: 0.07;
+  filter: blur(60px);
+  animation: bg-glow-drift 26s ease-in-out infinite alternate;
+}
+@keyframes bg-glow-drift {
+  from {
+    transform: translate(-10%, -6%) scale(1);
+  }
+  to {
+    transform: translate(-32%, 18%) scale(1.15);
+  }
+}
+
+/* ---- Componentes ---- */
 .card {
-  @apply rounded-2xl border;
-  background: var(--surface);
-  border-color: var(--border);
-  transition: border-color 0.2s, transform 0.2s;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--ink-soft);
+  transition: border-color 0.25s, background 0.25s;
+}
+.card:hover {
+  border-color: var(--bug);
 }
 
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bug-light);
 }
 
 .section-title {
-  @apply font-mono text-2xl font-bold mb-6 flex items-center gap-3;
+  @apply font-display mb-6;
+  font-weight: 300;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-.section-title::before {
-  content: "//";
-  color: var(--accent);
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  transition: all 0.2s;
+}
+.btn:hover {
+  border-color: var(--paper-dim);
+}
+.btn-primary {
+  background: var(--bug);
+  border-color: var(--bug);
+}
+.btn-primary:hover {
+  background: #336b90;
+  border-color: #336b90;
+}
+
+.field {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition: border-color 0.2s;
+}
+.field::placeholder {
+  color: var(--paper-dim);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--bug);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
 }
