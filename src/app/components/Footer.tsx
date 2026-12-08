@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { AtSign, FileCode } from "lucide-react";
-
 export default function Footer() {
   return (
     <footer
@@ -16,15 +13,26 @@ export default function Footer() {
         </div>
 
         <form action="https://formspree.io/f/xkndqpjd" method="post">
-          <div className="space-y-4 flex flex-col">
+          <div className="flex flex-col gap-4">
+            <label htmlFor="contacto-email" className="sr-only">
+              Tu correo
+            </label>
             <input
+              id="contacto-email"
               type="email"
               name="email"
+              required
+              autoComplete="email"
               placeholder="tu@correo.com"
               className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
             />
+            <label htmlFor="contacto-mensaje" className="sr-only">
+              Tu mensaje
+            </label>
             <textarea
+              id="contacto-mensaje"
               name="message"
+              required
               rows={4}
               className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
               placeholder="¿En qué podemos ayudarte?"
@@ -40,15 +48,9 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto max-w-6xl mt-12 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="text-sm text-gray-400 font-mono">© 2024 tkyo</span>
-        <div className="flex items-center gap-4">
-          <Link href="#" className="text-gray-400 hover:text-[var(--accent)]">
-            <FileCode className="h-5 w-5" />
-          </Link>
-          <Link href="#" className="text-gray-400 hover:text-[var(--accent)]">
-            <AtSign className="h-5 w-5" />
-          </Link>
-        </div>
+        <span className="text-sm text-gray-400 font-mono">
+          © {new Date().getFullYear()} tkyo
+        </span>
       </div>
     </footer>
   );
