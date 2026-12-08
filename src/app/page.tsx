@@ -69,7 +69,13 @@ export default function WelcomePage() {
         <section className="grid md:grid-cols-2 gap-8 items-start">
           <CodeComponent />
           <div className="relative h-[420px] rounded-2xl overflow-hidden border border-[var(--border)]">
-            <Image src="/mainImages/Arte.jpeg" alt="Arte" fill className="object-cover" />
+            <Image
+              src="/mainImages/Arte.jpeg"
+              alt="Tubos de pintura al óleo sobre un cuaderno de dibujo"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </section>
 

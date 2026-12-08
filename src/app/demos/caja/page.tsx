@@ -14,7 +14,13 @@ type Entry = {
 };
 
 const STORAGE_KEY = "tkyo-caja-demo";
-const today = () => new Date().toISOString().slice(0, 10);
+// Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
+// adelantaba el día a partir de las 6 p. m.
+const today = () => {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
 
 const sample = (): Entry[] => {
   const d = today();
@@ -35,6 +41,9 @@ export default function CajaDemoPage() {
   const [month, setMonth] = useState(today().slice(0, 7));
 
   useEffect(() => {
+    // La página se prerenderiza en el servidor, donde no existe localStorage:
+    // los datos solo se pueden leer después de montar en el navegador.
+    /* eslint-disable react-hooks/set-state-in-effect */
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       setEntries(raw ? JSON.parse(raw) : sample());
@@ -42,6 +51,7 @@ export default function CajaDemoPage() {
       setEntries(sample());
     }
     setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   useEffect(() => {
@@ -80,13 +90,18 @@ export default function CajaDemoPage() {
       "fecha,tipo,concepto,monto",
       ...monthEntries.map((e) => [e.date, e.type, escape(e.concept), e.amount].join(",")),
     ];
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    // El BOM (\uFEFF) hace que Excel lea el archivo como UTF-8 y muestre bien
+    // los acentos y el símbolo ₡.
+    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `caja-${month}.csv`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Revocar en el siguiente ciclo: hacerlo de inmediato puede cortar la descarga.
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   return (

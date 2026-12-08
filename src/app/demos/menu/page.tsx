@@ -32,7 +32,9 @@ export default function MenuDemoPage() {
     .filter(Boolean)
     .join("\n");
 
-  // Sin número: WhatsApp deja elegir el contacto. En producción se fija al número del negocio.
+  // Sin número a propósito: si se usara businessInfo.phone, cualquier visitante de la
+  // demo enviaría pedidos falsos al negocio real. WhatsApp deja elegir el contacto.
+  // En producción se fija al número del negocio: https://wa.me/506XXXXXXXX?text=...
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
   return (
@@ -135,17 +137,24 @@ export default function MenuDemoPage() {
             placeholder="Notas (salsa, sin ensalada, etc.)"
             className="w-full bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-3 rounded-lg text-sm"
           />
-          <a
-            href={count ? whatsappUrl : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!count}
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-lg p-3 font-semibold ${
-              count ? "bg-[#25d366] text-black hover:brightness-110" : "bg-[var(--border)] text-gray-500 pointer-events-none"
-            }`}
-          >
-            <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
-          </a>
+          {count ? (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg p-3 font-semibold bg-[#25d366] text-black hover:brightness-110"
+            >
+              <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg p-3 font-semibold bg-[var(--border)] text-gray-500 cursor-not-allowed"
+            >
+              <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
+            </button>
+          )}
           <p className="text-xs text-gray-500">
             Demo de Tkyo con el menú real de Soda 506. En producción, el botón envía el pedido
             directo al WhatsApp del negocio y el dueño actualiza precios desde un panel.
