@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/app/components/Footer";
+import { baseOpenGraph, siteDescription, siteName, siteUrl } from "./site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,8 +18,15 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tkyo",
-  description: "Agencia digital en busca de ayudar a los emprendedores",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s · ${siteName}` },
+  description: siteDescription,
+  openGraph: {
+    ...baseOpenGraph,
+    title: siteName,
+    description: siteDescription,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

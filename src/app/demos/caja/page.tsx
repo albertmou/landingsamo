@@ -90,13 +90,18 @@ export default function CajaDemoPage() {
       "fecha,tipo,concepto,monto",
       ...monthEntries.map((e) => [e.date, e.type, escape(e.concept), e.amount].join(",")),
     ];
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+    // El BOM (\uFEFF) hace que Excel lea el archivo como UTF-8 y muestre bien
+    // los acentos y el símbolo ₡.
+    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `caja-${month}.csv`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Revocar en el siguiente ciclo: hacerlo de inmediato puede cortar la descarga.
+    setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   return (

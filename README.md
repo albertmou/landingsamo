@@ -1,1 +1,25 @@
-This is a [Samo D Home](https://homesamod.vercel.app) page created with [`Next.js`](https://nextjs.org/).
+# Tkyo
+
+Sitio de Tkyo, estudio digital para emprendedores y negocios locales. Hecho con
+[Next.js](https://nextjs.org/) (App Router), React y Tailwind CSS.
+
+Incluye dos demos funcionales:
+
+- `/demos/menu`: menú digital con carrito y pedido por WhatsApp (menú real de Soda 506).
+- `/demos/caja`: control de ventas y gastos con utilidad, margen y exportación a CSV.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de producción
+npm run lint
+```
+
+## Configuración
+
+- `NEXT_PUBLIC_SITE_URL`: URL pública del sitio (por ejemplo `https://tkyo.com`), usada
+  en los metadatos, `sitemap.xml` y `robots.txt`. Se lee **durante el build** (las páginas
+  son estáticas). En Vercel, si no se define, se usa el dominio de producción del proyecto.
+- El formulario de contacto envía a Formspree (`src/app/components/Footer.tsx`).
