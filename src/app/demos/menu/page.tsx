@@ -38,23 +38,23 @@ export default function MenuDemoPage() {
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="min-h-screen text-white font-inter">
-      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white">
+    <div className="min-h-screen text-[var(--paper)] font-body">
+      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[rgba(10,10,11,0.8)] backdrop-blur px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--paper-dim)] hover:text-[var(--paper)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="font-mono text-xs text-[var(--accent)]">DEMO · menú digital</span>
+        <span className="eyebrow !tracking-[0.2em] !text-[11px]">Demo · menú digital</span>
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-10 grid lg:grid-cols-[1fr_340px] gap-10">
         <div>
-          <h1 className="font-mono text-4xl font-bold">{businessInfo.name}</h1>
-          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-400">
+          <h1 className="font-display font-light text-[clamp(40px,7vw,64px)] leading-none tracking-[-0.02em]">{businessInfo.name}</h1>
+          <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[var(--paper-dim)]">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[var(--accent)]" /> {businessInfo.place}
+              <MapPin className="h-4 w-4 text-[var(--accent-text)]" /> {businessInfo.place}
             </span>
             <span className="inline-flex items-center gap-2">
-              <Phone className="h-4 w-4 text-[var(--accent)]" /> {businessInfo.phone}
+              <Phone className="h-4 w-4 text-[var(--accent-text)]" /> {businessInfo.phone}
             </span>
             <span>{businessInfo.note}</span>
           </p>
@@ -67,11 +67,11 @@ export default function MenuDemoPage() {
                   {cat.items.map((item) => (
                     <li key={item.id} className="card p-4 flex items-center justify-between gap-4">
                       <div>
-                        <p className="font-semibold">{item.name}</p>
+                        <p className="font-medium">{item.name}</p>
                         {item.description && (
-                          <p className="text-sm text-gray-400">{item.description}</p>
+                          <p className="text-sm text-[var(--paper-dim)]">{item.description}</p>
                         )}
-                        <p className="mt-1 font-mono text-[var(--accent)]">
+                        <p className="mt-1 font-mono text-[var(--accent-text)]">
                           {formatColones(item.price)}
                         </p>
                       </div>
@@ -81,7 +81,7 @@ export default function MenuDemoPage() {
                             <button
                               aria-label={`Quitar ${item.name}`}
                               onClick={() => change(item.id, -1)}
-                              className="h-9 w-9 grid place-items-center rounded-full border border-[var(--border)] hover:border-[var(--accent)]"
+                              className="h-9 w-9 grid place-items-center rounded-full border border-[var(--line)] hover:border-[var(--bug)]"
                             >
                               <Minus className="h-4 w-4" />
                             </button>
@@ -91,7 +91,7 @@ export default function MenuDemoPage() {
                         <button
                           aria-label={`Agregar ${item.name}`}
                           onClick={() => change(item.id, 1)}
-                          className="h-9 w-9 grid place-items-center rounded-full bg-[var(--accent)] hover:brightness-110"
+                          className="h-9 w-9 grid place-items-center rounded-full bg-[var(--bug)] hover:bg-[#336b90]"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -105,9 +105,9 @@ export default function MenuDemoPage() {
         </div>
 
         <aside className="lg:sticky lg:top-24 h-fit card p-6 space-y-4">
-          <h2 className="font-mono font-bold text-lg">Tu pedido</h2>
+          <h2 className="font-display text-[26px] leading-tight">Tu pedido</h2>
           {lines.length === 0 ? (
-            <p className="text-sm text-gray-400">Agrega productos para armar tu pedido.</p>
+            <p className="text-sm text-[var(--paper-dim)]">Agrega productos para armar tu pedido.</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {lines.map((i) => (
@@ -120,29 +120,29 @@ export default function MenuDemoPage() {
               ))}
             </ul>
           )}
-          <div className="flex justify-between border-t border-[var(--border)] pt-4 font-bold">
+          <div className="flex justify-between border-t border-[var(--line)] pt-4 font-medium">
             <span>Total</span>
-            <span className="font-mono text-[var(--accent)]">{formatColones(total)}</span>
+            <span className="font-mono text-[var(--accent-text)]">{formatColones(total)}</span>
           </div>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Tu nombre"
-            className="w-full bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-3 rounded-lg text-sm"
+            className="w-full field p-3 rounded-[3px] text-sm"
           />
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
             placeholder="Notas (salsa, sin ensalada, etc.)"
-            className="w-full bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-3 rounded-lg text-sm"
+            className="w-full field p-3 rounded-[3px] text-sm"
           />
           {count ? (
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg p-3 font-semibold bg-[#25d366] text-black hover:brightness-110"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] p-3 font-medium bg-[#25d366] text-black hover:brightness-110"
             >
               <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
             </a>
@@ -150,12 +150,12 @@ export default function MenuDemoPage() {
             <button
               type="button"
               disabled
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg p-3 font-semibold bg-[var(--border)] text-gray-500 cursor-not-allowed"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] p-3 font-medium bg-[var(--line)] text-[var(--paper-dim)] cursor-not-allowed"
             >
               <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
             </button>
           )}
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-[var(--paper-dim)]">
             Demo de Deep con el menú real de Soda 506. En producción, el botón envía el pedido
             directo al WhatsApp del negocio y el dueño actualiza precios desde un panel.
           </p>

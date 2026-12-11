@@ -105,18 +105,18 @@ export default function CajaDemoPage() {
   };
 
   return (
-    <div className="min-h-screen text-white font-inter">
-      <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white">
+    <div className="min-h-screen text-[var(--paper)] font-body">
+      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[rgba(10,10,11,0.8)] backdrop-blur px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--paper-dim)] hover:text-[var(--paper)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="font-mono text-xs text-[var(--accent)]">DEMO · control de caja</span>
+        <span className="eyebrow !tracking-[0.2em] !text-[11px]">Demo · control de caja</span>
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-10 space-y-8">
         <div>
-          <h1 className="font-mono text-3xl font-bold">Control de ventas y gastos</h1>
-          <p className="mt-2 text-gray-400 max-w-2xl">
+          <h1 className="font-display font-light text-[clamp(36px,6vw,56px)] leading-[1.05] tracking-[-0.02em]">Control de ventas y gastos</h1>
+          <p className="mt-4 text-[var(--paper-dim)] max-w-2xl">
             Registra lo que entra y lo que sale, y mira tu utilidad del mes sin hojas de cálculo.
             Tus datos se guardan solo en este navegador.
           </p>
@@ -127,95 +127,95 @@ export default function CajaDemoPage() {
           <Stat icon={TrendingDown} label="Gastos" value={formatColones(expenses)} />
           <Stat icon={Wallet} label="Utilidad" value={formatColones(profit)} highlight={profit < 0 ? "neg" : "pos"} />
           <div className="card p-5">
-            <p className="text-xs text-gray-400">Margen</p>
+            <p className="text-xs text-[var(--paper-dim)]">Margen</p>
             <p className="mt-1 font-mono text-2xl">{margin}%</p>
           </div>
         </section>
 
         <form onSubmit={add} className="card p-6 grid sm:grid-cols-[auto_1fr_150px_160px_auto] gap-3 items-end">
-          <label className="text-xs text-gray-400">
+          <label className="text-xs text-[var(--paper-dim)]">
             Tipo
             <select
               value={type}
               onChange={(e) => setType(e.target.value as Entry["type"])}
-              className="mt-1 w-full bg-[var(--background)] border border-[var(--border)] p-3 rounded-lg text-sm text-white"
+              className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
             >
               <option value="venta">Venta</option>
               <option value="gasto">Gasto</option>
             </select>
           </label>
-          <label className="text-xs text-gray-400">
+          <label className="text-xs text-[var(--paper-dim)]">
             Concepto
             <input
               value={concept}
               onChange={(e) => setConcept(e.target.value)}
               placeholder="Ej: compra de ingredientes"
-              className="mt-1 w-full bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-3 rounded-lg text-sm text-white"
+              className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
             />
           </label>
-          <label className="text-xs text-gray-400">
+          <label className="text-xs text-[var(--paper-dim)]">
             Monto (₡)
             <input
               type="number"
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="mt-1 w-full bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-3 rounded-lg text-sm text-white"
+              className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
             />
           </label>
-          <label className="text-xs text-gray-400">
+          <label className="text-xs text-[var(--paper-dim)]">
             Fecha
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-1 w-full bg-[var(--background)] border border-[var(--border)] p-3 rounded-lg text-sm text-white"
+              className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
             />
           </label>
-          <button className="bg-[var(--accent)] rounded-lg px-5 py-3 font-semibold hover:brightness-110">
+          <button className="btn btn-primary px-5 py-3">
             Agregar
           </button>
         </form>
 
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <label className="text-sm text-gray-400 flex items-center gap-3">
+            <label className="text-sm text-[var(--paper-dim)] flex items-center gap-3">
               Mes
               <input
                 type="month"
                 value={month}
                 onChange={(e) => setMonth(e.target.value)}
-                className="bg-[var(--background)] border border-[var(--border)] p-2 rounded-lg text-white"
+                className="field p-2 rounded-[3px] text-[var(--paper)]"
               />
             </label>
             <button
               onClick={exportCsv}
               disabled={monthEntries.length === 0}
-              className="inline-flex items-center gap-2 text-sm border border-[var(--border)] rounded-lg px-4 py-2 hover:border-[var(--accent)] disabled:opacity-40"
+              className="inline-flex items-center gap-2 text-sm border border-[var(--line)] rounded-[3px] px-4 py-2 hover:border-[var(--bug)] disabled:opacity-40"
             >
               <Download className="h-4 w-4" /> Exportar CSV
             </button>
           </div>
 
           {monthEntries.length === 0 ? (
-            <p className="card p-6 text-gray-400 text-sm">No hay movimientos en este mes.</p>
+            <p className="card p-6 text-[var(--paper-dim)] text-sm">No hay movimientos en este mes.</p>
           ) : (
             <ul className="space-y-2">
               {monthEntries.map((e) => (
                 <li key={e.id} className="card p-4 flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-semibold">{e.concept}</p>
-                    <p className="text-xs text-gray-500">{e.date}</p>
+                    <p className="font-medium">{e.concept}</p>
+                    <p className="text-xs text-[var(--paper-dim)]">{e.date}</p>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className={`font-mono ${e.type === "venta" ? "text-emerald-400" : "text-[var(--accent)]"}`}>
+                    <span className={`font-mono ${e.type === "venta" ? "text-[var(--green-light)]" : "text-[var(--paper)]"}`}>
                       {e.type === "venta" ? "+" : "−"}
                       {formatColones(e.amount)}
                     </span>
                     <button
                       aria-label={`Eliminar ${e.concept}`}
                       onClick={() => setEntries((list) => list.filter((x) => x.id !== e.id))}
-                      className="text-gray-500 hover:text-white"
+                      className="text-[var(--paper-dim)] hover:text-[var(--paper)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -226,7 +226,7 @@ export default function CajaDemoPage() {
           )}
         </section>
 
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-[var(--paper-dim)]">
           Demo de Deep. La versión para clientes suma usuarios, respaldo en la nube, categorías de
           gasto, reportes mensuales y cierre de caja.
         </p>
@@ -248,12 +248,12 @@ function Stat({
 }) {
   return (
     <div className="card p-5">
-      <p className="text-xs text-gray-400 flex items-center gap-2">
-        <Icon className="h-4 w-4 text-[var(--accent)]" /> {label}
+      <p className="text-xs text-[var(--paper-dim)] flex items-center gap-2">
+        <Icon className="h-4 w-4 text-[var(--accent-text)]" /> {label}
       </p>
       <p
         className={`mt-1 font-mono text-2xl ${
-          highlight === "neg" ? "text-[var(--accent)]" : highlight === "pos" ? "text-emerald-400" : ""
+          highlight === "neg" ? "text-[var(--paper)]" : highlight === "pos" ? "text-[var(--green-light)]" : ""
         }`}
       >
         {value}

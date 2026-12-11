@@ -1,56 +1,42 @@
+import Link from "next/link";
+
+const links = [
+  { href: "/#soluciones", label: "Soluciones" },
+  { href: "/#automatizaciones", label: "Automatizaciones" },
+  { href: "/#precios", label: "Precios" },
+  { href: "/#preguntas", label: "Preguntas" },
+  { href: "/demos/menu", label: "Demo de pedidos" },
+  { href: "/demos/caja", label: "Demo de caja" },
+];
+
 export default function Footer() {
   return (
-    <footer
-      id="contacto"
-      className="w-full mt-20 border-t border-[var(--border)] bg-[var(--surface)] text-white py-16 px-6"
-    >
-      <div className="mx-auto max-w-6xl grid md:grid-cols-2 gap-12">
+    <footer className="border-t border-[var(--line)] py-12">
+      <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row gap-8 md:items-start justify-between">
         <div>
-          <h2 className="section-title">¡Hablemos!</h2>
-          <p className="text-gray-400 max-w-md">
-            Cuéntanos tu idea y empecemos a construir juntos la identidad digital de tu negocio.
+          <Link href="/" className="font-display font-semibold text-[26px] leading-none tracking-[-0.02em]">
+            Deep
+          </Link>
+          <p className="mt-3 max-w-xs text-[14px] text-[var(--paper-dim)]">
+            Automatización para negocios locales.
           </p>
         </div>
-
-        <form action="https://formspree.io/f/xkndqpjd" method="post">
-          <div className="flex flex-col gap-4">
-            <label htmlFor="contacto-email" className="sr-only">
-              Tu correo
-            </label>
-            <input
-              id="contacto-email"
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder="tu@correo.com"
-              className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
-            />
-            <label htmlFor="contacto-mensaje" className="sr-only">
-              Tu mensaje
-            </label>
-            <textarea
-              id="contacto-mensaje"
-              name="message"
-              required
-              rows={4}
-              className="bg-[var(--background)] border border-[var(--border)] focus:border-[var(--accent)] outline-none p-4 rounded-lg text-white"
-              placeholder="¿En qué podemos ayudarte?"
-            />
-            <button
-              className="p-4 bg-[var(--accent)] text-white font-semibold rounded-lg hover:brightness-110 transition-all"
-              type="submit"
-            >
-              Enviar mensaje
-            </button>
-          </div>
-        </form>
+        <nav aria-label="Pie de página">
+          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-[14px]">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-[var(--paper-dim)] hover:text-[var(--paper)]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-
-      <div className="mx-auto max-w-6xl mt-12 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="text-sm text-gray-400 font-mono">
-          © {new Date().getFullYear()} deep
-        </span>
+      <div className="mx-auto max-w-6xl px-6 mt-10">
+        <p className="border-t border-[var(--line)] pt-6 text-[13px] text-[var(--paper-dim)]">
+          Deep · {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   );
