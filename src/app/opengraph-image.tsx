@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteDescription } from "./site";
 
-export const alt = "Deep: diseño, desarrollo y estrategia para emprendedores";
+export const alt = "Deep: automatización para negocios locales";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
           fontFamily: "Space Grotesk",
         }}
       >
-        <div style={{ fontSize: 26, color: "#7fb0cf", letterSpacing: 8 }}>DISEÑO · DESARROLLO · ESTRATEGIA</div>
+        <div style={{ fontSize: 26, color: "#7fb0cf", letterSpacing: 8 }}>AUTOMATIZACIÓN PARA NEGOCIOS LOCALES</div>
         <div style={{ display: "flex", fontSize: 160, fontFamily: "Fraunces", fontWeight: 300, lineHeight: 1.1, letterSpacing: -4 }}>
           Deep<span style={{ color: "#7fb0cf" }}>.</span>
         </div>

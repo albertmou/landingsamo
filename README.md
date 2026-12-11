@@ -1,12 +1,16 @@
 # Deep
 
-Sitio de Deep, estudio digital para emprendedores y negocios locales. Hecho con
+Landing de Deep, un SaaS de automatización para negocios locales: pedidos por WhatsApp,
+inventario y compras, caja y marketing automático en un solo sistema. Hecho con
 [Next.js](https://nextjs.org/) (App Router), React y Tailwind CSS.
 
 Incluye dos demos funcionales:
 
 - `/demos/menu`: menú digital con carrito y pedido por WhatsApp (menú real de Soda 506).
 - `/demos/caja`: control de ventas y gastos con utilidad, margen y exportación a CSV.
+
+El contenido de la landing (módulos, automatizaciones, precios, preguntas) está en
+`src/app/data/landing.ts`. La estrategia del producto está en `docs/estrategia-saas.md`.
 
 ## Desarrollo
 

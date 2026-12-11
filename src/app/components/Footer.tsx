@@ -1,58 +1,42 @@
+import Link from "next/link";
+
+const links = [
+  { href: "/#soluciones", label: "Soluciones" },
+  { href: "/#automatizaciones", label: "Automatizaciones" },
+  { href: "/#precios", label: "Precios" },
+  { href: "/#preguntas", label: "Preguntas" },
+  { href: "/demos/menu", label: "Demo de pedidos" },
+  { href: "/demos/caja", label: "Demo de caja" },
+];
+
 export default function Footer() {
   return (
-    <footer
-      id="contacto"
-      className="w-full mt-24 border-t border-[var(--line)] text-[var(--paper)] py-16"
-    >
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12">
+    <footer className="border-t border-[var(--line)] py-12">
+      <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row gap-8 md:items-start justify-between">
         <div>
-          <h2 className="section-title">¡Hablemos!</h2>
-          <p className="text-[var(--paper-dim)] max-w-md">
-            Cuéntanos tu idea y empecemos a construir juntos la identidad digital de tu negocio.
+          <Link href="/" className="font-display font-semibold text-[26px] leading-none tracking-[-0.02em]">
+            Deep
+          </Link>
+          <p className="mt-3 max-w-xs text-[14px] text-[var(--paper-dim)]">
+            Automatización para negocios locales.
           </p>
         </div>
-
-        <form action="https://formspree.io/f/xkndqpjd" method="post">
-          <div className="flex flex-col gap-4">
-            <label htmlFor="contacto-email" className="sr-only">
-              Tu correo
-            </label>
-            <input
-              id="contacto-email"
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder="tu@correo.com"
-              className="field p-4"
-            />
-            <label htmlFor="contacto-mensaje" className="sr-only">
-              Tu mensaje
-            </label>
-            <textarea
-              id="contacto-mensaje"
-              name="message"
-              required
-              rows={4}
-              className="field p-4"
-              placeholder="¿En qué podemos ayudarte?"
-            />
-            <button
-              className="btn btn-primary py-4 text-sm"
-              type="submit"
-            >
-              Enviar mensaje
-            </button>
-          </div>
-        </form>
+        <nav aria-label="Pie de página">
+          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-[14px]">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-[var(--paper-dim)] hover:text-[var(--paper)]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-
-      <div className="mx-auto max-w-6xl px-6 mt-12">
-        <div className="pt-8 border-t border-[var(--line)] flex flex-col md:flex-row justify-between items-center gap-4">
-          <span className="text-[13px] text-[var(--paper-dim)]">
-            Deep · {new Date().getFullYear()}
-          </span>
-        </div>
+      <div className="mx-auto max-w-6xl px-6 mt-10">
+        <p className="border-t border-[var(--line)] pt-6 text-[13px] text-[var(--paper-dim)]">
+          Deep · {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   );

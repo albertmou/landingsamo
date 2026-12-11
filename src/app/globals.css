@@ -19,7 +19,8 @@
   --bug: #2a5a7a; /* azul petróleo de marca: fondos, bordes, botones */
   --bug-dim: #17303f;
   --bug-light: #7fb0cf; /* el mismo azul, legible como texto sobre negro */
-  --green-light: #8fbf8c; /* solo para valores positivos en la demo de caja */
+  --green-light: #8fbf8c; /* estados positivos: ventas, éxito, "en vivo" */
+  --warn: #d4b06a; /* advertencias: stock bajo */
 
   /* Alias que usan los componentes */
   --background: var(--ink);
@@ -170,7 +171,59 @@ textarea {
   border-color: var(--bug);
 }
 
+/* Foco visible para teclado en todos los elementos interactivos */
+:focus-visible {
+  outline: 2px solid var(--bug-light);
+  outline-offset: 2px;
+}
+
+/* Botones: escala sutil al presionar */
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ---- Landing ---- */
+/* Panel del hero: los eventos aparecen uno tras otro */
+.feed-item {
+  opacity: 0;
+  animation: feed-in 0.4s ease-out forwards;
+}
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.live-ping {
+  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.automation-panel {
+  animation: feed-in 0.25s ease-out;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .feed-item,
+  .automation-panel {
+    animation: none;
+    opacity: 1;
+  }
+  .live-ping {
+    animation: none;
+  }
   .bg-glow {
     animation: none;
   }
