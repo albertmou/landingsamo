@@ -34,7 +34,7 @@ SINPE Móvil y un cuaderno. Ahí está el hueco.
 | Módulo | Qué resuelve | Estado |
 | --- | --- | --- |
 | **Pedidos y catálogo** | Menú o catálogo en línea, carrito, pedido armado que llega a WhatsApp, link y QR | Demo lista (`/demos/menu`) |
-| **Caja y finanzas** | Ventas, gastos, utilidad, margen, cierre de caja, exportar para el contador | Demo lista (`/demos/caja`) |
+| **Caja y finanzas** | Ventas, gastos por categoría, utilidad, margen, consejos según los números, cierre de caja, exportar para el contador | Demo lista (`/demos/caja`) |
 | **Inventario y compras** | Existencias, stock mínimo, órdenes de compra a proveedores, costos | Por construir |
 | **Citas y reservas** | Agenda en línea, recordatorios por WhatsApp, confirmación | Base en *Reserve Seat* |
 | **Marketing automático** | Campañas por WhatsApp, publicaciones programadas, pedir reseñas en Google | Por construir |
@@ -49,6 +49,9 @@ SINPE Móvil y un cuaderno. Ahí está el hueco.
 - **Facturación electrónica (Hacienda):** muy pedida, pero exige cumplir la normativa vigente,
   certificados y mantenimiento constante. Opciones: integrarse con un proveedor ya autorizado
   en lugar de construirlo desde cero.
+- **Consejos financieros con IA:** la demo ya da consejos con reglas fijas (`src/app/demos/caja/insights.ts`).
+  Un paso siguiente es que la IA redacte un resumen mensual en lenguaje simple a partir de esos mismos
+  cálculos, sin inventar cifras.
 - **Resumen diario por WhatsApp:** al cierre, el dueño recibe ventas, gastos, utilidad y alertas.
   Barato de construir y muy visible.
 - **Entregas:** asignar pedidos a un repartidor y avisar al cliente.

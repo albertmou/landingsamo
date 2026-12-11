@@ -33,7 +33,7 @@ export const modules: Module[] = [
     key: "caja",
     name: "Caja y finanzas",
     pitch: "Registra ventas y gastos en segundos y mira cuánto ganas de verdad cada mes.",
-    features: ["Utilidad y margen al instante", "Cierre de caja diario", "Exporta para tu contador"],
+    features: ["Utilidad y margen al instante", "Consejos según tus números", "Exporta para tu contador"],
     status: "Demo disponible",
     demo: "/demos/caja",
   },

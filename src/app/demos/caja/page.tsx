@@ -2,33 +2,87 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Trash2, TrendingUp, TrendingDown, Wallet } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CircleCheck,
+  Download,
+  Info,
+  Lightbulb,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  Wallet,
+} from "lucide-react";
 import { formatColones } from "@/app/data/menu";
+import {
+  analyze,
+  EXPENSE_CATEGORIES,
+  type Entry,
+  type ExpenseCategory,
+  type Tone,
+} from "./insights";
 
-type Entry = {
-  id: string;
-  type: "venta" | "gasto";
-  concept: string;
-  amount: number;
-  date: string; // YYYY-MM-DD
-};
-
-const STORAGE_KEY = "deep-caja-demo";
+// v2: los gastos llevan categoría y el ejemplo cubre seis semanas.
+const STORAGE_KEY = "deep-caja-demo-v2";
 // Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
 // adelantaba el día a partir de las 6 p. m.
-const today = () => {
-  const d = new Date();
+const localDate = (d: Date) => {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
+const today = () => localDate(new Date());
+const daysAgo = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return localDate(d);
+};
 
+const monthLabel = (month: string) => {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString("es-CR", { month: "long", year: "numeric" });
+};
+
+// Seis semanas de una soda ficticia, relativas a hoy, para que los consejos
+// tengan con qué trabajar (incluida la comparación con el mes anterior).
 const sample = (): Entry[] => {
-  const d = today();
-  return [
-    { id: "s1", type: "venta", concept: "Ventas del día", amount: 85000, date: d },
-    { id: "s2", type: "gasto", concept: "Compra de pollo", amount: 32000, date: d },
-    { id: "s3", type: "gasto", concept: "Gas", amount: 9500, date: d },
-  ];
+  const list: Entry[] = [];
+  let i = 0;
+  const add = (type: Entry["type"], concept: string, amount: number, offset: number, category?: ExpenseCategory) => {
+    if (offset < 0) return;
+    list.push({ id: `s${i++}`, type, concept, amount, date: daysAgo(offset), category });
+  };
+  // Ventas diarias: más altas el fin de semana y con una leve mejora reciente.
+  for (let d = 0; d <= 42; d++) {
+    const day = new Date();
+    day.setDate(day.getDate() - d);
+    const weekend = day.getDay() === 0 || day.getDay() === 6;
+    const base = weekend ? 82000 : 58000;
+    const trend = 1 + (42 - d) * 0.002;
+    const wiggle = ((d * 37) % 11) * 900;
+    add("venta", "Ventas del día", Math.round((base * trend + wiggle) / 100) * 100, d);
+  }
+  [182000, 176000, 171000, 158000, 152000, 149000].forEach((amount, w) =>
+    add("gasto", "Compra de insumos", amount, w * 7 + 1, "Insumos y mercadería"),
+  );
+  add("gasto", "Pago de planilla", 300000, 10, "Planilla");
+  add("gasto", "Pago de planilla", 300000, 40, "Planilla");
+  add("gasto", "Alquiler del local", 180000, 12, "Alquiler");
+  add("gasto", "Alquiler del local", 180000, 42, "Alquiler");
+  add("gasto", "Luz y agua", 38500, 5, "Servicios (luz, agua, gas, internet)");
+  add("gasto", "Luz y agua", 36200, 35, "Servicios (luz, agua, gas, internet)");
+  add("gasto", "Cilindro de gas", 9500, 3, "Servicios (luz, agua, gas, internet)");
+  [["Bolsas", 2500], ["Hielo", 3000], ["Servilletas", 1800], ["Café para el local", 1500], ["Pasajes", 2000]].forEach(
+    ([concept, amount], k) => add("gasto", concept as string, amount as number, 2 + k * 2, "Otros"),
+  );
+  return list;
+};
+
+const toneStyle: Record<Tone, { icon: typeof Info; className: string; label: string }> = {
+  alert: { icon: AlertTriangle, className: "text-[var(--warn)]", label: "Urgente" },
+  warn: { icon: AlertTriangle, className: "text-[var(--warn)]", label: "Atención" },
+  info: { icon: Lightbulb, className: "text-[var(--accent-text)]", label: "Sugerencia" },
+  good: { icon: CircleCheck, className: "text-[var(--green-light)]", label: "Bien" },
 };
 
 export default function CajaDemoPage() {
@@ -36,6 +90,7 @@ export default function CajaDemoPage() {
   const [ready, setReady] = useState(false);
   const [type, setType] = useState<Entry["type"]>("venta");
   const [concept, setConcept] = useState("");
+  const [category, setCategory] = useState<ExpenseCategory>("Insumos y mercadería");
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(today());
   const [month, setMonth] = useState(today().slice(0, 7));
@@ -71,13 +126,21 @@ export default function CajaDemoPage() {
   const expenses = monthEntries.filter((e) => e.type === "gasto").reduce((s, e) => s + e.amount, 0);
   const profit = sales - expenses;
   const margin = sales > 0 ? Math.round((profit / sales) * 100) : 0;
+  const insights = useMemo(() => analyze(entries, month, today()), [entries, month]);
 
   const add = (ev: React.FormEvent) => {
     ev.preventDefault();
     const value = Number(amount);
     if (!concept.trim() || !Number.isFinite(value) || value <= 0) return;
     setEntries((list) => [
-      { id: crypto.randomUUID(), type, concept: concept.trim(), amount: value, date },
+      {
+        id: crypto.randomUUID(),
+        type,
+        concept: concept.trim(),
+        amount: value,
+        date,
+        ...(type === "gasto" ? { category } : {}),
+      },
       ...list,
     ]);
     setConcept("");
@@ -87,8 +150,10 @@ export default function CajaDemoPage() {
   const exportCsv = () => {
     const escape = (s: string) => `"${s.replace(/"/g, '""')}"`;
     const rows = [
-      "fecha,tipo,concepto,monto",
-      ...monthEntries.map((e) => [e.date, e.type, escape(e.concept), e.amount].join(",")),
+      "fecha,tipo,categoria,concepto,monto",
+      ...monthEntries.map((e) =>
+        [e.date, e.type, escape(e.type === "gasto" ? e.category ?? "Otros" : ""), escape(e.concept), e.amount].join(","),
+      ),
     ];
     // El BOM (\uFEFF) hace que Excel lea el archivo como UTF-8 y muestre bien
     // los acentos y el símbolo ₡.
@@ -132,7 +197,44 @@ export default function CajaDemoPage() {
           </div>
         </section>
 
-        <form onSubmit={add} className="card p-6 grid sm:grid-cols-[auto_1fr_150px_160px_auto] gap-3 items-end">
+        <section aria-labelledby="consejos-titulo" className="card p-4 sm:p-6 md:p-7">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="consejos-titulo" className="font-display text-[26px] leading-tight flex items-center gap-3">
+              <Lightbulb className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" />
+              Consejos para tu negocio
+            </h2>
+            <p className="text-[13px] text-[var(--paper-dim)]">
+              Calculados con tus registros de {monthLabel(month)}
+            </p>
+          </div>
+          <ul className="mt-5 grid gap-3" aria-live="polite">
+            {insights.map((tip) => {
+              const t = toneStyle[tip.tone];
+              const Icon = t.icon;
+              return (
+                <li key={tip.id} className="flex gap-4 rounded-[3px] border border-[var(--line)] bg-[var(--ink)] p-4">
+                  <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${t.className}`} aria-hidden="true" />
+                  <div>
+                    <p className="font-medium">
+                      <span className="sr-only">{t.label}: </span>
+                      {tip.title}
+                    </p>
+                    <p className="mt-1 text-[14px] text-[var(--paper-dim)]">{tip.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-4 text-[12px] text-[var(--paper-dim)]">
+            Son consejos generales calculados con lo que registras. No reemplazan la asesoría de tu
+            contador.
+          </p>
+        </section>
+
+        <form
+          onSubmit={add}
+          className="card p-6 grid sm:grid-cols-2 lg:grid-cols-[110px_1fr_210px_130px_160px_auto] gap-3 items-end"
+        >
           <label className="text-xs text-[var(--paper-dim)]">
             Tipo
             <select
@@ -144,7 +246,7 @@ export default function CajaDemoPage() {
               <option value="gasto">Gasto</option>
             </select>
           </label>
-          <label className="text-xs text-[var(--paper-dim)]">
+          <label className={`text-xs text-[var(--paper-dim)] ${type === "venta" ? "lg:col-span-2" : ""}`}>
             Concepto
             <input
               value={concept}
@@ -153,6 +255,20 @@ export default function CajaDemoPage() {
               className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
             />
           </label>
+          {type === "gasto" && (
+            <label className="text-xs text-[var(--paper-dim)]">
+              Categoría
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
+                className="mt-1 w-full field p-3 rounded-[3px] text-sm text-[var(--paper)]"
+              >
+                {EXPENSE_CATEGORIES.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="text-xs text-[var(--paper-dim)]">
             Monto (₡)
             <input
@@ -205,7 +321,10 @@ export default function CajaDemoPage() {
                 <li key={e.id} className="card p-4 flex items-center justify-between gap-4">
                   <div>
                     <p className="font-medium">{e.concept}</p>
-                    <p className="text-xs text-[var(--paper-dim)]">{e.date}</p>
+                    <p className="text-xs text-[var(--paper-dim)]">
+                      {e.date}
+                      {e.type === "gasto" && ` · ${e.category ?? "Otros"}`}
+                    </p>
                   </div>
                   <div className="flex items-center gap-4">
                     <span className={`font-mono ${e.type === "venta" ? "text-[var(--green-light)]" : "text-[var(--paper)]"}`}>
@@ -227,8 +346,8 @@ export default function CajaDemoPage() {
         </section>
 
         <p className="text-xs text-[var(--paper-dim)]">
-          Demo de Deep. La versión para clientes suma usuarios, respaldo en la nube, categorías de
-          gasto, reportes mensuales y cierre de caja.
+          Demo de Deep. La versión para clientes suma usuarios, respaldo en la nube, reportes
+          mensuales y cierre de caja.
         </p>
       </main>
     </div>
