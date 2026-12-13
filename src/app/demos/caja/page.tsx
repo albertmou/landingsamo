@@ -17,6 +17,7 @@ import {
 import { formatColones } from "@/app/data/menu";
 import {
   analyze,
+  estimateClose,
   EXPENSE_CATEGORIES,
   type Entry,
   type ExpenseCategory,
@@ -25,6 +26,9 @@ import {
 
 // v2: los gastos llevan categoría y el ejemplo cubre seis semanas.
 const STORAGE_KEY = "deep-caja-demo-v2";
+// Clave anterior (sin categorías). Si existe, sus registros se cargan una vez
+// y los gastos sin categoría cuentan como "Otros".
+const LEGACY_STORAGE_KEY = "deep-caja-demo";
 // Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
 // adelantaba el día a partir de las 6 p. m.
 const localDate = (d: Date) => {
@@ -100,8 +104,9 @@ export default function CajaDemoPage() {
     // los datos solo se pueden leer después de montar en el navegador.
     /* eslint-disable react-hooks/set-state-in-effect */
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      setEntries(raw ? JSON.parse(raw) : sample());
+      const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+      const saved: unknown = raw ? JSON.parse(raw) : null;
+      setEntries(Array.isArray(saved) ? (saved as Entry[]) : sample());
     } catch {
       setEntries(sample());
     }
@@ -127,6 +132,9 @@ export default function CajaDemoPage() {
   const profit = sales - expenses;
   const margin = sales > 0 ? Math.round((profit / sales) * 100) : 0;
   const insights = useMemo(() => analyze(entries, month, today()), [entries, month]);
+  // A mitad de mes el margen real baja por los pagos fijos ya hechos; los
+  // consejos usan el estimado al cierre, así que la tarjeta muestra ambos.
+  const estimate = useMemo(() => estimateClose(entries, month, today()), [entries, month]);
 
   const add = (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -192,8 +200,13 @@ export default function CajaDemoPage() {
           <Stat icon={TrendingDown} label="Gastos" value={formatColones(expenses)} />
           <Stat icon={Wallet} label="Utilidad" value={formatColones(profit)} highlight={profit < 0 ? "neg" : "pos"} />
           <div className="card p-5">
-            <p className="text-xs text-[var(--paper-dim)]">Margen</p>
+            <p className="text-xs text-[var(--paper-dim)]">{estimate ? "Margen hasta hoy" : "Margen"}</p>
             <p className="mt-1 font-mono text-2xl">{margin}%</p>
+            {estimate && (
+              <p className="mt-1 text-xs text-[var(--paper-dim)]">
+                Estimado al cierre: <span className="font-mono">{Math.round(estimate.margin)}%</span>
+              </p>
+            )}
           </div>
         </section>
 

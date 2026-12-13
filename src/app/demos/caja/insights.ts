@@ -37,6 +37,8 @@ const TONE_ORDER: Record<Tone, number> = { alert: 0, warn: 1, info: 2, good: 3 }
 
 // Un gasto "hormiga": pequeño por sí solo, pero que sumado se nota.
 const SMALL_EXPENSE = 5000;
+// Solo vale la pena avisar si juntos pesan al menos esto del total de gastos.
+const SMALL_SHARE = 0.05;
 
 // Gastos que suelen pagarse una vez al mes: al proyectar el cierre no se
 // multiplican, solo se proyectan los variables (insumos, servicios, etc.).
@@ -78,6 +80,32 @@ const categoryTip: Record<ExpenseCategory, string> = {
   Otros: "Clasifica esos gastos en una categoría concreta para entender mejor a dónde va el dinero.",
 };
 
+// Días mínimos de un mes en curso para estimar el cierre. Antes de eso,
+// los pagos fijos del inicio de mes pesan demasiado para juzgar el mes.
+const MIN_DAYS_TO_PROJECT = 5;
+
+export type Estimate = { sales: number; profit: number; margin: number };
+
+/**
+ * Estima cómo cerraría un mes en curso: ventas y gastos variables siguen el
+ * ritmo actual y los fijos se cuentan una vez. Devuelve null si el mes ya
+ * cerró, si van menos de 5 días o si no hay ventas registradas.
+ */
+export function estimateClose(entries: Entry[], month: string, today: string): Estimate | null {
+  if (!today.startsWith(month)) return null;
+  const totalDays = daysInMonth(month);
+  const elapsed = dayOf(today);
+  const current = entries.filter((e) => e.date.startsWith(month));
+  const totalSales = sum(current.filter((e) => e.type === "venta"));
+  if (elapsed < MIN_DAYS_TO_PROJECT || elapsed >= totalDays || totalSales <= 0) return null;
+  const expenses = current.filter((e) => e.type === "gasto");
+  const fixed = sum(expenses.filter((e) => FIXED.includes(categoryOf(e))));
+  const factor = totalDays / elapsed;
+  const sales = totalSales * factor;
+  const profit = sales - (fixed + (sum(expenses) - fixed) * factor);
+  return { sales, profit, margin: (profit / sales) * 100 };
+}
+
 /**
  * Analiza un mes y devuelve hasta 5 consejos, los más urgentes primero.
  * `today` (YYYY-MM-DD) permite comparar de forma justa un mes en curso.
@@ -115,15 +143,18 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
 
   // Proyección del cierre (mes en curso con al menos 5 días de datos).
   // Ventas y gastos variables siguen el ritmo actual; los fijos se cuentan una vez.
-  const canProject = isCurrent && elapsed >= 5 && elapsed < totalDays && totalSales > 0;
-  const factor = canProject ? totalDays / elapsed : 1;
+  const estimate = estimateClose(entries, month, today);
+  const canProject = estimate !== null;
+  // Primeros días del mes en curso: aún no hay estimación y los pagos fijos
+  // del inicio (alquiler, planilla) hacen ver el mes peor de lo que es.
+  const earlyMonth = isCurrent && elapsed < MIN_DAYS_TO_PROJECT;
   const fixed = sum(expenses.filter((e) => FIXED.includes(categoryOf(e))));
-  const projSales = totalSales * factor;
-  const projProfit = projSales - (fixed + (totalExpenses - fixed) * factor);
+  const projSales = estimate?.sales ?? totalSales;
+  const projProfit = estimate?.profit ?? profit;
   // En un mes en curso, margen y pérdida se juzgan con el cierre estimado:
   // a mitad de mes el alquiler y la planilla ya pagados hunden el margen real.
-  const evalProfit = canProject ? projProfit : profit;
-  const evalMargin = canProject ? (projProfit / projSales) * 100 : margin;
+  const evalProfit = projProfit;
+  const evalMargin = estimate?.margin ?? margin;
   const marginLabel = canProject ? "margen estimado al cierre" : "margen";
   const revisar = topCat ? ` Empieza por revisar ${topCat.toLowerCase()}, que suma ${colones(topAmount)}.` : "";
 
@@ -135,6 +166,19 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       title: "Hay gastos, pero ninguna venta registrada",
       text: `Llevas ${colones(totalExpenses)} en gastos este mes. Si sí vendiste, regístralo para que la utilidad sea real.`,
     });
+  } else if (earlyMonth) {
+    // Sin estimación todavía: ni alarmas de pérdida ni juicios de margen.
+    if (profit < 0) {
+      out.push({
+        id: "early-negative",
+        tone: "info",
+        title: "Por ahora vas en negativo, pero es pronto para juzgar el mes",
+        text:
+          fixed > 0
+            ? `Ya pagaste ${colones(fixed)} en gastos fijos como alquiler o planilla, que se cubren con las ventas del resto del mes. Desde el día ${MIN_DAYS_TO_PROJECT} te mostramos cómo cerrarías.`
+            : `Con tan pocos días registrados todavía no se puede estimar el mes. Desde el día ${MIN_DAYS_TO_PROJECT} te mostramos cómo cerrarías.`,
+      });
+    }
   } else if (evalProfit < 0) {
     out.push({
       id: "loss",
@@ -153,7 +197,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       out.push({
         id: "temp-negative",
         tone: "info",
-        title: "Por ahora vas en negativo, pero el mes pinta bien",
+        title: "Por ahora vas en negativo, pero cerrarías con utilidad",
         text: `Ya pagaste gastos fijos como alquiler o planilla. Si las ventas siguen así, cerrarías con utilidad de ${colones(
           round100(projProfit),
         )}.`,
@@ -216,12 +260,17 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
   // 3. Categoría que concentra los gastos
   if (topCat && totalExpenses > 0) {
     const share = (topAmount / totalExpenses) * 100;
-    const rentShare = totalSales > 0 ? ((byCategory.get("Alquiler") ?? 0) / totalSales) * 100 : 0;
+    // El alquiler se paga una vez: en un mes en curso se compara con las ventas
+    // estimadas del mes completo, y en los primeros días no se juzga.
+    const rentShare =
+      !earlyMonth && projSales > 0 ? ((byCategory.get("Alquiler") ?? 0) / projSales) * 100 : 0;
     if (rentShare >= 15) {
       out.push({
         id: "rent",
         tone: "warn",
-        title: `El alquiler se lleva el ${pct(rentShare)} de tus ventas`,
+        title: canProject
+          ? `El alquiler se llevaría el ${pct(rentShare)} de tus ventas del mes`
+          : `El alquiler se lleva el ${pct(rentShare)} de tus ventas`,
         text: `Como referencia general, conviene que no pase del 10% al 15% de las ventas. ${categoryTip.Alquiler}`,
       });
     } else if (share >= 40 && expenses.length >= 3) {
@@ -237,7 +286,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
   // 4. Gastos hormiga
   const small = expenses.filter((e) => e.amount < SMALL_EXPENSE);
   const smallTotal = sum(small);
-  if (small.length >= 5 && smallTotal / totalExpenses >= 0.01) {
+  if (small.length >= 5 && smallTotal / totalExpenses >= SMALL_SHARE) {
     out.push({
       id: "small-expenses",
       tone: "info",
@@ -268,28 +317,30 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       title: "Así cerrarías el mes a este ritmo",
       text: `Ventas de ${colones(round100(projSales))} y utilidad de ${colones(
         round100(projProfit),
-      )}. Estimación con lo registrado hasta hoy; alquiler, planilla y publicidad se cuentan como ya pagados.`,
+      )}. Estimación con lo registrado hasta hoy; alquiler, planilla, publicidad y mantenimiento se cuentan una sola vez.`,
     });
   }
 
   // 7. Venta diaria necesaria para cubrir gastos (si hay pérdida o margen bajo).
-  // Se divide entre los días transcurridos: a mitad de mes, dividir entre 30
-  // subestimaría la meta.
-  if (totalExpenses > 0 && totalSales > 0 && (evalProfit < 0 || evalMargin < 10)) {
-    const needed = round100(totalExpenses / elapsed);
+  // Los gastos variables se proyectan al mes completo y los fijos se cuentan
+  // una vez; todo se reparte entre los días del mes. Dividir los fijos solo
+  // entre los días transcurridos inflaría la meta a inicio de mes.
+  if (!earlyMonth && totalExpenses > 0 && totalSales > 0 && (evalProfit < 0 || evalMargin < 10)) {
+    const monthExpenses = fixed + (totalExpenses - fixed) * (totalDays / elapsed);
+    const needed = round100(monthExpenses / totalDays);
     const current = round100(totalSales / elapsed);
     out.push({
       id: "break-even",
       tone: "info",
       title: `Necesitas vender ${colones(needed)} al día`,
-      text: `Es el promedio diario para cubrir tus gastos al ritmo actual${
-        totalSales > 0 ? `; hoy vendes en promedio ${colones(current)} al día` : ""
-      }. Úsalo como meta mínima de venta.`,
+      text: `Es el promedio diario para cubrir los gastos del mes; hoy vendes en promedio ${colones(
+        current,
+      )} al día. Úsalo como meta mínima de venta.`,
     });
   }
 
   // 8. Reserva para emergencias (si hay utilidad)
-  if (evalProfit > 0) {
+  if (!earlyMonth && evalProfit > 0) {
     const reserve = round100(evalProfit * 0.1);
     out.push({
       id: "reserve",
