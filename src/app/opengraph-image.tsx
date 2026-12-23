@@ -1,20 +1,22 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { siteDescription } from "./site";
+import { C, palabraInterior, ruedaInterior } from "@/lib/marca/rueda";
 
-export const alt = "Deep: automatización para negocios locales";
+export const alt = "Deep: que tu negocio ruede sin enredos";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Mismas fuentes que el sitio (tomadas de DeepBug), embebidas en la imagen.
 const font = (file: string) => readFile(join(process.cwd(), "src/app/og", file));
+const svg = (viewBox: string, interior: string) =>
+  `data:image/svg+xml;base64,${Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${interior}</svg>`,
+  ).toString("base64")}`;
 
 export default async function OpengraphImage() {
-  const [fraunces, grotesk] = await Promise.all([
-    font("Fraunces-Light.ttf"),
-    font("SpaceGrotesk-Regular.ttf"),
-  ]);
+  const [gabarito, atkinson] = await Promise.all([font("Gabarito-ExtraBold.ttf"), font("Atkinson-Regular.ttf")]);
+  const rueda = svg("-102 -102 204 204", ruedaInterior("Deep"));
+  const palabra = svg("0 0 279 128", palabraInterior(C.carreta).replaceAll("currentColor", C.petroleo));
   return new ImageResponse(
     (
       <div
@@ -23,27 +25,32 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: "#0a0a0b",
-          color: "#f4f2ee",
-          fontFamily: "Space Grotesk",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          background: C.celeste,
+          color: C.petroleo,
+          fontFamily: "Atkinson",
         }}
       >
-        <div style={{ fontSize: 26, color: "#7fb0cf", letterSpacing: 8 }}>AUTOMATIZACIÓN PARA NEGOCIOS LOCALES</div>
-        <div style={{ display: "flex", fontSize: 160, fontFamily: "Fraunces", fontWeight: 300, lineHeight: 1.1, letterSpacing: -4 }}>
-          Deep<span style={{ color: "#7fb0cf" }}>.</span>
-        </div>
-        <div style={{ fontSize: 36, color: "#9a9a9f", marginTop: 24, maxWidth: 900 }}>
-          {siteDescription}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={rueda} width={680} height={680} alt="" style={{ position: "absolute", right: -130, top: -25 }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={palabra} width={235} height={108} alt="" />
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 84, fontFamily: "Gabarito", lineHeight: 1.02, letterSpacing: -2, maxWidth: 560 }}>
+            Que tu negocio ruede sin enredos
+          </div>
+          <div style={{ fontSize: 31, marginTop: 24, maxWidth: 520, lineHeight: 1.35 }}>
+            Pedidos por WhatsApp, caja e inventario desde tu celular.
+          </div>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Fraunces", data: fraunces, weight: 300, style: "normal" },
-        { name: "Space Grotesk", data: grotesk, weight: 400, style: "normal" },
+        { name: "Gabarito", data: gabarito, weight: 800, style: "normal" },
+        { name: "Atkinson", data: atkinson, weight: 400, style: "normal" },
       ],
     },
   );

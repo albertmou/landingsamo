@@ -1,39 +1,31 @@
 import Link from "next/link";
+import BotonTema from "../marca/BotonTema";
+import Logo from "../marca/Logo";
 
 const links = [
-  { href: "#soluciones", label: "Soluciones" },
-  { href: "#automatizaciones", label: "Automatizaciones" },
+  { href: "#soluciones", label: "Qué hace" },
+  { href: "#tu-rueda", label: "Tu rueda" },
   { href: "#precios", label: "Precios" },
   { href: "#preguntas", label: "Preguntas" },
 ];
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[rgba(10,10,11,0.85)] backdrop-blur">
-      <nav
-        aria-label="Principal"
-        className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between gap-6"
-      >
-        <Link
-          href="/"
-          className="font-display font-semibold text-[26px] leading-none tracking-[-0.02em]"
-        >
-          Deep
+    <header className="nav">
+      <nav aria-label="Principal" className="ancho vidrio">
+        <Link href="/" className="marca" aria-label="Deep, inicio">
+          <Logo />
         </Link>
-        <ul className="hidden md:flex items-center gap-8 text-[13px] uppercase tracking-[0.12em]">
+        <ul>
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-[var(--paper-dim)] transition-colors hover:text-[var(--paper)]"
-              >
-                {l.label}
-              </a>
+              <a href={l.href}>{l.label}</a>
             </li>
           ))}
         </ul>
+        <BotonTema />
         <a href="#contacto" className="btn btn-primary">
-          Quiero ser piloto
+          Probar gratis
         </a>
       </nav>
     </header>

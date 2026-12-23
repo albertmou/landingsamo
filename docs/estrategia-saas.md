@@ -35,7 +35,7 @@ SINPE Móvil y un cuaderno. Ahí está el hueco.
 | --- | --- | --- |
 | **Pedidos y catálogo** | Menú o catálogo en línea, carrito, pedido armado que llega a WhatsApp, link y QR | Demo lista (`/demos/menu`) |
 | **Caja y finanzas** | Ventas, gastos por categoría, utilidad, margen, consejos según los números, cierre de caja, exportar para el contador | Demo lista (`/demos/caja`) |
-| **Inventario y compras** | Existencias, stock mínimo, órdenes de compra a proveedores, costos | Por construir |
+| **Inventario y compras** | Existencias desde la foto de la factura (transcrita con IA y revisada por la persona), costos, stock mínimo, órdenes de compra | Demo de carga por factura (`/demos/inventario`); alertas y órdenes por construir |
 | **Citas y reservas** | Agenda en línea, recordatorios por WhatsApp, confirmación | Base en *Reserve Seat* |
 | **Marketing automático** | Campañas por WhatsApp, publicaciones programadas, pedir reseñas en Google | Por construir |
 | **Clientes y fidelización** | Historial por cliente, tarjeta de lealtad digital, cupones, reactivación | Por construir |
@@ -115,7 +115,20 @@ Reutilizar lo que ya funciona en DeepBug:
   Platform de Meta solo cuando se necesiten mensajes automáticos (recordatorios, campañas); exige
   verificación del negocio y plantillas aprobadas.
 - **Vercel** para el despliegue y crons para recordatorios y resúmenes diarios.
-- Diseño: el sistema de DeepBug que ya usa la landing (tokens en `src/app/globals.css`).
+- Diseño: el sistema propio de Deep que usa la landing (ver «Diseño» en el README).
+
+### Lectura de facturas con IA
+
+- Ruta `src/app/api/facturas/transcribir/route.ts`: recibe la foto o el PDF, pide a Claude
+  (`claude-opus-5-6`, salida estructurada con el esquema de `src/lib/facturas/schema.ts`) los
+  datos de la factura y los devuelve. No guarda el archivo.
+- La persona siempre revisa antes de guardar; la imagen original queda junto a la transcripción.
+- Costo estimado: del orden de 5 a 10 centavos de dólar por factura con `claude-opus-5-6` (una
+  imagen de entrada y la respuesta con su razonamiento). Medirlo con los pilotos antes de fijar
+  precios; si pesa, probar un esfuerzo menor (`effort: "low"`) contra facturas reales.
+- Protecciones de la demo pública: solo acepta llamadas desde el propio sitio, tipos y tamaño
+  limitados y un límite por IP en memoria. Para producción hace falta un límite compartido (KV o
+  base de datos) y que la ruta exija sesión iniciada.
 
 ## 8. Riesgos
 

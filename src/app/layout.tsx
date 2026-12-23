@@ -1,31 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Gabarito } from "next/font/google";
 import "./globals.css";
+import "./landing.css";
 import Footer from "@/app/components/Footer";
-import { BackgroundScene } from "@/app/components/BackgroundScene";
 import { baseOpenGraph, siteDescription, siteName, siteUrl } from "./site";
 
-// Tipografía de DeepBug: Fraunces (display), Space Grotesk (texto) y
-// Space Mono (código y terminal).
-const display = Fraunces({
+// Gabarito (títulos) es redonda como las letras del logo. Atkinson Hyperlegible
+// (texto) está hecha para que cualquier persona distinga cada letra y número.
+const display = Gabarito({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
-  style: ["normal", "italic"],
+  weight: ["500", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Space_Grotesk({
+const body = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600", "700"],
   variable: "--font-body",
-  display: "swap",
-});
-
-const mono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -41,15 +33,30 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Corre antes de pintar para que nadie vea un destello blanco de noche. Usa lo
+// que la persona eligió; si no ha elegido, sigue al sistema.
+const temaInicial = `(() => {
+  const sistema = matchMedia("(prefers-color-scheme: dark)");
+  const poner = () => {
+    let guardado;
+    try { guardado = localStorage.getItem("deep-tema"); } catch {}
+    document.documentElement.dataset.tema = guardado || (sistema.matches ? "oscuro" : "claro");
+  };
+  poner();
+  sistema.addEventListener("change", poner);
+})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="es-CR" data-scroll-behavior="smooth" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
+      </head>
       <body className="font-body">
-        <BackgroundScene />
         {children}
         <Footer />
       </body>

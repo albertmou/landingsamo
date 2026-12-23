@@ -4,10 +4,12 @@ Landing de Deep, un SaaS de automatización para negocios locales: pedidos por W
 inventario y compras, caja y marketing automático en un solo sistema. Hecho con
 [Next.js](https://nextjs.org/) (App Router), React y Tailwind CSS.
 
-Incluye dos demos funcionales:
+Incluye tres demos funcionales:
 
 - `/demos/menu`: menú digital con carrito y pedido por WhatsApp (menú real de Soda 506).
-- `/demos/caja`: control de ventas y gastos con utilidad, margen y exportación a CSV.
+- `/demos/caja`: control de ventas y gastos con utilidad, margen, consejos y exportación a CSV.
+- `/demos/inventario`: inventario desde la foto de una factura, que se transcribe con Claude y se
+  revisa antes de guardar. La imagen original se guarda en el navegador (IndexedDB).
 
 El contenido de la landing (módulos, automatizaciones, precios, preguntas) está en
 `src/app/data/landing.ts`. La estrategia del producto está en `docs/estrategia-saas.md`.
@@ -26,11 +28,26 @@ npm run lint
 - `NEXT_PUBLIC_SITE_URL`: URL pública del sitio (por ejemplo `https://tudominio.com`), usada
   en los metadatos, `sitemap.xml` y `robots.txt`. Se lee **durante el build** (las páginas
   son estáticas). En Vercel, si no se define, se usa el dominio de producción del proyecto.
+- `ANTHROPIC_API_KEY`: activa la lectura automática de facturas (`/api/facturas/transcribir`,
+  modelo `claude-opus-5-6`). Sin ella, la demo de inventario funciona con la factura de ejemplo o
+  llenando los datos a mano. La clave se configura en las variables de entorno de Vercel; para
+  desarrollo local: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`.
 - El formulario de contacto envía a Formspree (`src/app/components/Footer.tsx`).
 
 ## Diseño
 
-El sistema de diseño viene de DeepBug, la revista tech de Deep: fondo casi negro, Fraunces
-para títulos, Space Grotesk para texto, Space Mono para código y una retícula de circuito
-de fondo. Hay un solo acento, el azul petróleo de marca (`--bug`, `#2a5a7a`), y su versión
-clara (`--bug-light`) para texto sobre negro. Los tokens están en `src/app/globals.css`.
+La marca nace de la rueda de carreta costarricense: la «d» de Deep es una rueda, y cada
+negocio tiene la suya, generada a partir de su nombre.
+
+- **Tokens:** `src/app/globals.css`. Los estilos de la portada, en `src/app/landing.css`.
+- **Rueda y logo:** `src/lib/marca/rueda.ts` dibuja la rueda (SVG), el logo y el canto. El mismo
+  nombre da siempre la misma rueda.
+- **3D:** `src/lib/marca/escena.ts`, con three.js. Se descarga aparte; mientras carga, sin WebGL o
+  con ahorro de datos queda la rueda en SVG.
+- **Letras:** Gabarito para títulos y Atkinson Hyperlegible Next para texto.
+- **Color de acción:** solo el naranja carreta (`--accion`).
+- **Efectos:** vidrio solo en lo que flota sobre una escena, relieve solo en controles, y todo
+  respeta «reducir movimiento».
+- **Modo oscuro:** `data-tema` en `<html>`. Sigue al sistema hasta que la persona elige con el
+  botón. Los colores de cada modo están en `globals.css`; no escribir colores fijos en las páginas.
+- **Voz:** de vos, con frases cortas y palabras de todos los días. Lo que aún no existe se dice.
