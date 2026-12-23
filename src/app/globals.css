@@ -32,6 +32,15 @@
 
   /* Papeles, para demos y herramientas */
   --fondo: var(--nube);
+  --papel: #fff; /* secciones blancas y tarjetas de la portada */
+  --cielo: var(--celeste-2);
+  --cielo-2: var(--celeste);
+  --noche: var(--petroleo); /* precios y pie: oscuros en los dos modos */
+  --barra: rgb(255 255 255 / 0.88);
+  --velo: rgb(11 47 58 / 0.08);
+  --control: #7896a0; /* borde de campos */
+  --raya: var(--celeste);
+  --accion-texto: var(--carreta-2); /* el naranja cuando es letra */
   --superficie: #fff;
   --hueco: #edf7fa; /* zonas dentro de una tarjeta */
   --texto: var(--petroleo);
@@ -43,11 +52,44 @@
   --aviso: #8a5a00;
 }
 
+/* Modo oscuro: Deep de noche. layout.tsx pone data-tema según el sistema o lo
+   que la persona haya elegido con el botón. */
+:root[data-tema="oscuro"] {
+  --fondo: #0b2f3a;
+  --papel: #0b2f3a;
+  --cielo: #0f3947;
+  --cielo-2: #0f3947;
+  --noche: #06212a;
+  --barra: rgb(18 64 78 / 0.92);
+  --velo: rgb(255 255 255 / 0.1);
+  --control: #6e98a4;
+  --raya: #2c5a68;
+  --superficie: #12404e;
+  --hueco: #0d3542;
+  --texto: #eaf5f6;
+  --texto-2: #b9d3d9;
+  --linea: #2c5a68;
+  --accion-texto: #ffa58a;
+  --detalle: #8ad3ea;
+  --bien: #8fd6a5;
+  --aviso: var(--maiz);
+  --foco: var(--maiz);
+}
+
+html[data-tema="oscuro"] .si-claro,
+html:not([data-tema="oscuro"]) .si-oscuro {
+  display: none;
+}
+
 html {
   color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
   -webkit-font-smoothing: antialiased;
+}
+
+html[data-tema="oscuro"] {
+  color-scheme: dark;
 }
 
 body {
@@ -111,7 +153,7 @@ textarea {
   transition: transform 0.16s var(--salida), background-color 0.16s;
 }
 .btn:hover {
-  background: rgb(11 47 58 / 0.08);
+  background: var(--velo);
 }
 .btn:active {
   transform: scale(0.97);
@@ -126,9 +168,9 @@ textarea {
 }
 
 .field {
-  background: #fff;
+  background: var(--papel);
   color: var(--texto);
-  border: 2px solid #7896a0;
+  border: 2px solid var(--control);
   border-radius: 12px;
 }
 .field::placeholder {
@@ -146,3 +188,7 @@ textarea {
     transition: none !important;
   }
 }
+
+/* Botón de modo claro u oscuro: portada, pie y demos. */
+.tema{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;flex:none}.tema:hover{background:var(--velo)}.tema svg{width:22px;height:22px}
+.tema.con-texto{display:inline-flex;gap:10px;width:auto;height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--control);font-weight:600}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BotonTema from "../marca/BotonTema";
 import Logo from "../marca/Logo";
 
 const links = [
@@ -22,8 +23,9 @@ export default function Nav() {
             </li>
           ))}
         </ul>
+        <BotonTema />
         <a href="#contacto" className="btn btn-primary">
-          Quiero probarlo
+          Probar gratis
         </a>
       </nav>
     </header>

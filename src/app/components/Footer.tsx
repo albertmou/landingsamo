@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { C } from "@/lib/marca/rueda";
+import BotonTema from "./marca/BotonTema";
 import Logo from "./marca/Logo";
 
 const links = [
@@ -30,6 +31,7 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
+        <BotonTema conTexto />
       </div>
     </footer>
   );

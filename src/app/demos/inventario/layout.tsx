@@ -3,7 +3,7 @@ import { baseOpenGraph } from "@/app/site";
 
 const title = "Demo: inventario desde tus facturas";
 const description =
-  "Toma una foto de la factura del proveedor: Deep la transcribe, la revisas y se suma al inventario y a la caja. Demo de Deep.";
+  "Tomale una foto a la factura del proveedor: Deep la lee, vos la revisás y se suma al inventario y a la caja. Demo de Deep.";
 
 export const metadata: Metadata = {
   title,

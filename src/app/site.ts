@@ -10,7 +10,7 @@ export const siteUrl = (() => {
 
 export const siteName = "Deep";
 export const siteDescription =
-  "Pedidos por WhatsApp, inventario y compras, caja y marketing automático en un solo sistema, hecho para los negocios locales.";
+  "Recibí pedidos por WhatsApp, llevá la caja y controlá el inventario desde el celular. Hecho en Costa Rica para sodas, pulperías, salones y otros negocios de barrio.";
 
 // Base de Open Graph. Las páginas que definen su propio openGraph deben
 // partir de esta, porque Next reemplaza el objeto completo en vez de combinarlo.

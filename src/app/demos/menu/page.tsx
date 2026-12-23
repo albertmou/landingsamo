@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import BotonTema from "@/app/components/marca/BotonTema";
 import { ArrowLeft, Minus, Plus, MessageCircle, MapPin, Phone } from "lucide-react";
 import { businessInfo, formatColones, menu } from "@/app/data/menu";
 
@@ -39,11 +40,14 @@ export default function MenuDemoPage() {
 
   return (
     <div className="min-h-screen text-[var(--texto)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-white/80 backdrop-blur px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-[var(--barra)] backdrop-blur px-6 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--texto-2)] hover:text-[var(--texto)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="eyebrow">Demo · menú digital</span>
+        <div className="flex items-center gap-2">
+          <span className="eyebrow">Demo · menú digital</span>
+          <BotonTema />
+        </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-10 grid lg:grid-cols-[1fr_340px] gap-10">
@@ -156,8 +160,8 @@ export default function MenuDemoPage() {
             </button>
           )}
           <p className="text-[13px] text-[var(--texto-2)]">
-            Demo de Deep con el menú real de Soda 506. En producción, el botón envía el pedido
-            directo al WhatsApp del negocio y el dueño actualiza precios desde un panel.
+            Demo de Deep con el menú real de Soda 506. En la versión para clientes, el pedido llega
+            directo al WhatsApp del negocio y los precios se cambian desde un panel.
           </p>
         </aside>
       </main>

@@ -26,8 +26,8 @@ export default function TuRueda() {
         <div>
           <h2>Tu negocio tiene su propia rueda</h2>
           <p className="lead">
-            Antes, el dibujo de la carreta decía de dónde venías. Escribí el nombre de tu negocio y
-            mirá la tuya. Cambiás una letra y cambia el dibujo.
+            En las carretas, el dibujo de la rueda decía de qué región venías. Escribí el nombre de tu
+            negocio y mirá cómo se ve la tuya.
           </p>
           <label htmlFor="nombre-rueda">Nombre del negocio</label>
           <input
@@ -39,10 +39,10 @@ export default function TuRueda() {
           />
           <div className="botones">
             <button type="button" className="btn oscuro" onClick={oir}>
-              Escuchar su canto
+              Escuchar cómo suena
             </button>
             <a href="#contacto" className="btn">
-              Usarla en mi negocio
+              Quiero probar Deep
             </a>
           </div>
           <div className="ejemplos" role="group" aria-label="Probar con ejemplos">

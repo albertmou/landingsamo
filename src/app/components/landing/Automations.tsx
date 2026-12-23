@@ -22,7 +22,10 @@ export default function Automations() {
   return (
     <section id="automatizaciones" className="solas">
       <div className="ancho">
-        <h2>Pasa una cosa y lo demás se acomoda</h2>
+        <h2>Pasa algo en tu negocio y Deep hace el resto</h2>
+        <p className="lead nota-solas">
+          Así va a funcionar con todas las herramientas conectadas. Algunas todavía están en desarrollo.
+        </p>
         <div className="caja">
           <div role="tablist" aria-label="Ejemplos de automatizaciones" aria-orientation="vertical" className="pestanas">
             {automations.map((item, i) => (

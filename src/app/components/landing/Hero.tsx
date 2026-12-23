@@ -1,12 +1,12 @@
 import HeroRueda from "./HeroRueda";
 
-const promesas = ["3 meses gratis para pilotos", "Sin contrato", "Desde tu celular"];
+const promesas = ["3 meses gratis para los primeros negocios", "Sin contrato", "Te ayudamos a empezar"];
 
 // Cerros del Valle Central, de lejos a cerca. Cada uno sube a su ritmo.
 const cerros = [
-  { color: "#86C3CF", sube: 0.32, d: "M0 170C140 120 240 40 380 70S620 150 760 90 980 10 1120 50 1330 130 1440 100V300H0Z" },
-  { color: "#3E9A7E", sube: 0.18, d: "M0 210C160 150 300 200 460 160S760 90 920 150 1240 230 1440 150V300H0Z" },
-  { color: "#1F7A54", sube: 0.05, d: "M0 262C220 200 420 270 660 240S1080 190 1440 250V300H0Z" },
+  { clase: "c1", sube: 0.32, d: "M0 170C140 120 240 40 380 70S620 150 760 90 980 10 1120 50 1330 130 1440 100V300H0Z" },
+  { clase: "c2", sube: 0.18, d: "M0 210C160 150 300 200 460 160S760 90 920 150 1240 230 1440 150V300H0Z" },
+  { clase: "c3", sube: 0.05, d: "M0 262C220 200 420 270 660 240S1080 190 1440 250V300H0Z" },
 ];
 
 export default function Hero() {
@@ -14,21 +14,21 @@ export default function Hero() {
     <section className="heroe">
       <div className="cerros" aria-hidden="true">
         {cerros.map((c) => (
-          <svg key={c.color} viewBox="0 0 1440 300" preserveAspectRatio="none" data-sube={c.sube}>
-            <path fill={c.color} d={c.d} />
+          <svg key={c.clase} className={c.clase} viewBox="0 0 1440 300" preserveAspectRatio="none" data-sube={c.sube}>
+            <path d={c.d} />
           </svg>
         ))}
       </div>
       <div className="ancho">
         <div>
-          <h1>Hacé que tu negocio ruede solo</h1>
+          <h1>Que tu negocio ruede sin enredos</h1>
           <p className="lead">
-            Pedidos por WhatsApp, caja e inventario en un solo lugar. Hecho para sodas, pulperías,
-            salones y los negocios de tu pueblo.
+            Recibí pedidos por WhatsApp, llevá la caja y controlá el inventario desde el celular.
+            Hecho en Costa Rica para sodas, pulperías, salones y otros negocios de barrio.
           </p>
           <div className="botones">
             <a href="#contacto" className="btn btn-primary">
-              Quiero ser negocio piloto
+              Probar gratis
             </a>
             <a href="#demos" className="btn">
               Ver las demos

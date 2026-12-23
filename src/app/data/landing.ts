@@ -26,45 +26,45 @@ export const modules: Module[] = [
   {
     key: "pedidos",
     name: "Pedidos y catálogo",
-    pitch: "Tu menú o catálogo en el celular del cliente, con pedidos que llegan completos a tu WhatsApp.",
-    features: ["Catálogo con fotos y precios", "Carrito y pedido armado", "Link y código QR para compartir"],
+    pitch: "Tus clientes ven el menú o catálogo en su celular y el pedido te llega completo por WhatsApp.",
+    features: ["Catálogo con fotos y precios", "Total calculado y notas del cliente", "Enlace y código QR para compartir"],
     status: "Demo disponible",
     demo: "/demos/menu",
   },
   {
     key: "inventario",
     name: "Inventario y compras",
-    pitch: "Tomale una foto a la factura del proveedor y tu inventario se actualiza, sin escribir línea por línea.",
-    features: ["Facturas leídas desde una foto", "La imagen original queda guardada", "Existencias y costos al día"],
+    pitch: "Tomale una foto a la factura del proveedor, revisá los datos y tu inventario queda al día.",
+    features: ["Facturas leídas desde una foto", "La foto original queda guardada", "Cantidades y costos actualizados"],
     status: "Demo disponible",
     demo: "/demos/inventario",
   },
   {
     key: "citas",
     name: "Citas y reservas",
-    pitch: "Tus clientes reservan solos y reciben el recordatorio, para que no se te vacíe la agenda.",
-    features: ["Agenda en línea 24/7", "Recordatorios por WhatsApp", "Menos ausencias y llamadas"],
+    pitch: "Tus clientes reservan en línea y reciben un recordatorio antes de la cita.",
+    features: ["Reservas a cualquier hora", "Recordatorios por WhatsApp", "Menos ausencias y llamadas"],
     status: "En desarrollo",
   },
   {
     key: "marketing",
     name: "Marketing automático",
-    pitch: "Promociones y mensajes que salen solos en el momento justo, sin que tengás que acordarte.",
+    pitch: "Dejá listas tus promociones y mensajes, y se envían el día que corresponde.",
     features: ["Campañas por WhatsApp", "Publicaciones programadas", "Pedido de reseñas en Google"],
     status: "Próximamente",
   },
   {
     key: "clientes",
     name: "Clientes y fidelización",
-    pitch: "Conocé a tus clientes frecuentes y dales razones para volver.",
+    pitch: "Mirá quiénes te compran seguido y dales razones para volver.",
     features: ["Historial de cada cliente", "Tarjeta de lealtad digital", "Cupones de cumpleaños"],
     status: "Próximamente",
   },
   {
     key: "caja",
     name: "Caja y finanzas",
-    pitch: "El centro de todo. Registrá ventas y gastos en segundos y mirá cuánto ganás de verdad cada mes.",
-    features: ["Utilidad y margen al instante", "Consejos según tus números", "Exportá para tu contador"],
+    pitch: "Anotá ventas y gastos en segundos y mirá cuánto te queda de verdad cada mes.",
+    features: ["Tu ganancia del mes, siempre a la vista", "Consejos según tus números", "Archivo listo para tu contador"],
     status: "Demo disponible",
     demo: "/demos/caja",
   },
@@ -73,27 +73,27 @@ export const modules: Module[] = [
 export const problems = [
   {
     title: "Pedidos que se pierden en el chat",
-    text: "Mensajes, audios y fotos del menú que nadie actualiza. Al final del día no sabés qué se vendió.",
+    text: "Mensajes, audios y fotos de un menú viejo. Al final del día no sabés bien qué se vendió.",
   },
   {
     title: "Cuentas en un cuaderno",
-    text: "Se vende bien, pero a fin de mes no queda claro cuánto se ganó ni a dónde se fue la plata.",
+    text: "Se vende bien, pero a fin de mes no está claro cuánto quedó ni en qué se fue la plata.",
   },
   {
     title: "Se acaba el producto sin aviso",
-    text: "Te das cuenta cuando un cliente lo pide. Las compras al proveedor se hacen a ojo y de urgencia.",
+    text: "Te das cuenta cuando un cliente lo pide, y toca comprar a la carrera.",
   },
   {
-    title: "Citas por llamada y clientes que no llegan",
-    text: "La agenda vive en la cabeza o en una libreta, y cada ausencia es dinero perdido.",
+    title: "Clientes que no llegan a la cita",
+    text: "La agenda está en una libreta, nadie les recuerda, y ese espacio ya no se vende.",
   },
   {
-    title: "Redes sociales sin tiempo",
-    text: "Sabés que deberías publicar y hacer promociones, pero el día no alcanza para atender y además vender en línea.",
+    title: "No hay tiempo para las redes",
+    text: "Sabés que conviene publicar promociones, pero primero hay que atender.",
   },
   {
     title: "Clientes que no vuelven",
-    text: "No hay forma de saber quién dejó de venir ni de invitarlo de nuevo.",
+    text: "No hay forma de saber quién dejó de venir ni de invitarlo otra vez.",
   },
 ];
 
@@ -111,22 +111,22 @@ export const automations: Automation[] = [
     label: "Llega un pedido",
     trigger: "Un cliente hace un pedido desde tu catálogo",
     steps: [
-      "Te llega completo a WhatsApp, con total y notas",
-      "Se registra la venta en la caja",
+      "Te llega completo por WhatsApp, con total y notas",
+      "La venta queda anotada en la caja",
       "Se descuenta del inventario lo que se usó",
     ],
-    result: "Cero pedidos perdidos y la caja cuadra sola.",
+    result: "El pedido, la caja y el inventario quedan al día.",
   },
   {
     id: "stock",
     label: "Se acaba un producto",
     trigger: "Un producto baja de su cantidad mínima",
     steps: [
-      "Recibís una alerta antes de quedarte sin nada",
-      "Se arma la orden de compra para ese proveedor",
+      "Recibís un aviso antes de quedarte sin nada",
+      "Deep prepara la orden de compra para ese proveedor",
       "La enviás por WhatsApp o correo con un toque",
     ],
-    result: "Compras a tiempo, sin contar estantes a mano.",
+    result: "Comprás a tiempo, sin contar estantes a mano.",
   },
   {
     id: "cita",
@@ -134,8 +134,8 @@ export const automations: Automation[] = [
     trigger: "Falta un día para una cita agendada",
     steps: [
       "El cliente recibe un recordatorio por WhatsApp",
-      "Puede confirmar o reprogramar con un toque",
-      "Tu agenda se actualiza sola",
+      "Confirma o cambia la hora con un toque",
+      "Tu agenda se actualiza",
     ],
     result: "Menos ausencias y menos llamadas.",
   },
@@ -144,17 +144,17 @@ export const automations: Automation[] = [
     label: "Un cliente no vuelve",
     trigger: "Un cliente frecuente lleva 30 días sin comprar",
     steps: [
-      "Se detecta en el historial de clientes",
-      "Se le envía un mensaje con un cupón",
-      "Vos ves cuántos regresaron gracias a la campaña",
+      "Deep lo nota en el historial de clientes",
+      "Le envía un mensaje con un cupón",
+      "Vos ves cuántos clientes regresaron",
     ],
-    result: "Clientes que vuelven sin que tengás que perseguirlos.",
+    result: "Tus clientes saben que los esperás de vuelta.",
   },
 ];
 
 export const industries = [
-  { name: "Sodas y restaurantes", text: "Menú digital, pedidos por WhatsApp y control de insumos." },
-  { name: "Pulperías y minisúper", text: "Inventario, compras a proveedores y fiado bajo control." },
+  { name: "Sodas y restaurantes", text: "Menú digital, pedidos por WhatsApp y control de ingredientes." },
+  { name: "Pulperías y minisúper", text: "Inventario, compras a proveedores y cuentas de fiado." },
   { name: "Salones y barberías", text: "Agenda en línea, recordatorios y clientes frecuentes." },
   { name: "Ferreterías y tiendas", text: "Catálogo, existencias y cotizaciones rápidas." },
   { name: "Panaderías y repostería", text: "Encargos, producción del día y entregas." },
@@ -164,19 +164,19 @@ export const industries = [
 export const steps = [
   {
     title: "Diagnóstico gratis",
-    text: "Visitamos tu negocio o hablamos por llamada para entender qué te quita tiempo y dinero.",
+    text: "Te visitamos o te llamamos para entender qué te quita tiempo y plata.",
   },
   {
-    title: "Lo configuramos por ti",
-    text: "Cargamos tu catálogo, tus productos y tus precios. No tenés que aprender nada técnico.",
+    title: "Lo dejamos listo",
+    text: "Cargamos tu catálogo, tus productos y tus precios por vos.",
   },
   {
     title: "Te enseñamos a usarlo",
-    text: "Una capacitación corta para ti y tu equipo, en tu celular, con tu propio negocio.",
+    text: "Una capacitación corta para vos y tu equipo, con los datos de tu propio negocio.",
   },
   {
-    title: "Te acompañamos",
-    text: "Seguimos cerca, por WhatsApp, y ajustamos el sistema conforme tu negocio crece.",
+    title: "Seguimos en contacto",
+    text: "Nos escribís por WhatsApp cuando tengás dudas o necesités un cambio.",
   },
 ];
 
@@ -196,63 +196,63 @@ export const plans: Plan[] = [
     name: "Piloto",
     price: "Gratis",
     period: "por 3 meses",
-    description: "Para los primeros negocios que nos ayuden a construir Deep.",
+    description: "Para los primeros negocios que prueben Deep y nos digan qué mejorar.",
     features: [
-      "Todos los módulos disponibles",
+      "Todas las herramientas disponibles",
       "Configuración y capacitación incluidas",
-      "Línea directa por WhatsApp",
-      "A cambio de tu opinión honesta",
+      "Ayuda directa por WhatsApp",
+      "A cambio, tu opinión sincera",
     ],
-    cta: "Quiero ser piloto",
+    cta: "Probar gratis",
     highlight: true,
   },
   {
     name: "Esencial",
     price: "₡15 000",
     period: "al mes",
-    description: "Para ordenar las ventas y los pedidos.",
-    features: ["Pedidos y catálogo", "Caja y finanzas", "1 usuario", "Soporte por WhatsApp"],
-    cta: "Empezar con Esencial",
+    description: "Para ordenar pedidos y ventas.",
+    features: ["Pedidos y catálogo", "Caja y finanzas", "Para 1 persona", "Ayuda por WhatsApp"],
+    cta: "Elegir Esencial",
   },
   {
     name: "Negocio",
     price: "₡29 000",
     period: "al mes",
-    description: "Para automatizar el día a día completo.",
+    description: "Para manejar todo el negocio desde un solo lugar.",
     features: [
       "Todo lo de Esencial",
       "Inventario y compras",
       "Citas y reservas",
-      "Automatizaciones y hasta 3 usuarios",
+      "Automatizaciones, para hasta 3 personas",
     ],
-    cta: "Empezar con Negocio",
+    cta: "Elegir Negocio",
   },
 ];
 
 export const faqs = [
   {
     q: "¿Necesito computadora?",
-    a: "No. Deep está pensado para usarse desde el celular. Si tenés computadora o tablet, también funciona ahí.",
+    a: "No. Deep está hecho para usarse desde el celular. También funciona en computadora y tablet.",
   },
   {
     q: "¿Funciona con mi WhatsApp de siempre?",
-    a: "Sí. Los pedidos y los recordatorios llegan a tu número actual. No tenés que cambiar de número ni instalar nada raro.",
+    a: "Sí. Los pedidos y los recordatorios llegan a tu número actual. No hay que cambiar de número.",
   },
   {
-    q: "¿Qué pasa con mis datos?",
-    a: "Tus datos son tuyos. Los guardamos de forma segura, no los vendemos ni los compartimos, y podés descargarlos cuando querás.",
+    q: "¿De quién son mis datos?",
+    a: "Son tuyos. Los guardamos de forma segura, no los vendemos ni los compartimos, y podés descargarlos cuando querás.",
   },
   {
     q: "¿Hacen facturación electrónica?",
-    a: "Todavía no. Está en nuestros planes porque sabemos que es una necesidad real. Mientras tanto, Deep exporta tus ventas para tu contador.",
+    a: "Todavía no, pero está en nuestros planes. Mientras tanto, podés descargar tus ventas en un archivo para tu contador.",
   },
   {
-    q: "¿Tengo que firmar un contrato?",
-    a: "No. Pagás mes a mes y podés cancelar cuando querás. El programa piloto es gratis y sin compromiso.",
+    q: "¿Hay que firmar contrato?",
+    a: "No. Pagás mes a mes y podés cancelar cuando querás. Los tres meses del plan Piloto son gratis y sin compromiso.",
   },
   {
-    q: "¿Qué significa ser negocio piloto?",
-    a: "Usás Deep gratis durante 3 meses mientras lo terminamos de construir. A cambio, nos contás qué funciona, qué no y qué te falta.",
+    q: "¿Qué es el plan Piloto?",
+    a: "Usás Deep gratis durante 3 meses mientras lo terminamos de construir. A cambio, nos contás qué te sirve, qué no y qué te hace falta.",
   },
 ];
 
@@ -269,7 +269,7 @@ export const businessTypes = [
 export const caseStudy = {
   name: "Soda 506",
   place: "San Antonio de Escazú",
-  text: "Empezamos con el diseño de su identidad y sus promociones. Su menú real es la base de nuestra demo de pedidos por WhatsApp: así nace Deep, de problemas concretos de negocios como este.",
+  text: "Primero diseñamos la imagen y las promociones de Soda 506. Después usamos su menú real para la demo de pedidos por WhatsApp. De negocios como ese salen las ideas de Deep.",
   images: [1, 2, 3].map((n) => ({
     src: `/portafolio/Soda506/Soda506P${n}.jpg`,
     width: 1080,
