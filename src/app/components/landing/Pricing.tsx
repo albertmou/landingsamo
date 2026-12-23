@@ -4,9 +4,9 @@ export default function Pricing() {
   return (
     <section id="precios" className="precios">
       <div className="ancho">
-        <h2>Precios claros, mes a mes</h2>
+        <h2>Cuánto cuesta</h2>
         <p className="lead" style={{ marginTop: 16 }}>
-          Precios de lanzamiento en colones. Sin contrato: cancelás cuando querás.
+          Son precios de lanzamiento, en colones. No hay contrato: cancelás cuando querás.
         </p>
         <div className="planes">
           {plans.map((p) => (

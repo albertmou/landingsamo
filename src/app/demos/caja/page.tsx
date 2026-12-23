@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import BotonTema from "@/app/components/marca/BotonTema";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -113,11 +114,14 @@ export default function CajaDemoPage() {
 
   return (
     <div className="min-h-screen text-[var(--texto)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-white/80 backdrop-blur px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-[var(--barra)] backdrop-blur px-6 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--texto-2)] hover:text-[var(--texto)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="eyebrow">Demo · control de caja</span>
+        <div className="flex items-center gap-2">
+          <span className="eyebrow">Demo · control de caja</span>
+          <BotonTema />
+        </div>
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-10 space-y-8">

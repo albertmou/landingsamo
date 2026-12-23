@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { caseStudy } from "@/app/data/landing";
 
 const demos = [
-  { href: "/demos/menu", title: `Pedir del menú de ${caseStudy.name}` },
-  { href: "/demos/inventario", title: "Leer una factura con una foto" },
-  { href: "/demos/caja", title: "Llevar la caja del mes" },
+  { href: "/demos/menu", title: `Hacer un pedido en ${caseStudy.name}` },
+  { href: "/demos/inventario", title: "Subir una factura con una foto" },
+  { href: "/demos/caja", title: "Ver la caja del mes" },
 ];
 
 export default function Demos() {
@@ -14,9 +14,9 @@ export default function Demos() {
     <section id="demos" className="real">
       <div className="ancho">
         <div>
-          <h2>Empezó en una soda de Escazú</h2>
+          <h2>Todo empezó en una soda de Escazú</h2>
           <p>{caseStudy.text}</p>
-          <p>Tres módulos ya se pueden probar, sin registrarte:</p>
+          <p>Probá estas tres demos. No hay que registrarse:</p>
           <div className="demos">
             {demos.map((d) => (
               <Link key={d.href} href={d.href}>

@@ -72,10 +72,10 @@ const categoryTip: Record<ExpenseCategory, string> = {
   Alquiler: "Es un costo fijo: si no se puede bajar, la meta es vender más en el mismo espacio.",
   "Servicios (luz, agua, gas, internet)":
     "Revisá equipos encendidos sin uso, fugas y si tu plan de internet o teléfono es el adecuado.",
-  Transporte: "Agrupa compras y entregas por zona para hacer menos viajes.",
+  Transporte: "Agrupá compras y entregas por zona para hacer menos viajes.",
   Publicidad: "Anotá cuántas ventas trae cada promoción para invertir solo en lo que funciona.",
   Mantenimiento: "Un mantenimiento preventivo suele salir más barato que una reparación de emergencia.",
-  Otros: "Clasifica esos gastos en una categoría concreta para entender mejor a dónde va el dinero.",
+  Otros: "Clasificá esos gastos en una categoría concreta para entender mejor a dónde va el dinero.",
 };
 
 /**
@@ -125,7 +125,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
   const evalProfit = canProject ? projProfit : profit;
   const evalMargin = canProject ? (projProfit / projSales) * 100 : margin;
   const marginLabel = canProject ? "margen estimado al cierre" : "margen";
-  const revisar = topCat ? ` Empieza por revisar ${topCat.toLowerCase()}, que suma ${colones(topAmount)}.` : "";
+  const revisar = topCat ? ` Empezá por revisar ${topCat.toLowerCase()}, que suma ${colones(topAmount)}.` : "";
 
   // 1. Ventas y resultado del mes
   if (totalSales === 0 && totalExpenses > 0) {
@@ -133,7 +133,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       id: "no-sales",
       tone: "warn",
       title: "Hay gastos, pero ninguna venta registrada",
-      text: `Llevas ${colones(totalExpenses)} en gastos este mes. Si sí vendiste, regístralo para que la utilidad sea real.`,
+      text: `Llevás ${colones(totalExpenses)} en gastos este mes. Si sí vendiste, registralo para que la utilidad sea real.`,
     });
   } else if (evalProfit < 0) {
     out.push({
@@ -153,7 +153,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       out.push({
         id: "temp-negative",
         tone: "info",
-        title: "Por ahora vas en negativo, pero el mes pinta bien",
+        title: "Por ahora vas en negativo, pero el mes va bien",
         text: `Ya pagaste gastos fijos como alquiler o planilla. Si las ventas siguen así, cerrarías con utilidad de ${colones(
           round100(projProfit),
         )}.`,
@@ -194,7 +194,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
         id: "expenses-outpace",
         tone: "warn",
         title: "Los gastos crecen más rápido que las ventas",
-        text: `Comparado con ${range}, los gastos subieron ${pct(expChange)} y las ventas ${pct(salesChange)}. Si sigue así, la utilidad se va a encoger.`,
+        text: `Comparado con ${range}, los gastos subieron ${pct(expChange)} y las ventas ${pct(salesChange)}. Si sigue así, la utilidad va a bajar.`,
       });
     } else if (salesChange <= -10) {
       out.push({
@@ -208,7 +208,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
         id: "sales-up",
         tone: "good",
         title: `Las ventas subieron ${pct(salesChange)}`,
-        text: `Comparado con ${range}. Identifica qué lo causó (una promoción, un producto nuevo, la temporada) para repetirlo.`,
+        text: `Comparado con ${range}. Fijate qué lo causó (una promoción, un producto nuevo, la temporada) para repetirlo.`,
       });
     }
   }
@@ -281,10 +281,10 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
     out.push({
       id: "break-even",
       tone: "info",
-      title: `Necesitas vender ${colones(needed)} al día`,
+      title: `Necesitás vender ${colones(needed)} al día`,
       text: `Es el promedio diario para cubrir tus gastos al ritmo actual${
         totalSales > 0 ? `; hoy vendés en promedio ${colones(current)} al día` : ""
-      }. Úsalo como meta mínima de venta.`,
+      }. Usalo como meta mínima de venta.`,
     });
   }
 
@@ -294,8 +294,8 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
     out.push({
       id: "reserve",
       tone: "good",
-      title: "Aparta una reserva para emergencias",
-      text: `Si guardas el 10% de la utilidad (${colones(reserve)}) cada mes, en un año tendrías unos ${colones(
+      title: "Apartá una reserva para emergencias",
+      text: `Si guardás el 10% de la utilidad (${colones(reserve)}) cada mes, en un año tendrías unos ${colones(
         reserve * 12,
       )} para imprevistos.`,
     });

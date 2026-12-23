@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import BotonTema from "@/app/components/marca/BotonTema";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -157,7 +158,7 @@ export default function InventarioDemoPage() {
       if (!res.ok || !json.factura) {
         return fail(
           res.status === 503
-            ? "La lectura automática no está activa en este sitio todavía. Puedes llenar los datos a mano o probar con la factura de ejemplo."
+            ? "La lectura automática no está activa en este sitio todavía. Podés llenar los datos a mano o probar con la factura de ejemplo."
             : (json.message ?? "No pudimos leer la factura."),
         );
       }
@@ -247,11 +248,14 @@ export default function InventarioDemoPage() {
 
   return (
     <div className="min-h-screen text-[var(--texto)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-white/80 backdrop-blur px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-[var(--barra)] backdrop-blur px-6 py-4 flex items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--texto-2)] hover:text-[var(--texto)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="eyebrow">Demo · inventario</span>
+        <div className="flex items-center gap-2">
+          <span className="eyebrow">Demo · inventario</span>
+          <BotonTema />
+        </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-10 space-y-10">
@@ -435,7 +439,7 @@ export default function InventarioDemoPage() {
           </h2>
           {invoices.length === 0 ? (
             <p className="mt-4 card p-6 text-[15px] text-[var(--texto-2)]">
-              Aquí verás cada factura con su imagen original y lo que se transcribió.
+              Aquí vas a ver cada factura con su imagen original y lo que se transcribió.
             </p>
           ) : (
             <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -57,10 +57,11 @@ export default function Contact() {
       </div>
       <div className="ancho">
         <div>
-          <h2>Subite de primero</h2>
+          <h2>Empezá gratis</h2>
           <p className="lead">
-            Contanos de tu negocio. Te escribimos por WhatsApp en menos de 24 horas para un
-            diagnóstico gratis, sin compromiso. Si entrás como piloto, son tres meses gratis.
+            Contanos de tu negocio y te escribimos por WhatsApp en menos de 24 horas. La primera
+            conversación es gratis y sin compromiso. Los primeros negocios usan Deep tres meses sin
+            pagar.
           </p>
         </div>
         <form action="https://formspree.io/f/xkndqpjd" method="post" className="hoja" noValidate onSubmit={enviar}>
@@ -110,13 +111,13 @@ export default function Contact() {
             </div>
           </div>
           <div>
-            <label htmlFor="c-mensaje">¿Qué te quita más tiempo hoy? (opcional)</label>
+            <label htmlFor="c-mensaje">¿Qué es lo que más tiempo te quita? (opcional)</label>
             <textarea id="c-mensaje" name="mensaje" rows={3} />
           </div>
           <button type="submit" className="btn btn-primary">
-            Quiero ser negocio piloto
+            Quiero probar Deep
           </button>
-          <p className="chico">Solo usamos tus datos para contactarte sobre Deep.</p>
+          <p className="chico">Usamos tus datos solo para escribirte sobre Deep.</p>
         </form>
       </div>
     </section>

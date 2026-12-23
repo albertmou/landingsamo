@@ -33,13 +33,29 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Corre antes de pintar para que nadie vea un destello blanco de noche. Usa lo
+// que la persona eligió; si no ha elegido, sigue al sistema.
+const temaInicial = `(() => {
+  const sistema = matchMedia("(prefers-color-scheme: dark)");
+  const poner = () => {
+    let guardado;
+    try { guardado = localStorage.getItem("deep-tema"); } catch {}
+    document.documentElement.dataset.tema = guardado || (sistema.matches ? "oscuro" : "claro");
+  };
+  poner();
+  sistema.addEventListener("change", poner);
+})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-CR" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
+    <html lang="es-CR" data-scroll-behavior="smooth" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
+      </head>
       <body className="font-body">
         {children}
         <Footer />

@@ -48,4 +48,6 @@ negocio tiene la suya, generada a partir de su nombre.
 - **Color de acción:** solo el naranja carreta (`--accion`).
 - **Efectos:** vidrio solo en lo que flota sobre una escena, relieve solo en controles, y todo
   respeta «reducir movimiento».
-- **Voz:** de vos, con frases cortas.
+- **Modo oscuro:** `data-tema` en `<html>`. Sigue al sistema hasta que la persona elige con el
+  botón. Los colores de cada modo están en `globals.css`; no escribir colores fijos en las páginas.
+- **Voz:** de vos, con frases cortas y palabras de todos los días. Lo que aún no existe se dice.

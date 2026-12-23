@@ -64,10 +64,10 @@ export default function Modules() {
   return (
     <section id="soluciones" className="piezas">
       <div className="ancho">
-        <h2>Seis piezas que giran juntas</h2>
+        <h2>Seis herramientas que trabajan juntas</h2>
         <p className="lead" style={{ marginTop: 16 }}>
-          Empezá con lo que más te duele y sumá las demás cuando las necesités. Un pedido actualiza
-          la caja, el inventario y tus clientes.
+          Empezá con la que más te urge y sumá las demás cuando las ocupés. Hoy ya podés probar
+          tres: pedidos, inventario y caja.
         </p>
         <div className="cols">
           <div className="pegada">

@@ -4,7 +4,7 @@ export default function Industries() {
   return (
     <section className="quienes">
       <div className="ancho">
-        <h2>Para negocios como el tuyo</h2>
+        <h2>¿Para qué negocios es?</h2>
         <ul>
           {industries.map((i) => (
             <li key={i.name}>

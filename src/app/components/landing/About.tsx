@@ -16,17 +16,17 @@ export default function About() {
           />
           <h3>Christopher Monge</h3>
           <p>
-            Desarrollador y contador. Leo un negocio como leo un código. Deep nace de ver los mismos
-            problemas una y otra vez en los negocios de mi pueblo, y de saber que se resuelven con
-            tecnología bien hecha y a un precio justo.
+            Soy desarrollador y contador. Hice Deep porque veía los mismos enredos una y otra vez en
+            los negocios de mi pueblo: pedidos perdidos, cuentas en cuadernos y compras a última
+            hora. Eso se puede resolver bien y a un precio justo.
           </p>
           <p>
-            También creamos DeepBug, nuestra revista de tecnología en español sobre inteligencia
-            artificial, gaming y ciberseguridad.
+            También hacemos DeepBug, una revista en español sobre inteligencia artificial, videojuegos
+            y ciberseguridad.
           </p>
         </div>
         <div>
-          <h2>Lo que más preguntan</h2>
+          <h2>Preguntas frecuentes</h2>
           <div style={{ marginTop: 26 }}>
             {faqs.map((f) => (
               <details key={f.q}>

@@ -5,7 +5,7 @@ export default function HowItWorks() {
   return (
     <section id="como-funciona" className="empezar">
       <div className="ancho">
-        <h2>De la libreta al sistema, con ayuda</h2>
+        <h2>Te ayudamos a dejar la libreta</h2>
         <ol>
           {steps.map((s) => (
             <li key={s.title}>

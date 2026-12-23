@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { C, palabraInterior, ruedaInterior } from "@/lib/marca/rueda";
 
-export const alt = "Deep: hacé que tu negocio ruede solo";
+export const alt = "Deep: que tu negocio ruede sin enredos";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,7 +38,7 @@ export default async function OpengraphImage() {
         <img src={palabra} width={235} height={108} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontFamily: "Gabarito", lineHeight: 1.02, letterSpacing: -2, maxWidth: 560 }}>
-            Hacé que tu negocio ruede solo
+            Que tu negocio ruede sin enredos
           </div>
           <div style={{ fontSize: 31, marginTop: 24, maxWidth: 520, lineHeight: 1.35 }}>
             Pedidos por WhatsApp, caja e inventario desde tu celular.

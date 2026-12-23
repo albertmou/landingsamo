@@ -3,7 +3,7 @@ import { baseOpenGraph } from "@/app/site";
 
 const title = "Demo: control de ventas y gastos";
 const description =
-  "Registra ventas y gastos, mira la utilidad y el margen del mes y exporta a CSV. Demo de Deep.";
+  "Anotá ventas y gastos, mirá la utilidad y el margen del mes y descargá todo en un archivo CSV. Demo de Deep.";
 
 export const metadata: Metadata = {
   title,
