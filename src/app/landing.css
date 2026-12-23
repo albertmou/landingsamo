@@ -226,3 +226,26 @@ form.hoja{background:var(--superficie);color:var(--texto);border-radius:var(--r3
 .placa .junto{position:absolute;right:-14px;top:-14px;width:150px;height:94px;border-radius:18px;box-shadow:0 10px 30px rgb(6 33 42/.28)}
 @media(max-width:1000px){.probar ul{grid-template-columns:1fr 1fr}.compas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.probar ul{gap:28px 16px}.probar .simbolo{height:120px}.compas{grid-template-columns:repeat(3,minmax(0,1fr))}.placa .junto{right:0;width:112px;height:70px}}
+
+/* Páginas legales */
+.legal{background:var(--fondo);padding-bottom:96px}
+.legal-cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.legal-cabeza .marca{color:inherit}.legal-cabeza .palabra{height:40px;width:auto}
+.legal-volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--detalle)}
+.legal-volver svg{width:20px;height:20px}
+.legal-texto{max-width:72ch;margin-top:24px}
+.legal-texto h1{font-size:clamp(38px,5vw,60px)}
+.legal-texto h2{font-size:clamp(24px,2.6vw,30px);margin-top:44px}
+.legal-texto p,.legal-texto li{line-height:1.6}
+.legal-texto p{margin-top:14px}
+.legal-texto ul{margin-top:12px;padding-left:22px;list-style:disc;display:grid;gap:8px}
+.legal-texto a{color:var(--detalle);text-decoration:underline;text-underline-offset:3px}
+.legal-fecha{color:var(--texto-2);font-size:15px}
+.legal-aviso{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--hueco);border:2px solid var(--linea);font-weight:600}
+.legal-texto .lead{margin-top:22px}
+
+/* Consentimiento del formulario */
+.hoja .acepto{display:flex;align-items:flex-start;gap:12px;font-weight:400;margin:0}
+.hoja .acepto input{width:24px;min-height:24px;height:24px;flex:none;margin-top:2px;padding:0;accent-color:var(--accion)}
+.hoja .acepto a{color:var(--detalle);text-decoration:underline;text-underline-offset:3px}
+.pie-legal{margin-top:6px;font-size:15px}.pie-legal a{text-decoration:underline;text-underline-offset:3px}
