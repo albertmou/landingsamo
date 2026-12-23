@@ -57,7 +57,7 @@ export async function POST(req: Request) {
   if (rateLimited(ip)) {
     return json(429, {
       error: "limite",
-      message: "Llegaste al límite de facturas por hora en la demo. Intenta más tarde.",
+      message: "Llegaste al límite de facturas por hora en la demo. Intentá más tarde.",
     });
   }
 
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
   }
 
   if (!ACCEPTED_TYPES.includes(file.type as AcceptedType)) {
-    return json(415, { error: "tipo", message: "Sube una foto (JPG, PNG, WEBP) o un PDF." });
+    return json(415, { error: "tipo", message: "Subí una foto (JPG, PNG, WEBP) o un PDF." });
   }
   if (file.size > MAX_UPLOAD_BYTES) {
     return json(413, { error: "tamano", message: "El archivo pesa más de 4 MB." });
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
       console.error("transcribir: respuesta sin datos", response.stop_reason);
       return json(422, {
         error: "sin_datos",
-        message: "No pudimos leer la factura. Prueba con una foto más nítida o llénala a mano.",
+        message: "No pudimos leer la factura. Probá con una foto más nítida o llenala a mano.",
       });
     }
 
@@ -116,13 +116,13 @@ export async function POST(req: Request) {
     if (!invoice.es_factura) {
       return json(422, {
         error: "no_es_factura",
-        message: "La imagen no parece una factura. Revisa que hayas subido el archivo correcto.",
+        message: "La imagen no parece una factura. Revisá que hayas subido el archivo correcto.",
       });
     }
     return json(200, { factura: invoice });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) {
-      return json(429, { error: "limite", message: "Hay mucha demanda ahora mismo. Intenta en un minuto." });
+      return json(429, { error: "limite", message: "Hay mucha demanda ahora mismo. Intentá en un minuto." });
     }
     if (error instanceof Anthropic.APIError) {
       console.error("transcribir: error de la API", error.status, error.message);
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
     }
     return json(502, {
       error: "fallo",
-      message: "No pudimos transcribir la factura. Intenta de nuevo o llénala a mano.",
+      message: "No pudimos transcribir la factura. Intentá de nuevo o llenala a mano.",
     });
   }
 }

@@ -1,100 +1,122 @@
-import { businessTypes } from "@/app/data/landing";
+"use client";
 
-const label = "block text-[13px] text-[var(--paper-dim)] mb-2";
+import { useState } from "react";
+import { businessTypes } from "@/app/data/landing";
+import Rueda from "../marca/Rueda";
+
+type Campo = HTMLInputElement | HTMLSelectElement;
+
+const faltas: Record<string, string> = {
+  nombre: "Escribí tu nombre.",
+  negocio: "Escribí el nombre del negocio.",
+  tipo: "Elegí el tipo de negocio.",
+  whatsapp: "Escribí un número de 8 dígitos.",
+  email: "Revisá el correo: debe llevar @.",
+};
 
 export default function Contact() {
-  return (
-    <section id="contacto" className="scroll-mt-20 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-6 grid lg:grid-cols-[1fr_1.1fr] gap-12">
-        <div>
-          <p className="eyebrow mb-4">Programa piloto</p>
-          <h2 className="section-title !mb-0">
-            Sé de los primeros negocios <em>en usar Deep</em>
-          </h2>
-          <p className="mt-5 text-[17px] text-[var(--paper-dim)] max-w-md">
-            Cuéntanos de tu negocio. Te escribimos por WhatsApp para agendar un diagnóstico
-            gratis, sin compromiso.
-          </p>
-          <ul className="mt-8 space-y-3 text-[15px]">
-            <li className="flex gap-3">
-              <span className="font-mono text-[var(--accent-text)]">01</span> Respondemos en menos
-              de 24 horas.
-            </li>
-            <li className="flex gap-3">
-              <span className="font-mono text-[var(--accent-text)]">02</span> Diagnóstico de tu
-              negocio sin costo.
-            </li>
-            <li className="flex gap-3">
-              <span className="font-mono text-[var(--accent-text)]">03</span> Tres meses gratis si
-              entras como piloto.
-            </li>
-          </ul>
-        </div>
+  const [malos, setMalos] = useState<Record<string, boolean>>({});
 
-        <form action="https://formspree.io/f/xkndqpjd" method="post" className="card p-6 md:p-8 grid gap-5">
+  const revisar = (c: Campo) => {
+    const mal = !c.validity.valid;
+    setMalos((m) => ({ ...m, [c.name]: mal }));
+    return mal;
+  };
+  // Si algo falta se explica junto al campo; si todo está bien, el formulario
+  // se envía a Formspree de la forma normal.
+  const enviar = (e: React.FormEvent<HTMLFormElement>) => {
+    const campos = [...e.currentTarget.elements].filter(
+      (c): c is Campo => (c instanceof HTMLInputElement || c instanceof HTMLSelectElement) && c.name in faltas,
+    );
+    const conFalta = campos.filter(revisar);
+    if (conFalta.length) {
+      e.preventDefault();
+      conFalta[0].focus();
+    }
+  };
+  const campo = (name: string) => ({
+    id: `c-${name}`,
+    name,
+    "aria-invalid": malos[name] || undefined,
+    "aria-describedby": malos[name] ? `c-${name}-falta` : undefined,
+    onBlur: (e: React.FocusEvent<Campo>) => {
+      if (e.target.value) revisar(e.target);
+    },
+  });
+  const falta = (name: string) =>
+    malos[name] && (
+      <p className="falta" id={`c-${name}-falta`}>
+        {faltas[name]}
+      </p>
+    );
+
+  return (
+    <section id="contacto" className="cierre">
+      <div className="fondo" data-gira="0.06">
+        <Rueda nombre="Deep" />
+      </div>
+      <div className="ancho">
+        <div>
+          <h2>Subite de primero</h2>
+          <p className="lead">
+            Contanos de tu negocio. Te escribimos por WhatsApp en menos de 24 horas para un
+            diagnóstico gratis, sin compromiso. Si entrás como piloto, son tres meses gratis.
+          </p>
+        </div>
+        <form action="https://formspree.io/f/xkndqpjd" method="post" className="hoja" noValidate onSubmit={enviar}>
           <input type="hidden" name="_subject" value="Nuevo negocio interesado en Deep" />
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="par">
             <div>
-              <label htmlFor="c-nombre" className={label}>
-                Tu nombre
-              </label>
-              <input id="c-nombre" name="nombre" required autoComplete="name" className="field w-full p-3" />
+              <label htmlFor="c-nombre">Tu nombre</label>
+              <input {...campo("nombre")} required autoComplete="name" />
+              {falta("nombre")}
             </div>
             <div>
-              <label htmlFor="c-negocio" className={label}>
-                Nombre del negocio
-              </label>
-              <input id="c-negocio" name="negocio" required autoComplete="organization" className="field w-full p-3" />
+              <label htmlFor="c-negocio">Nombre del negocio</label>
+              <input {...campo("negocio")} required autoComplete="organization" />
+              {falta("negocio")}
             </div>
           </div>
           <div>
-            <label htmlFor="c-tipo" className={label}>
-              Tipo de negocio
-            </label>
-            <select id="c-tipo" name="tipo" required defaultValue="" className="field w-full p-3">
+            <label htmlFor="c-tipo">Tipo de negocio</label>
+            <select {...campo("tipo")} required defaultValue="">
               <option value="" disabled>
-                Elige una opción
+                Elegí una opción
               </option>
               {businessTypes.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
+            {falta("tipo")}
           </div>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="par">
             <div>
-              <label htmlFor="c-whatsapp" className={label}>
-                WhatsApp
-              </label>
+              <label htmlFor="c-whatsapp">WhatsApp</label>
               <input
-                id="c-whatsapp"
-                name="whatsapp"
+                {...campo("whatsapp")}
                 type="tel"
                 inputMode="tel"
                 required
+                pattern="[\d\s+\-]{8,}"
                 autoComplete="tel"
                 placeholder="8888-8888"
-                className="field w-full p-3"
               />
+              {falta("whatsapp")}
             </div>
             <div>
-              <label htmlFor="c-email" className={label}>
-                Correo (opcional)
-              </label>
-              <input id="c-email" name="email" type="email" autoComplete="email" className="field w-full p-3" />
+              <label htmlFor="c-email">Correo (opcional)</label>
+              <input {...campo("email")} type="email" autoComplete="email" />
+              {falta("email")}
             </div>
           </div>
           <div>
-            <label htmlFor="c-mensaje" className={label}>
-              ¿Qué te quita más tiempo hoy? (opcional)
-            </label>
-            <textarea id="c-mensaje" name="mensaje" rows={3} className="field w-full p-3" />
+            <label htmlFor="c-mensaje">¿Qué te quita más tiempo hoy? (opcional)</label>
+            <textarea id="c-mensaje" name="mensaje" rows={3} />
           </div>
-          <button type="submit" className="btn btn-primary !py-3.5 !text-[15px]">
+          <button type="submit" className="btn btn-primary">
             Quiero ser negocio piloto
           </button>
-          <p className="text-[12px] text-[var(--paper-dim)]">
-            Solo usamos tus datos para contactarte sobre Deep.
-          </p>
+          <p className="chico">Solo usamos tus datos para contactarte sobre Deep.</p>
         </form>
       </div>
     </section>

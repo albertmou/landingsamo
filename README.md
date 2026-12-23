@@ -36,7 +36,16 @@ npm run lint
 
 ## Diseño
 
-El sistema de diseño viene de DeepBug, la revista tech de Deep: fondo casi negro, Fraunces
-para títulos, Space Grotesk para texto, Space Mono para código y una retícula de circuito
-de fondo. Hay un solo acento, el azul petróleo de marca (`--bug`, `#2a5a7a`), y su versión
-clara (`--bug-light`) para texto sobre negro. Los tokens están en `src/app/globals.css`.
+La marca nace de la rueda de carreta costarricense: la «d» de Deep es una rueda, y cada
+negocio tiene la suya, generada a partir de su nombre.
+
+- **Tokens:** `src/app/globals.css`. Los estilos de la portada, en `src/app/landing.css`.
+- **Rueda y logo:** `src/lib/marca/rueda.ts` dibuja la rueda (SVG), el logo y el canto. El mismo
+  nombre da siempre la misma rueda.
+- **3D:** `src/lib/marca/escena.ts`, con three.js. Se descarga aparte; mientras carga, sin WebGL o
+  con ahorro de datos queda la rueda en SVG.
+- **Letras:** Gabarito para títulos y Atkinson Hyperlegible Next para texto.
+- **Color de acción:** solo el naranja carreta (`--accion`).
+- **Efectos:** vidrio solo en lo que flota sobre una escena, relieve solo en controles, y todo
+  respeta «reducir movimiento».
+- **Voz:** de vos, con frases cortas.

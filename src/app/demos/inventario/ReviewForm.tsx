@@ -4,8 +4,8 @@ import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import type { InvoiceData, InvoiceLine } from "@/lib/facturas/schema";
 import { checkTotals } from "./inventory";
 
-const field = "field w-full p-2.5 rounded-[3px] text-sm text-[var(--paper)]";
-const labelCls = "block text-[12px] text-[var(--paper-dim)] mb-1";
+const field = "field w-full p-2.5 rounded-xl text-sm text-[var(--texto)]";
+const labelCls = "block text-[12px] text-[var(--texto-2)] mb-1";
 
 const emptyLine = (): InvoiceLine => ({
   descripcion: "",
@@ -82,11 +82,11 @@ export default function ReviewForm({
 
       <fieldset>
         <legend className="font-display text-[22px] leading-tight mb-3">
-          Productos <span className="text-[14px] text-[var(--paper-dim)] font-body">({data.lineas.length})</span>
+          Productos <span className="text-[14px] text-[var(--texto-2)]">({data.lineas.length})</span>
         </legend>
         <ol className="space-y-3">
           {data.lineas.map((l, i) => (
-            <li key={i} className="rounded-[3px] border border-[var(--line)] bg-[var(--ink)] p-2.5 sm:p-3">
+            <li key={i} className="rounded-xl border border-[var(--linea)] bg-[var(--hueco)] p-2.5 sm:p-3">
               <div className="flex items-end gap-2">
                 <div className="flex-1">
                   <label htmlFor={`l-desc-${i}`} className={labelCls}>
@@ -103,7 +103,7 @@ export default function ReviewForm({
                   type="button"
                   aria-label={`Quitar producto ${i + 1}`}
                   onClick={() => set("lineas", data.lineas.filter((_, j) => j !== i))}
-                  className="h-[42px] w-[42px] grid place-items-center rounded-[3px] border border-[var(--line)] text-[var(--paper-dim)] hover:text-[var(--paper)] hover:border-[var(--bug)]"
+                  className="h-[42px] w-[42px] grid place-items-center rounded-xl border border-[var(--linea)] text-[var(--texto-2)] hover:text-[var(--texto)] hover:border-[var(--accion)]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -206,11 +206,11 @@ export default function ReviewForm({
       </div>
 
       {(warnings.length > 0 || data.observaciones) && (
-        <div role="status" className="rounded-[3px] border border-[var(--warn)] bg-[var(--ink)] p-4 space-y-2">
-          <p className="flex items-center gap-2 font-medium text-[var(--warn)]">
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" /> Revisa antes de guardar
+        <div role="status" className="rounded-xl border border-[var(--aviso)] bg-[var(--hueco)] p-4 space-y-2">
+          <p className="flex items-center gap-2 font-medium text-[var(--aviso)]">
+            <AlertTriangle className="h-4 w-4" aria-hidden="true" /> Revisá antes de guardar
           </p>
-          <ul className="list-disc pl-5 text-[14px] text-[var(--paper-dim)] space-y-1">
+          <ul className="list-disc pl-5 text-[14px] text-[var(--texto-2)] space-y-1">
             {data.observaciones && <li>{data.observaciones}</li>}
             {warnings.map((w) => (
               <li key={w}>{w}</li>

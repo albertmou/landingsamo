@@ -11,13 +11,8 @@ const config = {
     extend: {
       fontFamily: {
         // Variables definidas con next/font en src/app/layout.tsx
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Trebuchet MS", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-      },
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
       },
     },
   },

@@ -67,13 +67,13 @@ const categoryOf = (e: Entry): ExpenseCategory => e.category ?? "Otros";
 // Consejo según la categoría que más pesa en los gastos.
 const categoryTip: Record<ExpenseCategory, string> = {
   "Insumos y mercadería":
-    "Compara precios con otro proveedor y compra por volumen lo que más usas. Bajar un 5% aquí se nota directo en la utilidad.",
-  Planilla: "Revisa si los turnos coinciden con las horas de más venta.",
+    "Compará precios con otro proveedor y comprá por volumen lo que más usás. Bajar un 5% aquí se nota directo en la utilidad.",
+  Planilla: "Revisá si los turnos coinciden con las horas de más venta.",
   Alquiler: "Es un costo fijo: si no se puede bajar, la meta es vender más en el mismo espacio.",
   "Servicios (luz, agua, gas, internet)":
-    "Revisa equipos encendidos sin uso, fugas y si tu plan de internet o teléfono es el adecuado.",
+    "Revisá equipos encendidos sin uso, fugas y si tu plan de internet o teléfono es el adecuado.",
   Transporte: "Agrupa compras y entregas por zona para hacer menos viajes.",
-  Publicidad: "Anota cuántas ventas trae cada promoción para invertir solo en lo que funciona.",
+  Publicidad: "Anotá cuántas ventas trae cada promoción para invertir solo en lo que funciona.",
   Mantenimiento: "Un mantenimiento preventivo suele salir más barato que una reparación de emergencia.",
   Otros: "Clasifica esos gastos en una categoría concreta para entender mejor a dónde va el dinero.",
 };
@@ -101,8 +101,8 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       {
         id: "empty",
         tone: "info",
-        title: "Registra tus movimientos para recibir consejos",
-        text: "Anota tus ventas y tus gastos con su categoría. Con unos pocos registros ya podemos decirte cómo va tu negocio.",
+        title: "Registrá tus movimientos para recibir consejos",
+        text: "Anotá tus ventas y tus gastos con su categoría. Con unos pocos registros ya podemos decirte cómo va tu negocio.",
       },
     ];
   }
@@ -164,14 +164,14 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
         id: "low-margin",
         tone: "warn",
         title: `Tu ${marginLabel} es bajo: ${pct(evalMargin)}`,
-        text: `De cada ₡1 000 que vendes te quedarían ${colones(evalMargin * 10)}. Revisa si tus precios cubren el costo de lo que vendes.`,
+        text: `De cada ₡1 000 que vendés te quedarían ${colones(evalMargin * 10)}. Revisá si tus precios cubren el costo de lo que vendés.`,
       });
     } else if (evalMargin >= 30) {
       out.push({
         id: "good-margin",
         tone: "good",
         title: `Buen ${marginLabel}: ${pct(evalMargin)}`,
-        text: `De cada ₡1 000 que vendes te quedan ${colones(evalMargin * 10)}. Mantener los costos bajo control es lo que sostiene este resultado.`,
+        text: `De cada ₡1 000 que vendés te quedan ${colones(evalMargin * 10)}. Mantener los costos bajo control es lo que sostiene este resultado.`,
       });
     }
   }
@@ -201,7 +201,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
         id: "sales-down",
         tone: "warn",
         title: `Las ventas bajaron ${pct(-salesChange)}`,
-        text: `Comparado con ${range}. Revisa si cambió algo: horarios, precios, competencia o clientes frecuentes que dejaron de venir.`,
+        text: `Comparado con ${range}. Revisá si cambió algo: horarios, precios, competencia o clientes frecuentes que dejaron de venir.`,
       });
     } else if (salesChange >= 10) {
       out.push({
@@ -242,7 +242,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       id: "small-expenses",
       tone: "info",
       title: `${small.length} gastos pequeños suman ${colones(smallTotal)}`,
-      text: `Son el ${pct((smallTotal / totalExpenses) * 100)} de tus gastos. Uno a uno no se notan; juntos, sí. Revisa cuáles se pueden comprar por mayor o eliminar.`,
+      text: `Son el ${pct((smallTotal / totalExpenses) * 100)} de tus gastos. Uno a uno no se notan; juntos, sí. Revisá cuáles se pueden comprar por mayor o eliminar.`,
     });
   }
 
@@ -254,7 +254,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       out.push({
         id: "stale",
         tone: "info",
-        title: `No registras ventas desde hace ${gap} días`,
+        title: `No registrás ventas desde hace ${gap} días`,
         text: "Anotar todos los días hace que estos consejos y tu utilidad sean confiables.",
       });
     }
@@ -283,7 +283,7 @@ export function analyze(entries: Entry[], month: string, today: string): Insight
       tone: "info",
       title: `Necesitas vender ${colones(needed)} al día`,
       text: `Es el promedio diario para cubrir tus gastos al ritmo actual${
-        totalSales > 0 ? `; hoy vendes en promedio ${colones(current)} al día` : ""
+        totalSales > 0 ? `; hoy vendés en promedio ${colones(current)} al día` : ""
       }. Úsalo como meta mínima de venta.`,
     });
   }
