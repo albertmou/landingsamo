@@ -22,60 +22,11 @@ import {
   type ExpenseCategory,
   type Tone,
 } from "./insights";
-
-// v2: los gastos llevan categoría y el ejemplo cubre seis semanas.
-const STORAGE_KEY = "deep-caja-demo-v2";
-// Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
-// adelantaba el día a partir de las 6 p. m.
-const localDate = (d: Date) => {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-const today = () => localDate(new Date());
-const daysAgo = (n: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return localDate(d);
-};
+import { loadCaja, saveCaja, today } from "./storage";
 
 const monthLabel = (month: string) => {
   const [y, m] = month.split("-").map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString("es-CR", { month: "long", year: "numeric" });
-};
-
-// Seis semanas de una soda ficticia, relativas a hoy, para que los consejos
-// tengan con qué trabajar (incluida la comparación con el mes anterior).
-const sample = (): Entry[] => {
-  const list: Entry[] = [];
-  let i = 0;
-  const add = (type: Entry["type"], concept: string, amount: number, offset: number, category?: ExpenseCategory) => {
-    if (offset < 0) return;
-    list.push({ id: `s${i++}`, type, concept, amount, date: daysAgo(offset), category });
-  };
-  // Ventas diarias: más altas el fin de semana y con una leve mejora reciente.
-  for (let d = 0; d <= 42; d++) {
-    const day = new Date();
-    day.setDate(day.getDate() - d);
-    const weekend = day.getDay() === 0 || day.getDay() === 6;
-    const base = weekend ? 82000 : 58000;
-    const trend = 1 + (42 - d) * 0.002;
-    const wiggle = ((d * 37) % 11) * 900;
-    add("venta", "Ventas del día", Math.round((base * trend + wiggle) / 100) * 100, d);
-  }
-  [182000, 176000, 171000, 158000, 152000, 149000].forEach((amount, w) =>
-    add("gasto", "Compra de insumos", amount, w * 7 + 1, "Insumos y mercadería"),
-  );
-  add("gasto", "Pago de planilla", 300000, 10, "Planilla");
-  add("gasto", "Pago de planilla", 300000, 40, "Planilla");
-  add("gasto", "Alquiler del local", 180000, 12, "Alquiler");
-  add("gasto", "Alquiler del local", 180000, 42, "Alquiler");
-  add("gasto", "Luz y agua", 38500, 5, "Servicios (luz, agua, gas, internet)");
-  add("gasto", "Luz y agua", 36200, 35, "Servicios (luz, agua, gas, internet)");
-  add("gasto", "Cilindro de gas", 9500, 3, "Servicios (luz, agua, gas, internet)");
-  [["Bolsas", 2500], ["Hielo", 3000], ["Servilletas", 1800], ["Café para el local", 1500], ["Pasajes", 2000]].forEach(
-    ([concept, amount], k) => add("gasto", concept as string, amount as number, 2 + k * 2, "Otros"),
-  );
-  return list;
 };
 
 const toneStyle: Record<Tone, { icon: typeof Info; className: string; label: string }> = {
@@ -99,23 +50,14 @@ export default function CajaDemoPage() {
     // La página se prerenderiza en el servidor, donde no existe localStorage:
     // los datos solo se pueden leer después de montar en el navegador.
     /* eslint-disable react-hooks/set-state-in-effect */
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      setEntries(raw ? JSON.parse(raw) : sample());
-    } catch {
-      setEntries(sample());
-    }
+    setEntries(loadCaja());
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    } catch {
-      /* almacenamiento no disponible: la demo sigue funcionando en memoria */
-    }
+    saveCaja(entries);
   }, [entries, ready]);
 
   const monthEntries = useMemo(

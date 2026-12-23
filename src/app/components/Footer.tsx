@@ -7,6 +7,7 @@ const links = [
   { href: "/#preguntas", label: "Preguntas" },
   { href: "/demos/menu", label: "Demo de pedidos" },
   { href: "/demos/caja", label: "Demo de caja" },
+  { href: "/demos/inventario", label: "Demo de inventario" },
 ];
 
 export default function Footer() {
