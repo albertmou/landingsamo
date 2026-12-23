@@ -5,11 +5,20 @@ import Link from "next/link";
 import BotonTema from "@/app/components/marca/BotonTema";
 import { ArrowLeft, Minus, Plus, MessageCircle, MapPin, Phone } from "lucide-react";
 import { businessInfo, formatColones, menu } from "@/app/data/menu";
+import { cargar, guardar } from "@/lib/motores/almacen";
+import { normalizarTelefono } from "@/lib/motores/clientes";
+import { momento } from "@/lib/motores/fechas";
+import { recibirPedido } from "@/lib/motores/negocio";
+import { crearPedido, mensajePedido } from "@/lib/motores/pedidos";
+import { abrirWhatsapp } from "../_partes/whatsapp";
 
 export default function MenuDemoPage() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [error, setError] = useState("");
+  const [pasos, setPasos] = useState<string[]>([]); // lo que cambió con el último pedido
 
   const items = useMemo(() => menu.flatMap((c) => c.items), []);
   const lines = items.filter((i) => cart[i.id]);
@@ -23,20 +32,20 @@ export default function MenuDemoPage() {
       return next === 0 ? rest : { ...rest, [id]: next };
     });
 
-  const message = [
-    `Hola ${businessInfo.name}, quiero hacer un pedido:`,
-    ...lines.map((i) => `- ${cart[i.id]} x ${i.name} (${formatColones(i.price * cart[i.id])})`),
-    `Total: ${formatColones(total)}`,
-    name ? `A nombre de: ${name}` : "",
-    notes ? `Notas: ${notes}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  // Sin número a propósito: si se usara businessInfo.phone, cualquier visitante de la
-  // demo enviaría pedidos falsos al negocio real. WhatsApp deja elegir el contacto.
-  // En producción se fija al número del negocio: https://wa.me/506XXXXXXXX?text=...
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const enviar = () => {
+    const telefono = phone.trim() ? normalizarTelefono(phone) : "";
+    if (telefono === null) return setError("El teléfono debe tener 8 dígitos.");
+    const pedido = crearPedido(items, cart, { id: crypto.randomUUID(), nombre: name, telefono, notas: notes }, momento(new Date()));
+    const negocio = recibirPedido(cargar("soda"), pedido);
+    guardar("soda", negocio);
+    // Sin número a propósito: con el de businessInfo, cualquier visitante de la demo
+    // enviaría pedidos falsos al negocio real. WhatsApp deja elegir el contacto.
+    abrirWhatsapp(mensajePedido(pedido, businessInfo.name));
+    setPasos(negocio.sucesos[0].pasos);
+    setError("");
+    setCart({});
+    setNotes("");
+  };
 
   return (
     <div className="min-h-screen text-[var(--texto)]">
@@ -132,33 +141,51 @@ export default function MenuDemoPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Tu nombre"
+            aria-label="Tu nombre"
+            autoComplete="name"
+            className="w-full field p-3 rounded-xl text-sm"
+          />
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="Tu teléfono (opcional, suma un sello)"
+            aria-label="Tu teléfono, opcional"
+            autoComplete="tel"
             className="w-full field p-3 rounded-xl text-sm"
           />
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
+            aria-label="Notas del pedido"
             placeholder="Notas (salsa, sin ensalada, etc.)"
             className="w-full field p-3 rounded-xl text-sm"
           />
-          {count ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl p-3 font-medium bg-[#25d366] text-black hover:brightness-110"
-            >
-              <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl p-3 font-medium bg-[var(--linea)] text-[var(--texto-2)] cursor-not-allowed"
-            >
-              <MessageCircle className="h-5 w-5" /> Enviar pedido por WhatsApp
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={!count}
+            onClick={enviar}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl p-3 font-medium bg-[#25d366] text-black hover:brightness-110 disabled:bg-[var(--linea)] disabled:text-[var(--texto-2)] disabled:cursor-not-allowed"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" /> Enviar pedido por WhatsApp
+          </button>
+          <div role="status">
+            {error && <p className="text-[15px] font-semibold text-[var(--accion-texto)]">{error}</p>}
+            {pasos.length > 0 && (
+              <div className="rounded-xl bg-[var(--cielo)] p-4 text-[15px]">
+                <p className="font-semibold">Mientras tanto, en el negocio:</p>
+                <ul className="mt-1 list-disc pl-5">
+                  {pasos.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <Link href="/demos/panel" className="inline-flex items-center min-h-[44px] font-semibold underline underline-offset-4">
+                  Verlo en el panel del día
+                </Link>
+              </div>
+            )}
+          </div>
           <p className="text-[13px] text-[var(--texto-2)]">
             Demo de Deep con el menú real de Soda 506. En la versión para clientes, el pedido llega
             directo al WhatsApp del negocio y los precios se cambian desde un panel.

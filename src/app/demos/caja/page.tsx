@@ -262,7 +262,7 @@ export default function CajaDemoPage() {
             <button
               onClick={exportCsv}
               disabled={monthEntries.length === 0}
-              className="inline-flex items-center gap-2 text-sm border border-[var(--linea)] rounded-xl px-4 py-2 hover:border-[var(--accion)] disabled:opacity-40"
+              className="btn btn-sm disabled:opacity-40"
             >
               <Download className="h-4 w-4" /> Exportar CSV
             </button>
@@ -289,7 +289,7 @@ export default function CajaDemoPage() {
                     <button
                       aria-label={`Eliminar ${e.concept}`}
                       onClick={() => setEntries((list) => list.filter((x) => x.id !== e.id))}
-                      className="text-[var(--texto-2)] hover:text-[var(--texto)]"
+                      className="grid h-11 w-11 -m-2 place-items-center text-[var(--texto-2)] hover:text-[var(--texto)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

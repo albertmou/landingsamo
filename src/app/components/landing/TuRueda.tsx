@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { canto } from "@/lib/marca/rueda";
+import { NOMBRES, SIMBOLOS, type Simbolo as Nombre } from "@/lib/marca/simbolos";
 import Rueda from "../marca/Rueda";
+import Simbolo from "../marca/Simbolo";
 
 const ejemplos = ["Pulpería La Central", "Barbería El Tajo", "Panadería Lupita", "Ferretería Rojas"];
 
 export default function TuRueda() {
   const [texto, setTexto] = useState("Soda La Esquina");
   const [vueltas, setVueltas] = useState(0);
+  const [simbolo, setSimbolo] = useState<Nombre>("yiguirro");
   const nombre = texto.trim() || "Tu negocio";
 
   const cambiar = (t: string) => {
@@ -27,7 +30,7 @@ export default function TuRueda() {
           <h2>Tu negocio tiene su propia rueda</h2>
           <p className="lead">
             En las carretas, el dibujo de la rueda decía de qué región venías. Escribí el nombre de tu
-            negocio y mirá cómo se ve la tuya.
+            negocio, mirá cómo se ve la tuya y escogele un símbolo de Costa Rica.
           </p>
           <label htmlFor="nombre-rueda">Nombre del negocio</label>
           <input
@@ -52,11 +55,21 @@ export default function TuRueda() {
               </button>
             ))}
           </div>
+          <fieldset className="compas">
+            <legend>¿Quién la acompaña?</legend>
+            {SIMBOLOS.filter((s) => s !== "carreta").map((s) => (
+              <button key={s} type="button" aria-pressed={s === simbolo} onClick={() => setSimbolo(s)}>
+                <Simbolo nombre={s} />
+                <span>{NOMBRES[s]}</span>
+              </button>
+            ))}
+          </fieldset>
         </div>
         <div className="placa">
           <div className="giro" style={{ transform: `rotate(${vueltas * 90}deg)` }}>
             <Rueda nombre={nombre} />
           </div>
+          <Simbolo nombre={simbolo} className="junto" />
           <strong>{nombre}</strong>
         </div>
       </div>

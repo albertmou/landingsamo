@@ -23,6 +23,9 @@ import { addToCaja, today } from "../caja/storage";
 import { EXAMPLE_IMAGE, EXAMPLE_INVOICE } from "./ejemplo";
 import { applyInvoice, isUsableLine, type Product } from "./inventory";
 import ReviewForm from "./ReviewForm";
+import { cargar, guardar } from "@/lib/motores/almacen";
+import { ordenesDeCompra, porAcabarse, verEstimado, type Minimos } from "@/lib/motores/compras";
+import { abrirWhatsapp } from "../_partes/whatsapp";
 import {
   clearInvoices,
   clearProducts,
@@ -91,6 +94,7 @@ function Preview({ url, mime, className = "" }: { url: string; mime: string; cla
 
 export default function InventarioDemoPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [minimos, setMinimos] = useState<Minimos>({});
   const [invoices, setInvoices] = useState<SavedInvoice[]>([]);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -104,6 +108,7 @@ export default function InventarioDemoPage() {
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect */
     setProducts(loadProducts());
+    setMinimos(cargar("soda").minimos);
     /* eslint-enable react-hooks/set-state-in-effect */
     listInvoices().then(setInvoices);
   }, []);
@@ -237,6 +242,17 @@ export default function InventarioDemoPage() {
     setInvoices([]);
     setNotice("Se borraron los datos de la demo.");
   };
+
+  // El mínimo vive con los datos del negocio, para que el panel también avise.
+  const cambiarMinimo = (key: string, texto: string) => {
+    const siguiente = { ...minimos };
+    if (texto === "" || !(Number(texto) >= 0)) delete siguiente[key];
+    else siguiente[key] = Number(texto);
+    setMinimos(siguiente);
+    guardar("soda", { ...cargar("soda"), minimos: siguiente });
+  };
+  const bajos = new Set(porAcabarse(products, minimos).map((p) => p.key));
+  const ordenes = ordenesDeCompra(products, minimos, "Soda Ejemplo");
 
   const closeViewer = () => {
     dialogRef.current?.close();
@@ -407,7 +423,8 @@ export default function InventarioDemoPage() {
                   <tr>
                     <th scope="col" className="px-4 py-3 font-medium">Producto</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Existencias</th>
-                    <th scope="col" className="px-4 py-3 font-medium text-right">Último costo</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Avisar en</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right hidden sm:table-cell">Último costo</th>
                     <th scope="col" className="px-4 py-3 font-medium hidden md:table-cell">Proveedor</th>
                     <th scope="col" className="px-4 py-3 font-medium hidden sm:table-cell">Actualizado</th>
                   </tr>
@@ -415,11 +432,26 @@ export default function InventarioDemoPage() {
                 <tbody className="divide-y divide-[var(--linea)]">
                   {products.map((p) => (
                     <tr key={p.key}>
-                      <td className="px-4 py-3">{p.nombre}</td>
+                      <td className="px-4 py-3">
+                        {p.nombre}
+                        {bajos.has(p.key) && <span className="block font-semibold text-[var(--accion-texto)]">Queda poco</span>}
+                      </td>
                       <td className="px-4 py-3 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
                         {formatQty(p.existencias)} {p.unidad}
                       </td>
-                      <td className="px-4 py-3 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-2 text-right">
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          min="0"
+                          step="any"
+                          aria-label={`Cantidad mínima de ${p.nombre}`}
+                          value={minimos[p.key] ?? ""}
+                          onChange={(e) => cambiarMinimo(p.key, e.target.value)}
+                          className="field w-20 p-2 text-right text-[16px] tabular-nums"
+                        />
+                      </td>
+                      <td className="px-4 py-3 text-right font-semibold tabular-nums whitespace-nowrap hidden sm:table-cell">
                         {p.ultimoCosto != null ? formatColones(Math.round(p.ultimoCosto)) : "—"}
                       </td>
                       <td className="px-4 py-3 hidden md:table-cell text-[var(--texto-2)]">{p.proveedor ?? "—"}</td>
@@ -431,6 +463,33 @@ export default function InventarioDemoPage() {
             </div>
           )}
         </section>
+
+        {/* Compras */}
+        {products.length > 0 && (
+          <section aria-labelledby="compras">
+            <h2 id="compras" className="font-display text-[30px] leading-tight">Lo que toca comprar</h2>
+            {ordenes.length === 0 ? (
+              <p className="mt-4 card p-6 text-[15px] text-[var(--texto-2)]">
+                Por ahora no hace falta nada. Cuando un producto llegue a su mínimo, aquí sale el pedido listo.
+              </p>
+            ) : (
+              <ul className="mt-4 grid gap-4">
+                {ordenes.map((o) => (
+                  <li key={o.proveedor} className="card p-5 sm:p-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-semibold text-lg">{o.proveedor}</p>
+                      <p className="text-[var(--texto-2)] tabular-nums">{verEstimado(o)}</p>
+                    </div>
+                    <p className="mt-3 whitespace-pre-wrap rounded-xl bg-[var(--cielo)] p-4 text-[15px]">{o.mensaje}</p>
+                    <button type="button" className="btn btn-sm mt-4" onClick={() => abrirWhatsapp(o.mensaje)}>
+                      Enviar por WhatsApp
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         {/* Facturas guardadas */}
         <section aria-labelledby="facturas">

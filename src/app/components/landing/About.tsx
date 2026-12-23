@@ -29,7 +29,7 @@ export default function About() {
           <h2>Preguntas frecuentes</h2>
           <div style={{ marginTop: 26 }}>
             {faqs.map((f) => (
-              <details key={f.q}>
+              <details key={f.q} className="duda">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>

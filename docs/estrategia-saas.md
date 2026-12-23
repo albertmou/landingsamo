@@ -35,10 +35,10 @@ SINPE Móvil y un cuaderno. Ahí está el hueco.
 | --- | --- | --- |
 | **Pedidos y catálogo** | Menú o catálogo en línea, carrito, pedido armado que llega a WhatsApp, link y QR | Demo lista (`/demos/menu`) |
 | **Caja y finanzas** | Ventas, gastos por categoría, utilidad, margen, consejos según los números, cierre de caja, exportar para el contador | Demo lista (`/demos/caja`) |
-| **Inventario y compras** | Existencias desde la foto de la factura (transcrita con IA y revisada por la persona), costos, stock mínimo, órdenes de compra | Demo de carga por factura (`/demos/inventario`); alertas y órdenes por construir |
-| **Citas y reservas** | Agenda en línea, recordatorios por WhatsApp, confirmación | Base en *Reserve Seat* |
-| **Marketing automático** | Campañas por WhatsApp, publicaciones programadas, pedir reseñas en Google | Por construir |
-| **Clientes y fidelización** | Historial por cliente, tarjeta de lealtad digital, cupones, reactivación | Por construir |
+| **Inventario y compras** | Existencias desde la foto de la factura (transcrita con IA y revisada por la persona), costos, stock mínimo, órdenes de compra | Demo lista (`/demos/inventario`), con aviso de mínimo y orden de compra |
+| **Citas y reservas** | Agenda en línea, recordatorios por WhatsApp, confirmación | Demo lista (`/demos/citas`) |
+| **Marketing automático** | Campañas por WhatsApp, publicaciones programadas, pedir reseñas en Google | Demo lista (`/demos/marketing`); envío automático por construir |
+| **Clientes y fidelización** | Historial por cliente, tarjeta de lealtad digital, cupones, reactivación | Demo lista (`/demos/clientes`) |
 
 ### B. Ideas de módulos para después (validar primero)
 

@@ -66,8 +66,8 @@ export default function Modules() {
       <div className="ancho">
         <h2>Seis herramientas que trabajan juntas</h2>
         <p className="lead" style={{ marginTop: 16 }}>
-          Empezá con la que más te urge y sumá las demás cuando las ocupés. Hoy ya podés probar
-          tres: pedidos, inventario y caja.
+          Empezá con la que más te urge y sumá las demás cuando las ocupés. Todas tienen una demo
+          que podés probar ya.
         </p>
         <div className="cols">
           <div className="pegada">
@@ -83,8 +83,8 @@ export default function Modules() {
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <div className={`estado ${m.demo ? "hoy" : ""}`}>
-                  {m.demo ? <Link href={m.demo}>Probar la demo</Link> : m.status}
+                <div className="estado hoy">
+                  <Link href={m.demo}>Probar la demo</Link>
                 </div>
               </article>
             ))}

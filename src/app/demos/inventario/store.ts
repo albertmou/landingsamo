@@ -1,5 +1,21 @@
 import type { InvoiceData } from "@/lib/facturas/schema";
 import type { Product } from "./inventory";
+import { today } from "../caja/storage";
+import { EXAMPLE_INVOICE } from "./ejemplo";
+import { productKey } from "./inventory";
+
+// Lo que queda en la soda de ejemplo, en el orden de la factura de ejemplo.
+const EXAMPLE_STOCK = [2.25, 2.4, 1, 3.5, 2.2, 3, 5];
+const exampleProducts = (): Product[] =>
+  EXAMPLE_INVOICE.lineas.map((l, i) => ({
+    key: productKey(l.descripcion, l.unidad),
+    nombre: l.descripcion,
+    unidad: l.unidad ?? "unid",
+    existencias: EXAMPLE_STOCK[i],
+    ultimoCosto: l.precio_unitario,
+    proveedor: EXAMPLE_INVOICE.proveedor,
+    actualizado: today(),
+  }));
 
 // Almacenamiento de la demo en el navegador:
 // - Facturas (con el archivo original) en IndexedDB, que admite archivos grandes.
@@ -71,12 +87,13 @@ export async function clearInvoices(): Promise<void> {
   memory.clear();
 }
 
+// La primera vez se carga un inventario de ejemplo; al borrar la demo queda vacío.
 export function loadProducts(): Product[] {
   try {
     const raw = localStorage.getItem(PRODUCTS_KEY);
-    return raw ? JSON.parse(raw) : [];
+    return raw ? JSON.parse(raw) : exampleProducts();
   } catch {
-    return [];
+    return exampleProducts();
   }
 }
 
@@ -88,13 +105,7 @@ export function saveProducts(products: Product[]) {
   }
 }
 
-export function clearProducts() {
-  try {
-    localStorage.removeItem(PRODUCTS_KEY);
-  } catch {
-    /* nada que borrar */
-  }
-}
+export const clearProducts = () => saveProducts([]);
 
 // Prepara el archivo para enviarlo a transcribir: las fotos grandes se reducen
 // a 2000 px y JPEG para viajar rápido y costar menos. El original no se toca.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { automations } from "@/app/data/landing";
 import Rueda from "../marca/Rueda";
 
@@ -24,7 +25,8 @@ export default function Automations() {
       <div className="ancho">
         <h2>Pasa algo en tu negocio y Deep hace el resto</h2>
         <p className="lead nota-solas">
-          Así va a funcionar con todas las herramientas conectadas. Algunas todavía están en desarrollo.
+          Probalo en el <Link href="/demos/panel">panel del día</Link>. Los mensajes los enviás vos con un
+          toque; el envío sin tocar nada todavía está en desarrollo.
         </p>
         <div className="caja">
           <div role="tablist" aria-label="Ejemplos de automatizaciones" aria-orientation="vertical" className="pestanas">
