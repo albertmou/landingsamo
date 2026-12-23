@@ -40,9 +40,10 @@ export const modules: Module[] = [
   {
     key: "inventario",
     name: "Inventario y compras",
-    pitch: "Sabe qué tienes, qué se está acabando y qué pedirle a cada proveedor, sin contar a mano.",
-    features: ["Alertas de stock mínimo", "Órdenes de compra a proveedores", "Costos y precios actualizados"],
-    status: "En desarrollo",
+    pitch: "Tómale una foto a la factura del proveedor y tu inventario se actualiza solo, sin escribir línea por línea.",
+    features: ["Facturas leídas desde una foto", "La imagen original queda guardada", "Existencias y costos al día"],
+    status: "Demo disponible",
+    demo: "/demos/inventario",
   },
   {
     key: "citas",

@@ -12,6 +12,12 @@ const demos = [
     text: "Arma un pedido con el menú real de Soda 506 y mira cómo llega listo al chat.",
   },
   {
+    href: "/demos/inventario",
+    tag: "Inventario y compras",
+    title: "Inventario desde una foto de la factura",
+    text: "Sube la factura del proveedor, revisa lo que se leyó y mira cómo se suma al inventario y a la caja.",
+  },
+  {
     href: "/demos/caja",
     tag: "Caja y finanzas",
     title: "Control de ventas y gastos",
@@ -29,9 +35,9 @@ export default function Demos() {
           No te lo contamos: <em>úsalo</em>
         </>
       }
-      intro="Dos módulos ya funcionan como demo. Ábrelos desde tu celular, no necesitas registrarte."
+      intro="Tres módulos ya funcionan como demo. Ábrelos desde tu celular, no necesitas registrarte."
     >
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {demos.map((d) => (
           <Link key={d.href} href={d.href} className="card group p-7 md:p-9 flex flex-col">
             <span className="eyebrow">{d.tag}</span>
