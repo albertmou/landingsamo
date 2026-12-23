@@ -116,11 +116,6 @@
 .fotos{align-items:center}
 .fotos img{width:100%;height:auto;border-radius:var(--r2)}
 .fotos img:nth-child(2){transform:translateY(26px)}
-.demos{display:grid;gap:0;margin-top:26px}
-.demos a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;border-top:2px solid var(--raya);font-weight:700;text-decoration:none}
-.demos a:last-child{border-bottom:2px solid var(--raya)}
-.demos a:hover{color:var(--accion-texto)}
-.demos svg{width:22px;flex:none}
 @media(max-width:860px){.real .ancho{grid-template-columns:1fr}.fotos{margin-bottom:26px}}
 
 .precios{background:var(--noche);color:#fff;padding:96px 0;--foco:var(--maiz)}
@@ -138,12 +133,12 @@
 .gente .ancho{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,88px)}
 .gente img{border-radius:var(--r3);width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:24px}
 .gente p{margin-top:12px}
-details{border-top:2px solid var(--raya)}details:last-child{border-bottom:2px solid var(--raya)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:66px;font:700 20px/1.2 var(--font-display),sans-serif}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:30px;font-weight:500;color:var(--accion-texto);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 40px 22px 0;margin:0!important}
+.duda{border-top:2px solid var(--raya)}.duda:last-child{border-bottom:2px solid var(--raya)}
+.duda summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:66px;font:700 20px/1.2 var(--font-display),sans-serif}
+.duda summary::-webkit-details-marker{display:none}
+.duda summary::after{content:"+";font-size:30px;font-weight:500;color:var(--accion-texto);transition:transform .2s}
+.duda[open] summary::after{transform:rotate(45deg)}
+.duda p{padding:0 40px 22px 0;margin:0!important}
 @media(max-width:860px){.gente .ancho{grid-template-columns:1fr}}
 
 .cierre{background:var(--carreta);color:#fff;padding:96px 0;position:relative;overflow:clip;--foco:#fff}
@@ -208,3 +203,26 @@ form.hoja{background:var(--superficie);color:var(--texto);border-radius:var(--r3
 [data-tema=oscuro] .ejemplos button:hover{background:var(--velo)}
 [data-tema=oscuro] .cierre{background:#7d2410}
 [data-tema=oscuro] .cierre>.fondo{opacity:.16}
+
+/* Símbolos de Costa Rica */
+.probar{background:var(--fondo);padding:96px 0}
+.probar .lead{margin-top:16px}
+.probar ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin-top:44px}
+.probar li:first-child{grid-column:span 2}
+.probar li a{display:block;text-decoration:none}
+.probar .simbolo{height:190px}
+.probar h3{margin-top:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color .16s}
+.probar a:hover h3{text-decoration-color:var(--accion-texto)}
+.probar li p{margin-top:6px}
+.quienes li{border-top:0;padding-top:0}
+.quienes .simbolo{height:150px;margin-bottom:18px}
+.compas{margin-top:26px;border:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.compas legend{font-weight:700;margin-bottom:10px}
+.compas button{align-self:start;border-radius:14px;padding:4px;font-size:14px;line-height:1.2;text-align:center;box-shadow:inset 0 0 0 2px transparent}
+.compas button:hover{background:var(--velo)}
+.compas button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}
+.compas .simbolo{height:56px;border-radius:11px;margin-bottom:6px}
+.placa{position:relative}
+.placa .junto{position:absolute;right:-14px;top:-14px;width:150px;height:94px;border-radius:18px;box-shadow:0 10px 30px rgb(6 33 42/.28)}
+@media(max-width:1000px){.probar ul{grid-template-columns:1fr 1fr}.compas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.probar ul{gap:28px 16px}.probar .simbolo{height:120px}.compas{grid-template-columns:repeat(3,minmax(0,1fr))}.placa .junto{right:0;width:112px;height:70px}}

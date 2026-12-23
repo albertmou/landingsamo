@@ -42,7 +42,7 @@ const circulo = (radio: number, cx = 0, cy = 0, n = 72): Punto[] =>
   Array.from({ length: n }, (_, i): Punto => [cx + Math.cos((i / n) * TAU) * radio, cy + Math.sin((i / n) * TAU) * radio]);
 
 // Pétalo o punta que crece hacia +Y entre dos radios.
-function petalo(tipo: Petalo, r0: number, r1: number, ancho: number): Punto[] {
+export function petalo(tipo: Petalo, r0: number, r1: number, ancho: number): Punto[] {
   if (tipo === 'punta') return [[-ancho, r0], [ancho, r0], [0, r1]];
   const pts: Punto[] = [];
   const n = 14;

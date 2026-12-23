@@ -5,11 +5,11 @@ import Logo from "./marca/Logo";
 
 const links = [
   { href: "/#soluciones", label: "Qué hace" },
-  { href: "/demos/menu", label: "Demo de pedidos" },
+  { href: "/#demos", label: "Demos" },
   { href: "/#tu-rueda", label: "Tu rueda" },
-  { href: "/demos/caja", label: "Demo de caja" },
+  { href: "/demos/panel", label: "Panel del día" },
   { href: "/#precios", label: "Precios" },
-  { href: "/demos/inventario", label: "Demo de inventario" },
+  { href: "/#preguntas", label: "Preguntas" },
 ];
 
 export default function Footer() {
