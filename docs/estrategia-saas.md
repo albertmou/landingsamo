@@ -115,7 +115,7 @@ Reutilizar lo que ya funciona en DeepBug:
   Platform de Meta solo cuando se necesiten mensajes automáticos (recordatorios, campañas); exige
   verificación del negocio y plantillas aprobadas.
 - **Vercel** para el despliegue y crons para recordatorios y resúmenes diarios.
-- Diseño: el sistema de DeepBug que ya usa la landing (tokens en `src/app/globals.css`).
+- Diseño: el sistema propio de Deep que usa la landing (ver «Diseño» en el README).
 
 ### Lectura de facturas con IA
 

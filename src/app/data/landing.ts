@@ -20,6 +20,8 @@ export type Module = {
   demo?: string;
 };
 
+// El orden importa: cada módulo es una capa de la rueda, de afuera hacia el
+// centro. Son seis, igual que las capas de src/lib/marca/rueda.ts.
 export const modules: Module[] = [
   {
     key: "pedidos",
@@ -30,17 +32,9 @@ export const modules: Module[] = [
     demo: "/demos/menu",
   },
   {
-    key: "caja",
-    name: "Caja y finanzas",
-    pitch: "Registra ventas y gastos en segundos y mira cuánto ganas de verdad cada mes.",
-    features: ["Utilidad y margen al instante", "Consejos según tus números", "Exporta para tu contador"],
-    status: "Demo disponible",
-    demo: "/demos/caja",
-  },
-  {
     key: "inventario",
     name: "Inventario y compras",
-    pitch: "Tómale una foto a la factura del proveedor y tu inventario se actualiza solo, sin escribir línea por línea.",
+    pitch: "Tomale una foto a la factura del proveedor y tu inventario se actualiza, sin escribir línea por línea.",
     features: ["Facturas leídas desde una foto", "La imagen original queda guardada", "Existencias y costos al día"],
     status: "Demo disponible",
     demo: "/demos/inventario",
@@ -55,23 +49,31 @@ export const modules: Module[] = [
   {
     key: "marketing",
     name: "Marketing automático",
-    pitch: "Promociones y mensajes que salen solos en el momento justo, sin que tengas que acordarte.",
+    pitch: "Promociones y mensajes que salen solos en el momento justo, sin que tengás que acordarte.",
     features: ["Campañas por WhatsApp", "Publicaciones programadas", "Pedido de reseñas en Google"],
     status: "Próximamente",
   },
   {
     key: "clientes",
     name: "Clientes y fidelización",
-    pitch: "Conoce a tus clientes frecuentes y dales razones para volver.",
+    pitch: "Conocé a tus clientes frecuentes y dales razones para volver.",
     features: ["Historial de cada cliente", "Tarjeta de lealtad digital", "Cupones de cumpleaños"],
     status: "Próximamente",
+  },
+  {
+    key: "caja",
+    name: "Caja y finanzas",
+    pitch: "El centro de todo. Registrá ventas y gastos en segundos y mirá cuánto ganás de verdad cada mes.",
+    features: ["Utilidad y margen al instante", "Consejos según tus números", "Exportá para tu contador"],
+    status: "Demo disponible",
+    demo: "/demos/caja",
   },
 ];
 
 export const problems = [
   {
     title: "Pedidos que se pierden en el chat",
-    text: "Mensajes, audios y fotos del menú que nadie actualiza. Al final del día no sabes qué se vendió.",
+    text: "Mensajes, audios y fotos del menú que nadie actualiza. Al final del día no sabés qué se vendió.",
   },
   {
     title: "Cuentas en un cuaderno",
@@ -79,7 +81,7 @@ export const problems = [
   },
   {
     title: "Se acaba el producto sin aviso",
-    text: "Te enteras cuando un cliente lo pide. Las compras al proveedor se hacen a ojo y de urgencia.",
+    text: "Te das cuenta cuando un cliente lo pide. Las compras al proveedor se hacen a ojo y de urgencia.",
   },
   {
     title: "Citas por llamada y clientes que no llegan",
@@ -87,7 +89,7 @@ export const problems = [
   },
   {
     title: "Redes sociales sin tiempo",
-    text: "Sabes que deberías publicar y hacer promociones, pero el día no alcanza para atender y además vender en línea.",
+    text: "Sabés que deberías publicar y hacer promociones, pero el día no alcanza para atender y además vender en línea.",
   },
   {
     title: "Clientes que no vuelven",
@@ -120,9 +122,9 @@ export const automations: Automation[] = [
     label: "Se acaba un producto",
     trigger: "Un producto baja de su cantidad mínima",
     steps: [
-      "Recibes una alerta antes de quedarte sin nada",
+      "Recibís una alerta antes de quedarte sin nada",
       "Se arma la orden de compra para ese proveedor",
-      "La envías por WhatsApp o correo con un toque",
+      "La enviás por WhatsApp o correo con un toque",
     ],
     result: "Compras a tiempo, sin contar estantes a mano.",
   },
@@ -144,9 +146,9 @@ export const automations: Automation[] = [
     steps: [
       "Se detecta en el historial de clientes",
       "Se le envía un mensaje con un cupón",
-      "Ves cuántos regresaron gracias a la campaña",
+      "Vos ves cuántos regresaron gracias a la campaña",
     ],
-    result: "Clientes que vuelven sin que tengas que perseguirlos.",
+    result: "Clientes que vuelven sin que tengás que perseguirlos.",
   },
 ];
 
@@ -166,7 +168,7 @@ export const steps = [
   },
   {
     title: "Lo configuramos por ti",
-    text: "Cargamos tu catálogo, tus productos y tus precios. No tienes que aprender nada técnico.",
+    text: "Cargamos tu catálogo, tus productos y tus precios. No tenés que aprender nada técnico.",
   },
   {
     title: "Te enseñamos a usarlo",
@@ -230,15 +232,15 @@ export const plans: Plan[] = [
 export const faqs = [
   {
     q: "¿Necesito computadora?",
-    a: "No. Deep está pensado para usarse desde el celular. Si tienes computadora o tablet, también funciona ahí.",
+    a: "No. Deep está pensado para usarse desde el celular. Si tenés computadora o tablet, también funciona ahí.",
   },
   {
     q: "¿Funciona con mi WhatsApp de siempre?",
-    a: "Sí. Los pedidos y los recordatorios llegan a tu número actual. No tienes que cambiar de número ni instalar nada raro.",
+    a: "Sí. Los pedidos y los recordatorios llegan a tu número actual. No tenés que cambiar de número ni instalar nada raro.",
   },
   {
     q: "¿Qué pasa con mis datos?",
-    a: "Tus datos son tuyos. Los guardamos de forma segura, no los vendemos ni los compartimos, y puedes descargarlos cuando quieras.",
+    a: "Tus datos son tuyos. Los guardamos de forma segura, no los vendemos ni los compartimos, y podés descargarlos cuando querás.",
   },
   {
     q: "¿Hacen facturación electrónica?",
@@ -246,11 +248,11 @@ export const faqs = [
   },
   {
     q: "¿Tengo que firmar un contrato?",
-    a: "No. Pagas mes a mes y puedes cancelar cuando quieras. El programa piloto es gratis y sin compromiso.",
+    a: "No. Pagás mes a mes y podés cancelar cuando querás. El programa piloto es gratis y sin compromiso.",
   },
   {
     q: "¿Qué significa ser negocio piloto?",
-    a: "Usas Deep gratis durante 3 meses mientras lo terminamos de construir. A cambio, nos cuentas qué funciona, qué no y qué te falta.",
+    a: "Usás Deep gratis durante 3 meses mientras lo terminamos de construir. A cambio, nos contás qué funciona, qué no y qué te falta.",
   },
 ];
 
@@ -270,6 +272,8 @@ export const caseStudy = {
   text: "Empezamos con el diseño de su identidad y sus promociones. Su menú real es la base de nuestra demo de pedidos por WhatsApp: así nace Deep, de problemas concretos de negocios como este.",
   images: [1, 2, 3].map((n) => ({
     src: `/portafolio/Soda506/Soda506P${n}.jpg`,
+    width: 1080,
+    height: 1350,
     alt: `Pieza gráfica de Soda 506, número ${n}`,
   })),
 };

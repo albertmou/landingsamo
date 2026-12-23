@@ -4,230 +4,145 @@
 
 /* ============================================================
    Deep — sistema de diseño
-   Tomado de DeepBug (revista hermana): negro editorial, serif
-   display de alto contraste (Fraunces), Space Grotesk para texto,
-   Space Mono para código y terminal, y la retícula de circuito
-   como firma. Un solo acento vivo: el azul petróleo de marca.
+   La marca nace de la rueda de carreta: campos de color lisos y
+   toda la fiesta dentro de la rueda. Gabarito para títulos y
+   Atkinson Hyperlegible para leer (pensada para baja visión).
+   Un solo color para actuar: el naranja carreta.
+   - 3D: una figura por página (la rueda).
+   - Vidrio (.vidrio): solo lo que flota sobre una escena.
+   - Relieve (.relieve / .hundido): solo controles que se tocan.
    ============================================================ */
 
 :root {
-  --ink: #0a0a0b; /* fondo casi negro */
-  --ink-soft: #141416; /* superficies elevadas */
-  --paper: #f4f2ee; /* texto principal */
-  --paper-dim: #9a9a9f; /* texto secundario */
-  --line: #26262b; /* hairlines de circuito */
-  --bug: #2a5a7a; /* azul petróleo de marca: fondos, bordes, botones */
-  --bug-dim: #17303f;
-  --bug-light: #7fb0cf; /* el mismo azul, legible como texto sobre negro */
-  --green-light: #8fbf8c; /* estados positivos: ventas, éxito, "en vivo" */
-  --warn: #d4b06a; /* advertencias: stock bajo */
+  /* Marca */
+  --petroleo: #0b2f3a;
+  --petroleo-2: #12404e;
+  --petroleo-3: #1b5263;
+  --celeste: #bde6f1;
+  --celeste-2: #ddf2f8;
+  --nube: #f7fbfa;
+  --carreta: #d03a16;
+  --carreta-2: #b32f10;
+  --maiz: #ffc83d;
+  --montana: #1f7a54;
+  --azul: #1b6f9b;
+  --r2: 18px;
+  --r3: 32px;
+  --salida: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Alias que usan los componentes */
-  --background: var(--ink);
-  --foreground: var(--paper);
-  --surface: var(--ink-soft);
-  --border: var(--line);
-  --text: var(--paper);
-  --accent: var(--bug);
-  --accent-text: var(--bug-light);
+  /* Papeles, para demos y herramientas */
+  --fondo: var(--nube);
+  --superficie: #fff;
+  --hueco: #edf7fa; /* zonas dentro de una tarjeta */
+  --texto: var(--petroleo);
+  --texto-2: #45616b;
+  --linea: #c9dde2;
+  --accion: var(--carreta);
+  --detalle: var(--azul); /* íconos y enlaces */
+  --bien: var(--montana);
+  --aviso: #8a5a00;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--fondo);
+  color: var(--texto);
   line-height: 1.6;
-}
-
-/* El contenido va por encima del fondo de circuito */
-body > *:not(.bg-scene) {
-  position: relative;
-  z-index: 1;
+  overflow-x: clip;
 }
 
 textarea {
-  resize: none;
+  resize: vertical;
 }
 
 ::selection {
-  background: var(--bug);
-  color: var(--paper);
+  background: var(--maiz);
+  color: var(--petroleo);
 }
 
-/* ---- Fondo con profundidad: retícula + nodos con paralaje
-   (BackgroundScene.tsx) y un brillo de acento que deriva solo ---- */
-.bg-scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
+/* Foco visible para teclado en todos los elementos interactivos */
+:focus-visible {
+  outline: 3px solid var(--foco, var(--azul));
+  outline-offset: 3px;
 }
-.bg-layer {
-  position: absolute;
-  inset: -12% -12%;
-}
-.bg-grid {
-  opacity: 0.35;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 20%, transparent 75%);
-}
-.bg-nodes {
-  opacity: 0.4;
-  background-image: radial-gradient(rgba(154, 154, 159, 0.7) 1.4px, transparent 1.6px);
-  background-size: 96px 96px;
-  mask-image: radial-gradient(ellipse 70% 55% at 50% 5%, #000 15%, transparent 70%);
-}
-.bg-glow {
-  top: 8%;
-  left: 60%;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  background: var(--bug);
-  opacity: 0.07;
-  filter: blur(60px);
-  animation: bg-glow-drift 26s ease-in-out infinite alternate;
-}
-@keyframes bg-glow-drift {
-  from {
-    transform: translate(-10%, -6%) scale(1);
-  }
-  to {
-    transform: translate(-32%, 18%) scale(1.15);
-  }
+
+[class~="font-display"] {
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 /* ---- Componentes ---- */
 .card {
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--ink-soft);
-  transition: border-color 0.25s, background 0.25s;
-}
-.card:hover {
-  border-color: var(--bug);
+  border: 1px solid var(--linea);
+  border-radius: var(--r2);
+  background: var(--superficie);
 }
 
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--bug-light);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-2);
 }
 
 .section-title {
   @apply font-display mb-6;
-  font-weight: 300;
-  font-size: clamp(30px, 4vw, 40px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.08;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 9px 18px;
-  border-radius: 3px;
-  border: 1px solid var(--line);
-  color: var(--paper);
-  transition: all 0.2s;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 99px;
+  font-weight: 700;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+  transition: transform 0.16s var(--salida), background-color 0.16s;
 }
 .btn:hover {
-  border-color: var(--paper-dim);
+  background: rgb(11 47 58 / 0.08);
 }
-.btn-primary {
-  background: var(--bug);
-  border-color: var(--bug);
-}
-.btn-primary:hover {
-  background: #336b90;
-  border-color: #336b90;
-}
-
-.field {
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  transition: border-color 0.2s;
-}
-.field::placeholder {
-  color: var(--paper-dim);
-}
-.field:focus {
-  outline: none;
-  border-color: var(--bug);
-}
-
-/* Foco visible para teclado en todos los elementos interactivos */
-:focus-visible {
-  outline: 2px solid var(--bug-light);
-  outline-offset: 2px;
-}
-
-/* Botones: escala sutil al presionar */
 .btn:active {
   transform: scale(0.97);
 }
+.btn-primary {
+  background: var(--carreta);
+  color: #fff;
+  box-shadow: none;
+}
+.btn-primary:hover {
+  background: var(--carreta-2);
+}
 
-/* ---- Landing ---- */
-/* Panel del hero: los eventos aparecen uno tras otro */
-.feed-item {
-  opacity: 0;
-  animation: feed-in 0.4s ease-out forwards;
+.field {
+  background: #fff;
+  color: var(--texto);
+  border: 2px solid #7896a0;
+  border-radius: 12px;
 }
-@keyframes feed-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.live-ping {
-  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes live-ping {
-  75%,
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-.automation-panel {
-  animation: feed-in 0.25s ease-out;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
+.field::placeholder {
+  color: var(--texto-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feed-item,
-  .automation-panel {
-    animation: none;
-    opacity: 1;
+  html {
+    scroll-behavior: auto;
   }
-  .live-ping {
-    animation: none;
-  }
-  .bg-glow {
-    animation: none;
-  }
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }

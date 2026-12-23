@@ -85,7 +85,7 @@ function Preview({ url, mime, className = "" }: { url: string; mime: string; cla
     );
   }
   // eslint-disable-next-line @next/next/no-img-element -- imagen local (blob) del usuario
-  return <img src={url} alt="Factura subida" className={`w-full h-auto rounded-[3px] ${className}`} />;
+  return <img src={url} alt="Factura subida" className={`w-full h-auto rounded-xl ${className}`} />;
 }
 
 export default function InventarioDemoPage() {
@@ -145,9 +145,9 @@ export default function InventarioDemoPage() {
     try {
       upload = await prepareForUpload(file);
     } catch {
-      return fail("No pudimos abrir ese archivo. Sube una foto en JPG o PNG, o un PDF.");
+      return fail("No pudimos abrir ese archivo. Subí una foto en JPG o PNG, o un PDF.");
     }
-    if (upload.size > 4 * 1024 * 1024) return fail("El archivo pesa más de 4 MB. Prueba con una foto más liviana.");
+    if (upload.size > 4 * 1024 * 1024) return fail("El archivo pesa más de 4 MB. Probá con una foto más liviana.");
 
     try {
       const body = new FormData();
@@ -163,7 +163,7 @@ export default function InventarioDemoPage() {
       }
       startReview({ file, fileName: file.name, mime, data: json.factura, origen: "ia" }, url);
     } catch {
-      fail("No hay conexión. Revisa tu internet o llena los datos a mano.");
+      fail("No hay conexión. Revisá tu internet o llená los datos a mano.");
     }
   };
 
@@ -246,27 +246,27 @@ export default function InventarioDemoPage() {
   const currencyBlocked = draft && (draft.data.moneda === "USD" || draft.data.moneda === "OTRA");
 
   return (
-    <div className="min-h-screen text-[var(--paper)] font-body">
-      <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[rgba(10,10,11,0.8)] backdrop-blur px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--paper-dim)] hover:text-[var(--paper)]">
+    <div className="min-h-screen text-[var(--texto)]">
+      <header className="sticky top-0 z-20 border-b border-[var(--linea)] bg-white/80 backdrop-blur px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[var(--texto-2)] hover:text-[var(--texto)]">
           <ArrowLeft className="h-4 w-4" /> Volver a Deep
         </Link>
-        <span className="eyebrow !tracking-[0.2em] !text-[11px]">Demo · inventario</span>
+        <span className="eyebrow">Demo · inventario</span>
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-10 space-y-10">
         <div>
-          <h1 className="font-display font-light text-[clamp(36px,6vw,56px)] leading-[1.05] tracking-[-0.02em]">
+          <h1 className="font-display !font-extrabold text-[clamp(36px,6vw,56px)] leading-[1.05] tracking-[-0.02em]">
             Inventario desde tus facturas
           </h1>
-          <p className="mt-4 text-[var(--paper-dim)] max-w-2xl">
-            Toma una foto de la factura del proveedor. Deep la lee, tú revisas y con un toque se suman
+          <p className="mt-4 text-[var(--texto-2)] max-w-2xl">
+            Tomá una foto de la factura del proveedor. Deep la lee, vos revisás y con un toque se suman
             los productos al inventario y el gasto a la caja. La foto original queda guardada.
           </p>
         </div>
 
         <p aria-live="polite" className={notice ? "card p-4 flex items-start gap-3" : "sr-only"}>
-          {notice && <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--green-light)]" aria-hidden="true" />}
+          {notice && <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--bien)]" aria-hidden="true" />}
           {notice}
         </p>
 
@@ -274,9 +274,9 @@ export default function InventarioDemoPage() {
         {!draft && (
           <section aria-labelledby="subir" className="card p-4 sm:p-6 md:p-8">
             <h2 id="subir" className="font-display text-[26px] leading-tight">
-              Agrega una factura
+              Agregá una factura
             </h2>
-            <p className="mt-2 text-[15px] text-[var(--paper-dim)]">
+            <p className="mt-2 text-[15px] text-[var(--texto-2)]">
               Foto (JPG, PNG, WEBP) o PDF de hasta 4 MB.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -300,11 +300,11 @@ export default function InventarioDemoPage() {
                 </div>
                 <div role="status" className="space-y-3">
                   <p className="flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-text)]" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[var(--detalle)]" aria-hidden="true" />
                     Leyendo la factura… suele tardar unos segundos.
                   </p>
                   {[70, 90, 60, 80].map((w) => (
-                    <div key={w} className="h-4 rounded-[3px] bg-[var(--line)] animate-pulse" style={{ width: `${w}%` }} />
+                    <div key={w} className="h-4 rounded-xl bg-[var(--linea)] animate-pulse" style={{ width: `${w}%` }} />
                   ))}
                 </div>
               </div>
@@ -334,41 +334,41 @@ export default function InventarioDemoPage() {
           <section aria-labelledby="revisar" className="card p-4 sm:p-6 md:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="revisar" className="font-display text-[26px] leading-tight">
-                Revisa la factura
+                Revisá la factura
               </h2>
               <span className="eyebrow">{originLabel[draft.origen]}</span>
             </div>
-            <p className="mt-2 text-[15px] text-[var(--paper-dim)]">
-              Compara con la imagen y corrige lo que haga falta. Nada se guarda hasta que confirmes.
+            <p className="mt-2 text-[15px] text-[var(--texto-2)]">
+              Compará con la imagen y corregí lo que haga falta. Nada se guarda hasta que confirmés.
             </p>
             <div className="mt-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 items-start">
               <div className="lg:sticky lg:top-24">
-                <Preview url={draft.url} mime={draft.mime} className="border border-[var(--line)]" />
+                <Preview url={draft.url} mime={draft.mime} className="border border-[var(--linea)]" />
                 <a
                   href={draft.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-[14px] text-[var(--accent-text)] hover:text-[var(--paper)]"
+                  className="mt-2 inline-flex items-center gap-1 text-[14px] text-[var(--detalle)] hover:text-[var(--texto)]"
                 >
                   Ver en grande <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
               <div>
                 <ReviewForm data={draft.data} onChange={(data) => setDraft({ ...draft, data })} />
-                <div className="mt-6 border-t border-[var(--line)] pt-6 space-y-4">
+                <div className="mt-6 border-t border-[var(--linea)] pt-6 space-y-4">
                   <label className="flex items-start gap-3 text-[15px]">
                     <input
                       type="checkbox"
                       checked={toCaja && !currencyBlocked}
                       disabled={!!currencyBlocked}
                       onChange={(e) => setToCaja(e.target.checked)}
-                      className="mt-1 h-4 w-4 accent-[var(--bug)]"
+                      className="mt-1 h-4 w-4 accent-[var(--accion)]"
                     />
                     <span>
                       Registrar {formatColones(Math.round(invoiceAmount(draft.data)))} como gasto en la caja
-                      <span className="block text-[13px] text-[var(--paper-dim)]">
+                      <span className="block text-[13px] text-[var(--texto-2)]">
                         {currencyBlocked
-                          ? "La factura no está en colones: regístrala en la caja a mano con el tipo de cambio del día."
+                          ? "La factura no está en colones: registrala en la caja a mano con el tipo de cambio del día."
                           : "Categoría: Insumos y mercadería."}
                       </span>
                     </span>
@@ -390,16 +390,16 @@ export default function InventarioDemoPage() {
         {/* Inventario */}
         <section aria-labelledby="inventario">
           <h2 id="inventario" className="font-display text-[30px] leading-tight flex items-center gap-3">
-            <Package className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" /> Tu inventario
+            <Package className="h-5 w-5 text-[var(--detalle)]" aria-hidden="true" /> Tu inventario
           </h2>
           {products.length === 0 ? (
-            <p className="mt-4 card p-6 text-[15px] text-[var(--paper-dim)]">
-              Todavía no hay productos. Sube tu primera factura o prueba con la de ejemplo.
+            <p className="mt-4 card p-6 text-[15px] text-[var(--texto-2)]">
+              Todavía no hay productos. Subí tu primera factura o probá con la de ejemplo.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-[3px] border border-[var(--line)]">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--linea)]">
               <table className="w-full text-[14px]">
-                <thead className="bg-[var(--ink-soft)] text-left text-[12px] uppercase tracking-[0.1em] text-[var(--paper-dim)]">
+                <thead className="bg-[var(--superficie)] text-left text-[12px] uppercase tracking-[0.1em] text-[var(--texto-2)]">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-medium">Producto</th>
                     <th scope="col" className="px-4 py-3 font-medium text-right">Existencias</th>
@@ -408,18 +408,18 @@ export default function InventarioDemoPage() {
                     <th scope="col" className="px-4 py-3 font-medium hidden sm:table-cell">Actualizado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--line)]">
+                <tbody className="divide-y divide-[var(--linea)]">
                   {products.map((p) => (
                     <tr key={p.key}>
                       <td className="px-4 py-3">{p.nombre}</td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-3 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
                         {formatQty(p.existencias)} {p.unidad}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-3 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
                         {p.ultimoCosto != null ? formatColones(Math.round(p.ultimoCosto)) : "—"}
                       </td>
-                      <td className="px-4 py-3 hidden md:table-cell text-[var(--paper-dim)]">{p.proveedor ?? "—"}</td>
-                      <td className="px-4 py-3 hidden sm:table-cell text-[var(--paper-dim)]">{p.actualizado}</td>
+                      <td className="px-4 py-3 hidden md:table-cell text-[var(--texto-2)]">{p.proveedor ?? "—"}</td>
+                      <td className="px-4 py-3 hidden sm:table-cell text-[var(--texto-2)]">{p.actualizado}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -431,10 +431,10 @@ export default function InventarioDemoPage() {
         {/* Facturas guardadas */}
         <section aria-labelledby="facturas">
           <h2 id="facturas" className="font-display text-[30px] leading-tight flex items-center gap-3">
-            <FileText className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" /> Facturas guardadas
+            <FileText className="h-5 w-5 text-[var(--detalle)]" aria-hidden="true" /> Facturas guardadas
           </h2>
           {invoices.length === 0 ? (
-            <p className="mt-4 card p-6 text-[15px] text-[var(--paper-dim)]">
+            <p className="mt-4 card p-6 text-[15px] text-[var(--texto-2)]">
               Aquí verás cada factura con su imagen original y lo que se transcribió.
             </p>
           ) : (
@@ -446,9 +446,9 @@ export default function InventarioDemoPage() {
                     onClick={() => setViewing(inv)}
                     className="card w-full text-left p-4 flex gap-4 items-start"
                   >
-                    <span className="h-20 w-16 shrink-0 overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--ink)] grid place-items-center">
+                    <span className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--linea)] bg-[var(--hueco)] grid place-items-center">
                       {inv.mime === "application/pdf" || !thumbs[inv.id] ? (
-                        <FileText className="h-6 w-6 text-[var(--paper-dim)]" aria-hidden="true" />
+                        <FileText className="h-6 w-6 text-[var(--texto-2)]" aria-hidden="true" />
                       ) : (
                         // eslint-disable-next-line @next/next/no-img-element -- miniatura local (blob)
                         <img src={thumbs[inv.id]} alt="" className="h-full w-full object-cover" />
@@ -456,10 +456,10 @@ export default function InventarioDemoPage() {
                     </span>
                     <span className="min-w-0">
                       <span className="block font-medium truncate">{inv.data.proveedor ?? "Proveedor sin nombre"}</span>
-                      <span className="block text-[13px] text-[var(--paper-dim)]">
+                      <span className="block text-[13px] text-[var(--texto-2)]">
                         {inv.data.fecha ?? "Sin fecha"} · {inv.data.lineas.length} productos
                       </span>
-                      <span className="block mt-1 font-mono text-[14px] tabular-nums">
+                      <span className="block mt-1 font-semibold tabular-nums text-[14px] tabular-nums">
                         {formatColones(Math.round(invoiceAmount(inv.data)))}
                       </span>
                     </span>
@@ -470,8 +470,8 @@ export default function InventarioDemoPage() {
           )}
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6">
-          <p className="text-xs text-[var(--paper-dim)] max-w-xl">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--linea)] pt-6">
+          <p className="text-[13px] text-[var(--texto-2)] max-w-xl">
             Demo de Deep: las facturas y el inventario se guardan solo en este navegador. La versión
             para clientes los guarda en la nube, con respaldo y acceso desde varios celulares.
           </p>
@@ -485,7 +485,7 @@ export default function InventarioDemoPage() {
         ref={dialogRef}
         onClose={() => setViewing(null)}
         aria-labelledby="visor-titulo"
-        className="m-auto w-[min(960px,calc(100vw-32px))] max-h-[calc(100vh-32px)] rounded-[3px] border border-[var(--line)] bg-[var(--ink-soft)] p-0 text-[var(--paper)] backdrop:bg-black/70"
+        className="m-auto w-[min(960px,calc(100vw-32px))] max-h-[calc(100vh-32px)] rounded-xl border border-[var(--linea)] bg-[var(--superficie)] p-0 text-[var(--texto)] backdrop:bg-[#0b2f3a]/70"
       >
         {viewing && (
           <div className="p-6">
@@ -494,7 +494,7 @@ export default function InventarioDemoPage() {
                 <h2 id="visor-titulo" className="font-display text-[26px] leading-tight">
                   {viewing.data.proveedor ?? "Factura"}
                 </h2>
-                <p className="text-[13px] text-[var(--paper-dim)]">
+                <p className="text-[13px] text-[var(--texto-2)]">
                   {viewing.data.numero ? `N.º ${viewing.data.numero} · ` : ""}
                   {viewing.data.fecha ?? "Sin fecha"} · {originLabel[viewing.origen]}
                   {viewing.enCaja ? " · registrada en la caja" : ""}
@@ -506,7 +506,7 @@ export default function InventarioDemoPage() {
             </div>
             <div className="mt-6 grid md:grid-cols-2 gap-6 items-start">
               <div className="space-y-3">
-                {thumbs[viewing.id] && <Preview url={thumbs[viewing.id]} mime={viewing.mime} className="border border-[var(--line)]" />}
+                {thumbs[viewing.id] && <Preview url={thumbs[viewing.id]} mime={viewing.mime} className="border border-[var(--linea)]" />}
                 {thumbs[viewing.id] && (
                   <a href={thumbs[viewing.id]} download={viewing.fileName} className="btn">
                     <Download className="h-4 w-4" aria-hidden="true" /> Descargar original
@@ -515,32 +515,32 @@ export default function InventarioDemoPage() {
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[14px]">
-                  <thead className="text-left text-[12px] uppercase tracking-[0.1em] text-[var(--paper-dim)]">
+                  <thead className="text-left text-[12px] uppercase tracking-[0.1em] text-[var(--texto-2)]">
                     <tr>
                       <th scope="col" className="py-2 pr-2 font-medium">Producto</th>
                       <th scope="col" className="py-2 px-2 font-medium text-right">Cant.</th>
                       <th scope="col" className="py-2 pl-2 font-medium text-right">Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--line)]">
+                  <tbody className="divide-y divide-[var(--linea)]">
                     {viewing.data.lineas.map((l, i) => (
                       <tr key={i}>
                         <td className="py-2 pr-2">{l.descripcion}</td>
-                        <td className="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
+                        <td className="py-2 px-2 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
                           {l.cantidad != null ? `${formatQty(l.cantidad)} ${l.unidad ?? ""}` : "—"}
                         </td>
-                        <td className="py-2 pl-2 text-right font-mono tabular-nums whitespace-nowrap">
+                        <td className="py-2 pl-2 text-right font-semibold tabular-nums tabular-nums whitespace-nowrap">
                           {l.total != null ? formatColones(Math.round(l.total)) : "—"}
                         </td>
                       </tr>
                     ))}
                   </tbody>
                   <tfoot>
-                    <tr className="border-t border-[var(--line)]">
+                    <tr className="border-t border-[var(--linea)]">
                       <th scope="row" colSpan={2} className="pt-3 text-right font-medium">
                         Total
                       </th>
-                      <td className="pt-3 text-right font-mono tabular-nums">
+                      <td className="pt-3 text-right font-semibold tabular-nums tabular-nums">
                         {formatColones(Math.round(invoiceAmount(viewing.data)))}
                       </td>
                     </tr>
