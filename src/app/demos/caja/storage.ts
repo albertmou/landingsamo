@@ -5,6 +5,9 @@ import type { Entry, ExpenseCategory } from "./insights";
 
 // v2: los gastos llevan categoría y el ejemplo cubre seis semanas.
 export const STORAGE_KEY = "deep-caja-demo-v2";
+// Clave anterior (sin categorías): si existe, sus registros se cargan una vez
+// y los gastos sin categoría cuentan como "Otros".
+const LEGACY_STORAGE_KEY = "deep-caja-demo";
 // Fecha local (YYYY-MM-DD). toISOString() usa UTC y en Costa Rica (UTC-6)
 // adelantaba el día a partir de las 6 p. m.
 export const localDate = (d: Date) => {
@@ -55,8 +58,9 @@ export const sample = (): Entry[] => {
 
 export function loadCaja(): Entry[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : sample();
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+    const saved: unknown = raw ? JSON.parse(raw) : null;
+    return Array.isArray(saved) ? (saved as Entry[]) : sample();
   } catch {
     return sample();
   }

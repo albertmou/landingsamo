@@ -18,6 +18,7 @@ import {
 import { formatColones } from "@/app/data/menu";
 import {
   analyze,
+  estimateClose,
   EXPENSE_CATEGORIES,
   type Entry,
   type ExpenseCategory,
@@ -70,6 +71,9 @@ export default function CajaDemoPage() {
   const profit = sales - expenses;
   const margin = sales > 0 ? Math.round((profit / sales) * 100) : 0;
   const insights = useMemo(() => analyze(entries, month, today()), [entries, month]);
+  // A mitad de mes el margen real baja por los pagos fijos ya hechos; los
+  // consejos usan el estimado al cierre, así que la tarjeta muestra ambos.
+  const estimate = useMemo(() => estimateClose(entries, month, today()), [entries, month]);
 
   const add = (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -138,8 +142,13 @@ export default function CajaDemoPage() {
           <Stat icon={TrendingDown} label="Gastos" value={formatColones(expenses)} />
           <Stat icon={Wallet} label="Utilidad" value={formatColones(profit)} highlight={profit < 0 ? "neg" : "pos"} />
           <div className="card p-5">
-            <p className="text-[13px] text-[var(--texto-2)]">Margen</p>
+            <p className="text-[13px] text-[var(--texto-2)]">{estimate ? "Margen hasta hoy" : "Margen"}</p>
             <p className="mt-1 font-semibold tabular-nums text-2xl">{margin}%</p>
+            {estimate && (
+              <p className="mt-1 text-[13px] text-[var(--texto-2)]">
+                Estimado al cierre: <span className="tabular-nums">{Math.round(estimate.margin)}%</span>
+              </p>
+            )}
           </div>
         </section>
 
