@@ -7,6 +7,7 @@ import { supabaseConfigurado } from "@/lib/supabase/config";
 import { revocarInvitacion } from "../acciones";
 import NegocioForm from "./NegocioForm";
 import AvisosForm from "./AvisosForm";
+import AccesoSoporte from "./AccesoSoporte";
 import { configWhatsapp } from "@/lib/whatsapp/whatsapp";
 import Invitar from "../Invitar";
 import QuitarMiembro from "../QuitarMiembro";
@@ -42,6 +43,10 @@ export default async function NegocioPage() {
       : Promise.resolve({ data: [] as { id: string; nombre: string | null; rol: "dueno" | "empleado"; vence_en: string }[] }),
   ]);
 
+  const { data: acceso } = esDueno
+    ? await supabase.from("accesos_soporte").select("hasta").eq("negocio_id", actual.id).maybeSingle()
+    : { data: null };
+
   return (
     <MarcoApp negocios={negocios} actual={actual}>
       <header className="app-titulo">
@@ -70,6 +75,13 @@ export default async function NegocioPage() {
               : "El WhatsApp automático todavía no está conectado. Mientras tanto, los recordatorios y avisos se mandan con un toque desde tu celular."}
           </p>
           <AvisosForm avisos={(actual.avisos ?? {}) as { recordatorios?: boolean; pedidos?: boolean }} disponible={!!configWhatsapp()} />
+        </section>
+      )}
+
+      {esDueno && (
+        <section className="tarjeta" aria-labelledby="soporte-titulo">
+          <h2 id="soporte-titulo">Soporte de Deep</h2>
+          <AccesoSoporte hasta={acceso?.hasta ?? null} />
         </section>
       )}
 
