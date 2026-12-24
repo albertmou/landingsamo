@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { businessTypes } from "@/app/data/landing";
 import Rueda from "../marca/Rueda";
 
@@ -12,6 +13,7 @@ const faltas: Record<string, string> = {
   tipo: "Elegí el tipo de negocio.",
   whatsapp: "Escribí un número de 8 dígitos.",
   email: "Revisá el correo: debe llevar @.",
+  consentimiento: "Necesitamos tu permiso para escribirte.",
 };
 
 export default function Contact() {
@@ -114,10 +116,19 @@ export default function Contact() {
             <label htmlFor="c-mensaje">¿Qué es lo que más tiempo te quita? (opcional)</label>
             <textarea id="c-mensaje" name="mensaje" rows={3} />
           </div>
+          <div>
+            <label className="acepto">
+              <input {...campo("consentimiento")} type="checkbox" value="sí" required />
+              <span>
+                Acepto que Deep use estos datos para escribirme sobre el servicio, según la{" "}
+                <Link href="/privacidad">política de privacidad</Link>.
+              </span>
+            </label>
+            {falta("consentimiento")}
+          </div>
           <button type="submit" className="btn btn-primary">
             Quiero probar Deep
           </button>
-          <p className="chico">Usamos tus datos solo para escribirte sobre Deep.</p>
         </form>
       </div>
     </section>

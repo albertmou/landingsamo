@@ -21,6 +21,9 @@ export default function Footer() {
             <Logo acento={C.maiz} />
           </Link>
           <p>Hecho en Costa Rica · {new Date().getFullYear()}</p>
+          <p className="pie-legal">
+            <Link href="/privacidad">Privacidad</Link> · <Link href="/terminos">Términos</Link>
+          </p>
         </div>
         <nav aria-label="Pie de página">
           <ul>
