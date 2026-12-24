@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarCheck, CircleCheck, CircleHelp, Circle, DatabaseBackup, Package, ShoppingBag, Store, Users, Wallet } from "lucide-react";
+import { BadgeCheck, CalendarCheck, CircleCheck, CircleHelp, Circle, DatabaseBackup, Package, ShoppingBag, Store, Users, Wallet } from "lucide-react";
 import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
 import { ROLES, TIPOS_NEGOCIO } from "@/lib/cuentas/cuentas";
-import { contexto } from "@/lib/cuentas/sesion";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { ahoraCR, clientesConFicha } from "@/lib/negocio/agenda";
 import { manana, primerosPasos, resumenHoy, tareasDelDia } from "@/lib/negocio/panel";
 import { fechaLarga, hora12 } from "@/lib/motores/fechas";
@@ -15,7 +15,7 @@ import Tarea from "./Tarea";
 
 export const metadata: Metadata = { title: "Panel del día", robots: { index: false } };
 
-const accesos = [
+const ACCESOS = [
   { icon: CalendarCheck, nombre: "Agenda", texto: "Citas y recordatorios", href: "/app/agenda" },
   { icon: ShoppingBag, nombre: "Pedidos", texto: "Lo que piden por el link o el QR", href: "/app/pedidos" },
   { icon: Users, nombre: "Clientes", texto: "Quién vuelve y quién se aleja", href: "/app/clientes" },
@@ -78,6 +78,7 @@ export default async function PanelPage() {
         <nav aria-label="Ajustes" className="botones">
           <Link href="/app/negocio" className="btn btn-sm"><Store aria-hidden="true" /> Negocio y equipo</Link>
           {esDueno && <Link href="/app/respaldos" className="btn btn-sm"><DatabaseBackup aria-hidden="true" /> Respaldos</Link>}
+          <Link href="/app/membresia" className="btn btn-sm"><BadgeCheck aria-hidden="true" /> Membresía</Link>
           <Link href="/app/ayuda" className="btn btn-sm"><CircleHelp aria-hidden="true" /> Ayuda</Link>
         </nav>
       </header>
@@ -141,7 +142,7 @@ export default async function PanelPage() {
       <section className="tarjeta" aria-labelledby="accesos-titulo">
         <h2 id="accesos-titulo">Ir a</h2>
         <ul className="app-proximos">
-          {accesos.map(({ icon: Icon, nombre, texto, href }) => (
+          {ACCESOS.filter((a) => incluye(actual, a.href.slice(5))).map(({ icon: Icon, nombre, texto, href }) => (
             <li key={nombre}><Icon aria-hidden="true" /><Link href={href}><strong>{nombre}</strong></Link><span className="app-dato">{texto}</span></li>
           ))}
         </ul>

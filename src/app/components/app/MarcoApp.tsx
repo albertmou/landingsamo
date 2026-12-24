@@ -6,6 +6,22 @@ import Logo from "../marca/Logo";
 import ElegirNegocio from "./ElegirNegocio";
 import NavApp from "./NavApp";
 
+const AVISO: Partial<Record<string, string>> = {
+  atrasada: "El pago de la membresía está pendiente. Todo sigue funcionando por unos días.",
+  solo_lectura: "La membresía está en solo lectura: podés ver y exportar, pero no anotar nada nuevo.",
+  cancelada: "La membresía está cancelada. Podés exportar tus datos por 30 días.",
+};
+
+export function NoIncluido({ modulo }: { modulo: string }) {
+  return (
+    <div className="tarjeta">
+      <h1>Tu plan no incluye {modulo}</h1>
+      <p className="lead">Lo tenés con el plan Negocio, junto con inventario, citas y marketing.</p>
+      <p><Link href="/app/membresia" className="btn btn-primary">Ver los planes</Link></p>
+    </div>
+  );
+}
+
 // Marco de la app con sesión: logo, negocio abierto y botón para salir.
 export default function MarcoApp({
   negocios,
@@ -35,8 +51,15 @@ export default function MarcoApp({
           </form>
         )}
       </header>
-      {actual && <NavApp dueno={actual.rol === "dueno"} />}
-      <main className="ancho app-cuerpo">{children}</main>
+      {actual && <NavApp dueno={actual.rol === "dueno"} modulos={actual.modulos} />}
+      <main className="ancho app-cuerpo">
+        {actual && AVISO[actual.estado] && (
+          <p className="app-membresia" data-estado={actual.estado}>
+            {AVISO[actual.estado]} <Link href="/app/membresia">{actual.rol === "dueno" ? "Ir a Membresía" : "Ver detalles"}</Link>
+          </p>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

@@ -14,12 +14,14 @@ const secciones = [
   { href: "/app/inventario", nombre: "Inventario" },
 ];
 
-export default function NavApp({ dueno }: { dueno: boolean }) {
+const MODULO: Record<string, string> = { "/app/agenda": "agenda", "/app/pedidos": "pedidos", "/app/catalogo": "catalogo", "/app/clientes": "clientes", "/app/marketing": "marketing", "/app/caja": "caja", "/app/inventario": "inventario" };
+
+export default function NavApp({ dueno, modulos }: { dueno: boolean; modulos: string[] }) {
   const ruta = usePathname();
   return (
     <nav aria-label="Secciones" className="ancho app-nav">
       <ul>
-        {secciones.filter((s) => dueno || !("soloDueno" in s)).map((s) => {
+        {secciones.filter((s) => (dueno || !("soloDueno" in s)) && (!MODULO[s.href] || modulos.includes(MODULO[s.href]))).map((s) => {
           const activa = s.href === "/app" ? ruta === "/app" : ruta.startsWith(s.href);
           return (
             <li key={s.href}>
