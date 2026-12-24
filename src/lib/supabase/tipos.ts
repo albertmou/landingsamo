@@ -45,14 +45,14 @@ isOneToOne: false
                   ]
                 },"citas": {
                   Row: {
-                    "acepta": boolean,"creado_en": string,"estado": string,"fecha": string,"hora": string,"id": string,"minutos": number,"negocio_id": string,"nombre": string,"precio": number,"recordada": boolean,"servicio_id": string | null,"telefono": string
+                    "acepta": boolean,"creado_en": string,"creado_por": string | null,"estado": string,"fecha": string,"fin": string | null,"hora": string,"id": string,"inicio": string | null,"minutos": number,"negocio_id": string,"nombre": string,"notas": string,"precio": number,"recordada": boolean,"servicio_id": string | null,"telefono": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "acepta"?: boolean,"creado_en"?: string,"estado"?: string,"fecha": string,"hora": string,"id"?: string,"minutos": number,"negocio_id": string,"nombre": string,"precio": number,"recordada"?: boolean,"servicio_id"?: string | null,"telefono": string
+                    "acepta"?: boolean,"creado_en"?: string,"creado_por"?: string | null,"estado"?: string,"fecha": string,"fin"?: never,"hora": string,"id"?: string,"inicio"?: never,"minutos": number,"negocio_id": string,"nombre": string,"notas"?: string,"precio": number,"recordada"?: boolean,"servicio_id"?: string | null,"telefono": string
                   }
                   Update: {
-                    "acepta"?: boolean,"creado_en"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"minutos"?: number,"negocio_id"?: string,"nombre"?: string,"precio"?: number,"recordada"?: boolean,"servicio_id"?: string | null,"telefono"?: string
+                    "acepta"?: boolean,"creado_en"?: string,"creado_por"?: string | null,"estado"?: string,"fecha"?: string,"fin"?: never,"hora"?: string,"id"?: string,"inicio"?: never,"minutos"?: number,"negocio_id"?: string,"nombre"?: string,"notas"?: string,"precio"?: number,"recordada"?: boolean,"servicio_id"?: string | null,"telefono"?: string
                   }
                   Relationships: [
                     {
@@ -338,8 +338,14 @@ isOneToOne: false
 "avanzar_pedido":
 { Args: { "p_id": string }; Returns: string
                            },
+"cambiar_estado_cita":
+{ Args: { "p_estado": string,"p_id": string }; Returns: undefined
+                           },
 "cancelar_pedido":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"canjear_premio":
+{ Args: { "p_cliente": string }; Returns: undefined
                            },
 "crear_negocio":
 { Args: { "p_nombre": string,"p_telefono"?: string,"p_tipo": Database["public"]['Enums']["tipo_negocio"] }; Returns: string
@@ -355,8 +361,22 @@ isOneToOne: false
 "es_miembro":
 { Args: { "n": string }; Returns: boolean
                            },
+"guardar_horario":
+{ Args: { "p_filas": Json,"p_negocio": string }; Returns: undefined
+                           },
 "registrar_factura":
 { Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
+                           },
+"reprogramar_cita":
+{ Args: { "p_fecha": string,"p_hora": string,"p_id": string }; Returns: undefined
+                           },
+"reservar_cita_publica":
+{ Args: { "p_acepta": boolean,"p_fecha": string,"p_hora": string,"p_nombre": string,"p_notas"?: string,"p_servicio": string,"p_slug": string,"p_telefono": string }; Returns: string
+                           },
+"ver_agenda":
+{ Args: { "p_dias"?: number,"p_slug": string }; Returns: {
+              "abierto": boolean,"ahora": string,"horario": Json,"hoy": string,"negocio": string,"ocupado": Json,"servicios": Json,"telefono": string,"tipo": Database["public"]['Enums']["tipo_negocio"]
+            }[]
                            },
 "ver_catalogo":
 { Args: { "p_slug": string }; Returns: {

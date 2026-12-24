@@ -83,6 +83,7 @@ export const enlaceWhatsapp = (texto: string, telefono?: string) =>
 export function mensajeError(error: { code?: string; message?: string } | null | undefined): string {
   if (!error) return "";
   if (error.code === "P0001" && error.message) return error.message; // mensajes escritos en las funciones SQL
+  if (error.code === "23P01") return "Ese espacio ya está ocupado por otra cita. Elegí otra hora.";
   if (error.code === "28000") return "Necesitás iniciar sesión otra vez.";
   if (error.code === "42501") return "No tenés permiso para hacer eso en este negocio.";
   return "Algo salió mal. Intentá de nuevo en un momento.";

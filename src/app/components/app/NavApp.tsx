@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 
 const secciones = [
   { href: "/app", nombre: "Inicio" },
+  { href: "/app/agenda", nombre: "Agenda" },
   { href: "/app/pedidos", nombre: "Pedidos" },
   { href: "/app/catalogo", nombre: "Catálogo" },
+  { href: "/app/clientes", nombre: "Clientes" },
   { href: "/app/caja", nombre: "Caja" },
   { href: "/app/inventario", nombre: "Inventario" },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { enviarSinReiniciar } from "@/app/components/app/enviar";
 import { Plus, Trash2 } from "lucide-react";
 import { guardarArticulo, type EstadoArticulo } from "../catalogo-acciones";
 
@@ -10,11 +11,12 @@ type Inicial = { id: string; nombre: string; precio: number; categoria: string |
 // Crear o editar un artículo. La receta dice qué se descuenta del inventario cada vez que se vende.
 export default function ArticuloForm({ productos, inicial, alGuardar }: { productos: Producto[]; inicial?: Inicial; alGuardar?: () => void }) {
   const [filas, setFilas] = useState(inicial?.receta.length ? inicial.receta : []);
+  const [clave, setClave] = useState(0);
   // Al guardar bien: el formulario de "nuevo" queda limpio y el de editar se cierra.
   const [estado, accion, enviando] = useActionState<EstadoArticulo, FormData>(async (previo, datos) => {
     const r = await guardarArticulo(previo, datos);
     if (r.ok) {
-      if (!inicial) setFilas([]);
+      if (!inicial) { setFilas([]); setClave((k) => k + 1); }
       alGuardar?.();
     }
     return r;
@@ -28,7 +30,7 @@ export default function ArticuloForm({ productos, inicial, alGuardar }: { produc
   const falta = (c: string) => estado.errores?.[c] && <p className="falta" id={`${pre}-${c}-falta`}>{estado.errores[c]}</p>;
 
   return (
-    <form action={accion} className="hoja app-formulario" noValidate>
+    <form onSubmit={enviarSinReiniciar(accion)} className="hoja app-formulario" noValidate key={clave}>
       {inicial && <input type="hidden" name="id" value={inicial.id} />}
       <div className="par">
         <div>

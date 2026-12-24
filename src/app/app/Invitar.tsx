@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { enviarSinReiniciar } from "@/app/components/app/enviar";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { enlaceWhatsapp } from "@/lib/cuentas/cuentas";
 import { invitar, type Estado } from "./acciones";
@@ -20,7 +21,7 @@ export default function Invitar() {
 
   return (
     <div>
-      <form action={accion} className="hoja app-formulario" noValidate>
+      <form onSubmit={enviarSinReiniciar(accion)} className="hoja app-formulario" noValidate>
         <div className="par">
           <div>
             <label htmlFor="i-nombre">Nombre de la persona</label>
