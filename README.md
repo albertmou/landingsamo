@@ -71,3 +71,10 @@ negocio tiene la suya, generada a partir de su nombre.
 - **Modo oscuro:** `data-tema` en `<html>`. Sigue al sistema hasta que la persona elige con el
   botón. Los colores de cada modo están en `globals.css`; no escribir colores fijos en las páginas.
 - **Voz:** de vos, con frases cortas y palabras de todos los días. Lo que aún no existe se dice.
+
+## App con sesión
+
+Las cuentas por negocio, el equipo y las invitaciones usan Supabase. Cómo correrlo en local y
+conectarlo en producción: `docs/supabase.md`.
+
+**Para arrancar el piloto:** ver [`docs/pendientes.md`](docs/pendientes.md) (cuentas, variables y trámites pendientes).
