@@ -254,3 +254,52 @@ form.app-formulario{padding:0;background:none}
 .app-proximos li{display:grid;gap:4px;padding:14px;border-radius:14px;background:var(--hueco)}
 .app-proximos svg{width:22px;height:22px;color:var(--detalle)}
 .app-entrar{max-width:560px}
+
+/* App: semana 2 */
+.app-nav{max-width:860px}
+.app-nav ul{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-left:-18px}
+.app-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;font-weight:700;color:var(--texto-2)}
+.app-nav a[aria-current=page]{background:var(--superficie);color:var(--texto);box-shadow:inset 0 0 0 2px var(--linea)}
+.app-meses{display:flex;align-items:center;gap:14px;margin-top:8px;font-weight:700}
+.app-meses a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--linea)}
+.app-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.app-cifras div{background:var(--superficie);border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 2px var(--linea);display:grid;gap:4px}
+.app-cifras span{font-size:15px;color:var(--texto-2)}
+.app-cifras strong{font-family:var(--font-display),sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.app-cifras .positivo{color:var(--bien)}.app-cifras .negativo{color:var(--accion-texto)}
+.app-nota,.app-alerta,.app-aviso{padding:14px 18px;border-radius:14px;background:var(--hueco);box-shadow:inset 0 0 0 2px var(--linea)}
+.app-alerta{font-weight:700;color:var(--aviso)}
+.app-aviso{font-weight:700;color:var(--bien)}
+.app-consejos{display:grid;gap:10px}
+.app-consejos li{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--hueco)}
+.app-consejos svg{width:22px;height:22px;flex:none;color:var(--detalle)}
+.app-consejos [data-tono=alert] svg,.app-consejos [data-tono=warn] svg{color:var(--aviso)}
+.app-consejos [data-tono=good] svg{color:var(--bien)}
+.app-tipo{display:flex;gap:8px;border:0;padding:0}
+.app-tipo legend{font-weight:700;margin-bottom:8px}
+.app-tipo label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--control);font-weight:700;cursor:pointer;margin:0}
+.app-tipo label.activo{background:var(--texto);color:var(--fondo);box-shadow:none}
+.app-tipo input{position:absolute;opacity:0;width:1px;height:1px}
+.app-tipo label:focus-within{outline:3px solid var(--detalle);outline-offset:2px}
+.app-fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.app-fila svg,.app-factura svg{width:18px;height:18px}
+.app-lista .app-monto{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.app-monto[data-tipo=venta]{color:var(--bien)}
+.app-tabla{overflow-x:auto}
+.app-tabla table{width:100%;border-collapse:collapse;font-size:16px}
+.app-tabla th{text-align:left;font-size:14px;color:var(--texto-2);font-weight:700;padding:8px}
+.app-tabla td{padding:10px 8px;border-top:2px solid var(--linea);vertical-align:middle}
+.app-tabla .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.app-tabla tr[data-bajo] td:first-child{font-weight:700;color:var(--aviso)}
+.app-minimo{display:inline-flex;gap:6px;align-items:center}
+.app-minimo input{width:72px;min-height:44px;border:2px solid var(--control);border-radius:10px;padding:6px 8px;text-align:right;background:var(--papel);color:var(--texto)}
+.app-revision{display:grid;gap:24px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.app-revision img{width:100%;height:auto;border-radius:12px;box-shadow:inset 0 0 0 2px var(--linea)}
+@media(max-width:760px){.app-revision{grid-template-columns:1fr}.ocultar-movil{display:none}}
+.app-check{display:flex;gap:12px;align-items:flex-start;margin:18px 0 8px;font-weight:400}
+.app-check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accion)}
+.app-leyendo{display:flex;align-items:center;gap:10px;margin-top:12px}
+.girando{animation:girar 1s linear infinite}@keyframes girar{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.girando{animation:none}}
+.deshabilitado{pointer-events:none;opacity:.6}
+.app-solo-movil{display:none}@media(max-width:640px){.app-solo-movil{display:inline-flex}}

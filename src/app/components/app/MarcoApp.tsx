@@ -4,6 +4,7 @@ import { salir } from "@/app/app/acciones";
 import type { MiNegocio } from "@/lib/cuentas/sesion";
 import Logo from "../marca/Logo";
 import ElegirNegocio from "./ElegirNegocio";
+import NavApp from "./NavApp";
 
 // Marco de la app con sesión: logo, negocio abierto y botón para salir.
 export default function MarcoApp({
@@ -34,6 +35,7 @@ export default function MarcoApp({
           </form>
         )}
       </header>
+      {actual && <NavApp />}
       <main className="ancho app-cuerpo">{children}</main>
     </div>
   );
