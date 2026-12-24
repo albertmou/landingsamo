@@ -303,3 +303,45 @@ form.app-formulario{padding:0;background:none}
 @media(prefers-reduced-motion:reduce){.girando{animation:none}}
 .deshabilitado{pointer-events:none;opacity:.6}
 .app-solo-movil{display:none}@media(max-width:640px){.app-solo-movil{display:inline-flex}}
+
+/* App: semana 3 */
+.app-qr{grid-template-columns:200px 1fr;align-items:center;gap:24px}
+.app-qr-codigo{background:#fff;border-radius:14px;padding:10px;box-shadow:inset 0 0 0 2px var(--linea)}
+.app-qr-codigo svg{display:block;width:100%;height:auto}
+@media(max-width:640px){.app-qr{grid-template-columns:1fr}.app-qr-codigo{max-width:220px}}
+.app-grupo{display:grid;gap:4px}.app-grupo+.app-grupo{margin-top:12px}
+.app-articulo{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px}
+.app-articulo-fila{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.app-articulo[data-inactivo] strong{opacity:.6}
+.app-etiqueta{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--hueco);box-shadow:inset 0 0 0 2px var(--linea)}
+.app-etiqueta[data-estado=nuevo]{background:var(--accion);color:#fff;box-shadow:none}
+.app-etiqueta[data-estado=listo]{background:var(--bien);color:#fff;box-shadow:none}
+.app-receta{border:0;padding:0;display:grid;gap:8px}
+.app-receta legend{font-weight:700;margin-bottom:6px}
+.app-receta-fila{display:grid;grid-template-columns:1fr 110px auto;gap:8px;align-items:center}
+.app-receta-fila :is(select,input){min-height:48px}
+.app-receta svg{width:18px;height:18px}
+.app-pedidos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.app-pedido{gap:10px}.app-pedido h3{margin:0}
+.app-pedido[data-estado=nuevo]{box-shadow:inset 0 0 0 3px var(--accion)}
+.app-lineas{display:grid;gap:4px}.app-lineas li{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.app-notas{padding:10px 12px;border-radius:10px;background:var(--hueco);font-size:15px}
+.app-total{display:flex;justify-content:space-between;border-top:2px solid var(--linea);padding-top:10px;font-variant-numeric:tabular-nums}
+.app-pedido svg{width:18px;height:18px}
+/* Catálogo público */
+.publico{background:var(--fondo);min-height:100svh;padding:28px 0 120px}
+.publico-cuerpo{max-width:720px;display:grid;gap:18px}
+.publico-cabeza h1{font-size:clamp(36px,7vw,56px)}
+.publico-pedir{display:grid;gap:18px}
+.app-monto-chico{display:block;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.publico-cantidad{display:flex;align-items:center;gap:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.redondo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--control);flex:none}
+.redondo.lleno{background:var(--accion);color:#fff;box-shadow:none}
+.redondo svg{width:20px;height:20px}
+.publico-barra{position:sticky;bottom:12px;z-index:5;display:grid;gap:8px;padding:14px 16px;border-radius:20px;background:var(--superficie);box-shadow:0 10px 30px -10px rgb(11 47 58/.4),inset 0 0 0 2px var(--linea)}
+.publico-barra span{font-weight:700;font-variant-numeric:tabular-nums}
+.publico-listo{display:flex;align-items:center;gap:10px;color:var(--bien)}.publico-listo svg{width:32px;height:32px}
+.publico-hecho{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--texto-2);font-size:15px}
+.publico-hecho .palabra{height:24px;width:auto}
+
+.hoja .app-check{display:flex;font-weight:400;margin:4px 0 0}

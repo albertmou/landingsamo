@@ -13,7 +13,11 @@ igual.
 - `supabase/migrations/..._facturas.sql`: el espacio privado `facturas` para los archivos
   originales (cada negocio en su carpeta) y `registrar_factura`, que guarda la factura, suma al
   inventario y anota el gasto en una sola operación.
-- `supabase/tests/`: 47 pruebas que se hacen pasar por dueños, empleados y visitantes y
+- `supabase/migrations/..._pedidos.sql`: el catálogo público (`ver_catalogo`) y los pedidos sin
+  cuenta (`crear_pedido_publico`), que calculan los precios en la base de datos; aceptar un pedido
+  anota la venta, descuenta el inventario según la receta y registra al cliente; cancelarlo lo
+  devuelve todo.
+- `supabase/tests/`: 71 pruebas que se hacen pasar por dueños, empleados y visitantes y
   comprueban qué puede ver y cambiar cada uno, incluidos los archivos.
 - `supabase/templates/codigo.html`: el correo con el código de 6 dígitos para entrar.
 - `src/lib/supabase/tipos.ts`: tipos generados desde la base de datos (`npm run db:tipos`).
