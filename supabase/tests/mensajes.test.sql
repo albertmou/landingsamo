@@ -2,6 +2,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(17);
+-- Prueba aislada de otros datos: dentro de la transacción (que se deshace al final) no hay otros negocios.
+delete from public.negocios;
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-0000000000a6', 'ana6@pruebas.deep.test', 'authenticated', 'authenticated'),
@@ -31,8 +33,8 @@ insert into public.clientes (negocio_id, nombre, telefono, acepta) values
   (pg_temp.g('A')::uuid, 'Luis Mora', '87776666', true), (pg_temp.g('A')::uuid, 'Rosa', '86665555', false);
 reset role;
 insert into pg_temp.v select 'casado', id from public.articulos where negocio_id = pg_temp.g('A')::uuid;
-insert into pg_temp.v select 'luis', id from public.clientes where telefono = '87776666';
-insert into pg_temp.v select 'rosa', id from public.clientes where telefono = '86665555';
+insert into pg_temp.v select 'luis', id from public.clientes where telefono = '87776666' and negocio_id = pg_temp.g('A')::uuid;
+insert into pg_temp.v select 'rosa', id from public.clientes where telefono = '86665555' and negocio_id = pg_temp.g('A')::uuid;
 
 -- Aviso de pedidos --------------------------------------------------------------------
 set local role anon;

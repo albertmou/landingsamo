@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { hora12, sumarDias } from "@/lib/motores/fechas";
-import { ahoraCR, mensajeRecordatorio } from "@/lib/negocio/agenda";
+import { ahoraCR } from "@/lib/negocio/agenda";
 import type { Database } from "@/lib/supabase/tipos";
 import { configWhatsapp, enviarPlantilla } from "./whatsapp";
 
@@ -38,7 +38,7 @@ export async function encolarRecordatorios(admin: Admin) {
   if (!configWhatsapp()) return 0;
   const hoy = ahoraCR().fecha;
   const manana = sumarDias(hoy, 1);
-  const { data: negocios } = await admin.from("negocios").select("id, nombre").in("estado", ["piloto", "activa", "atrasada"]).eq("avisos->>recordatorios", "true");
+  const { data: negocios } = await admin.from("negocios").select("id, nombre, telefono").in("estado", ["piloto", "activa", "atrasada"]).eq("avisos->>recordatorios", "true");
   let total = 0;
   for (const n of negocios ?? []) {
     const { data: citas } = await admin.from("citas").select("id, nombre, telefono, fecha, hora, servicios (nombre)")
@@ -47,8 +47,9 @@ export async function encolarRecordatorios(admin: Admin) {
       const servicio = (c.servicios as { nombre: string } | null)?.nombre ?? "tu cita";
       return {
         negocio_id: n.id, tipo: "recordatorio", ref: `${c.id}@${c.fecha}`, telefono: c.telefono, plantilla: "recordatorio_cita",
-        parametros: [c.nombre.split(" ")[0], servicio, n.nombre, "mañana", hora12(c.hora.slice(0, 5))],
-        texto: mensajeRecordatorio({ nombre: c.nombre, fecha: c.fecha, hora: c.hora, servicio }, n.nombre, hoy),
+        // Sale del número de Deep: para cambiarla, el cliente le escribe al WhatsApp del negocio.
+        parametros: [c.nombre.split(" ")[0], servicio, n.nombre, "mañana", hora12(c.hora.slice(0, 5)), n.telefono ? `${n.telefono.slice(0, 4)}-${n.telefono.slice(4)}` : "el negocio"],
+        texto: `Hola ${c.nombre.split(" ")[0]}, te recordamos tu cita de ${servicio} en ${n.nombre} mañana a las ${hora12(c.hora.slice(0, 5))} Para confirmarla o cambiarla, escribile al negocio${n.telefono ? ` al ${n.telefono.slice(0, 4)}-${n.telefono.slice(4)}` : ""}.`,
       };
     });
     if (filas.length) {

@@ -77,7 +77,8 @@ export async function guardarAvisos(_: Estado, f: FormData): Promise<Estado> {
   const { supabase, actual } = await contexto();
   if (!actual || actual.rol !== "dueno") return { error: "Solo la persona dueña cambia los avisos." };
   const avisos = { recordatorios: f.get("recordatorios") === "si", pedidos: f.get("pedidos") === "si" };
-  if (avisos.pedidos && !actual.telefono) return { error: "Para recibir avisos de pedidos, primero poné el WhatsApp del negocio arriba." };
+  if ((avisos.pedidos || avisos.recordatorios) && !actual.telefono)
+    return { error: "Primero poné el WhatsApp del negocio arriba: ahí te llegan los avisos y ahí te escriben tus clientes para cambiar una cita." };
   const { error } = await supabase.from("negocios").update({ avisos }).eq("id", actual.id);
   if (error) return { error: mensajeError(error) };
   revalidatePath("/app", "layout");

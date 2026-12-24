@@ -1,7 +1,9 @@
 -- Pruebas del piloto: panel interno de soporte.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(21);
+-- Prueba aislada de otros datos: dentro de la transacción (que se deshace al final) no hay otros negocios.
+delete from public.negocios;
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-0000000000a8', 'ana8@pruebas.deep.test', 'authenticated', 'authenticated'),
@@ -67,6 +69,14 @@ select is((select count(*)::int from public.clientes where negocio_id = pg_temp.
 
 -- Borrar ----------------------------------------------------------------------------------------
 select throws_like(format($$select public.soporte_borrar_negocio(%L)$$, pg_temp.g('A')), 'Solo se borran negocios cancelados%', 'un negocio activo no se puede borrar');
+reset role;
+update public.negocios set estado = 'cancelada' where id = pg_temp.g('A')::uuid;
+update public.suscripciones set borrar_desde = current_date - 2 where negocio_id = pg_temp.g('A')::uuid;
+select pg_temp.como('deep2');
+select lives_ok(format($$select public.soporte_borrar_negocio(%L)$$, pg_temp.g('A')), 'un negocio cancelado y vencido se borra, con su equipo');
+reset role;
+select is((select count(*)::int from public.clientes where negocio_id = pg_temp.g('A')::uuid) + (select count(*)::int from public.miembros where negocio_id = pg_temp.g('A')::uuid), 0,
+  'y no queda nada de él');
 
 select * from finish();
 rollback;

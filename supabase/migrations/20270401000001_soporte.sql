@@ -220,3 +220,25 @@ begin
 end;
 $$;
 revoke execute on function public._exigir_deep(), public.es_deep(), public.soporte_puede(uuid) from public, anon;
+
+-- Al borrar un negocio se borran sus miembros en cascada: la bitácora no debe intentar
+-- anotar en un negocio que ya no existe (eso impedía borrar negocios con equipo).
+create or replace function public.anotar_equipo() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_table_name = 'invitaciones' then
+    if tg_op = 'INSERT' then
+      perform public.anotar(new.negocio_id, 'invitacion_creada', jsonb_build_object('rol', new.rol, 'nombre', new.nombre));
+    elsif new.revocada and not old.revocada then
+      perform public.anotar(new.negocio_id, 'invitacion_revocada', jsonb_build_object('nombre', new.nombre));
+    end if;
+  elsif tg_op = 'DELETE' then
+    if exists (select 1 from public.negocios where id = old.negocio_id) then
+      perform public.anotar(old.negocio_id, 'miembro_quitado', jsonb_build_object('correo', old.correo, 'rol', old.rol));
+    end if;
+  elsif new.rol <> old.rol then
+    perform public.anotar(new.negocio_id, 'rol_cambiado', jsonb_build_object('correo', new.correo, 'rol', new.rol));
+  end if;
+  return coalesce(new, old);
+end;
+$$;

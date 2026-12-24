@@ -2,6 +2,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(20);
+-- Prueba aislada de otros datos: dentro de la transacción (que se deshace al final) no hay otros negocios.
+delete from public.negocios;
 
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-0000000000a5', 'ana5@pruebas.deep.test', 'authenticated', 'authenticated'),
