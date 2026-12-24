@@ -10,8 +10,11 @@ igual.
 - `supabase/migrations/`: el esquema completo. `..._cuentas.sql` (negocios, miembros,
   invitaciones, bitácora) y `..._modulos.sql` (productos, facturas, caja, catálogo, pedidos,
   clientes, citas). Toda tabla lleva `negocio_id` y seguridad por fila.
-- `supabase/tests/seguridad.test.sql`: 31 pruebas que se hacen pasar por dueños, empleados y
-  visitantes y comprueban qué puede ver y cambiar cada uno.
+- `supabase/migrations/..._facturas.sql`: el espacio privado `facturas` para los archivos
+  originales (cada negocio en su carpeta) y `registrar_factura`, que guarda la factura, suma al
+  inventario y anota el gasto en una sola operación.
+- `supabase/tests/`: 47 pruebas que se hacen pasar por dueños, empleados y visitantes y
+  comprueban qué puede ver y cambiar cada uno, incluidos los archivos.
 - `supabase/templates/codigo.html`: el correo con el código de 6 dígitos para entrar.
 - `src/lib/supabase/tipos.ts`: tipos generados desde la base de datos (`npm run db:tipos`).
 
@@ -20,7 +23,7 @@ igual.
 Necesita Docker.
 
 ```bash
-npx supabase start -x realtime,storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
+npx supabase start -x realtime,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
 npx supabase db reset      # aplica las migraciones desde cero
 npm run test:db            # pruebas de seguridad
 ```

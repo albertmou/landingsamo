@@ -344,6 +344,9 @@ isOneToOne: false
 "es_miembro":
 { Args: { "n": string }; Returns: boolean
                            },
+"registrar_factura":
+{ Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
+                           },
 "ver_invitacion":
 { Args: { "p_token": string }; Returns: {
               "estado": string,"negocio": string,"nombre": string,"rol": Database["public"]['Enums']["rol_miembro"]
