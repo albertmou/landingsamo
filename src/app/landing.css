@@ -420,3 +420,15 @@ form.app-formulario{padding:0;background:none}
 .app-pregunta:first-of-type{border-top:0}
 .app-pregunta summary{font-weight:700;cursor:pointer;min-height:32px}
 .app-pregunta p{margin:8px 0 0;color:var(--texto-2)}
+
+/* Piloto: marketing */
+.app-variables{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.app-variables .btn{font-family:ui-monospace,monospace;font-size:14px}
+.app-muestra{padding:14px 16px;border-radius:14px;background:#dcf8c6;color:#0b2f3a}
+.app-muestra p{margin:4px 0 0;white-space:pre-wrap}
+.app-muestra .app-dato{color:#33505a}
+.app-etiqueta[data-mensaje=enviado],.app-etiqueta[data-mensaje=entregado],.app-etiqueta[data-mensaje=leido]{background:var(--bien);color:#fff;box-shadow:none}
+.app-etiqueta[data-mensaje=fallido]{background:var(--accion);color:#fff;box-shadow:none}
+.app-etiqueta[data-mensaje=pendiente]{background:#fff3d6;box-shadow:inset 0 0 0 2px #e8c16b}
+.app-tarea .app-dato{white-space:pre-wrap}
+.app-tarea>.app-etiqueta{flex:none}

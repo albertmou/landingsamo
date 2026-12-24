@@ -6,6 +6,8 @@ import { contexto } from "@/lib/cuentas/sesion";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import { revocarInvitacion } from "../acciones";
 import NegocioForm from "./NegocioForm";
+import AvisosForm from "./AvisosForm";
+import { configWhatsapp } from "@/lib/whatsapp/whatsapp";
 import Invitar from "../Invitar";
 import QuitarMiembro from "../QuitarMiembro";
 
@@ -58,6 +60,18 @@ export default async function NegocioPage() {
           <p className="app-dato">Solo la persona dueña cambia estos datos.</p>
         )}
       </section>
+
+      {esDueno && (
+        <section className="tarjeta" aria-labelledby="avisos-titulo">
+          <h2 id="avisos-titulo">Mensajes automáticos</h2>
+          <p className="app-dato">
+            {configWhatsapp()
+              ? "Salen del WhatsApp de Deep a nombre de tu negocio. Mientras no los actives, todo se manda con un toque desde tu celular."
+              : "El WhatsApp automático todavía no está conectado. Mientras tanto, los recordatorios y avisos se mandan con un toque desde tu celular."}
+          </p>
+          <AvisosForm avisos={(actual.avisos ?? {}) as { recordatorios?: boolean; pedidos?: boolean }} disponible={!!configWhatsapp()} />
+        </section>
+      )}
 
       <section className="tarjeta" aria-labelledby="equipo-titulo">
         <h2 id="equipo-titulo">Equipo</h2>

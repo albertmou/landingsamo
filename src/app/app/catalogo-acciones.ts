@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { mensajeError } from "@/lib/cuentas/cuentas";
 import { contexto } from "@/lib/cuentas/sesion";
 import { crearCliente } from "@/lib/supabase/server";
+import { procesarDespues } from "./marketing-acciones";
 import { lineasDelCarrito, recetaDesdeFormulario, revisarArticulo, type LineaPedido } from "@/lib/negocio/catalogo";
 
 export type EstadoArticulo = { ok?: boolean; error?: string; errores?: Partial<Record<string, string>> };
@@ -75,5 +76,6 @@ export async function pedirPublico(entrada: {
   });
   const fila = data?.[0];
   if (error || !fila) return { ok: false, error: mensajeError(error) };
+  await procesarDespues(); // si el negocio activó el aviso de pedidos, le llega ya
   return { ok: true, total: Number(fila.total), lineas: fila.lineas as unknown as LineaPedido[] };
 }
