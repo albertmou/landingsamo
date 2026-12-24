@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "articulos": {
+            "accesos_soporte": {
+                  Row: {
+                    "creado_en": string,"hasta": string,"negocio_id": string,"otorgado_por": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"hasta": string,"negocio_id": string,"otorgado_por"?: string | null
+                  }
+                  Update: {
+                    "creado_en"?: string,"hasta"?: string,"negocio_id"?: string,"otorgado_por"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "accesos_soporte_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: true
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"articulos": {
                   Row: {
                     "activo": boolean,"categoria": string | null,"descripcion": string | null,"id": string,"negocio_id": string,"nombre": string,"orden": number,"precio": number,"receta": NonNullable<Json>
                   }
@@ -154,6 +174,20 @@ isOneToOne: false
       referencedRelation: "clientes"
       referencedColumns: ["id","negocio_id"]
     }
+                  ]
+                },"equipo_deep": {
+                  Row: {
+                    "creado_en": string,"nombre": string,"usuario_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"nombre": string,"usuario_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"nombre"?: string,"usuario_id"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"eventos": {
                   Row: {
@@ -484,6 +518,9 @@ isOneToOne: false
             "_aprobar_pago":
 { Args: { "p_pago": string }; Returns: undefined
                            },
+"_exigir_deep":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "_guardar_respaldo":
 { Args: { "p_motivo": string,"p_negocio": string }; Returns: string
                            },
@@ -534,6 +571,9 @@ isOneToOne: false
               "id": string,"lineas": Json,"total": number
             }[]
                            },
+"dar_acceso_soporte":
+{ Args: { "p_horas": number,"p_negocio": string }; Returns: string
+                           },
 "dar_cupon":
 { Args: { "p_cliente": string,"p_descuento": number,"p_dias"?: number,"p_motivo": string }; Returns: {
               "codigo": string,"descuento": number,"vence": string
@@ -549,6 +589,9 @@ isOneToOne: false
                            },
 "encolar_campana":
 { Args: { "p_campana": string }; Returns: number
+                           },
+"es_deep":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "es_dueno":
 { Args: { "n": string }; Returns: boolean
@@ -571,6 +614,9 @@ isOneToOne: false
 "pago_de_pasarela":
 { Args: { "p_aprobado": boolean,"p_evento": string,"p_monto": number,"p_negocio": string,"p_referencia": string }; Returns: string
                            },
+"quitar_acceso_soporte":
+{ Args: { "p_negocio": string }; Returns: undefined
+                           },
 "registrar_factura":
 { Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
                            },
@@ -591,6 +637,37 @@ isOneToOne: false
                            },
 "restaurar_respaldo":
 { Args: { "p_datos": Json,"p_negocio": string }; Returns: number
+                           },
+"soporte_aprobar_pago":
+{ Args: { "p_pago": string }; Returns: undefined
+                           },
+"soporte_borrar_negocio":
+{ Args: { "p_negocio": string }; Returns: undefined
+                           },
+"soporte_extender_piloto":
+{ Args: { "p_dias": number,"p_negocio": string }; Returns: string
+                           },
+"soporte_negocio":
+{ Args: { "p_negocio": string }; Returns: Json
+                           },
+"soporte_negocios":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "acceso_hasta": string,"borrar_desde": string,"citas": number,"creado_en": string,"dias_activos": number,"estado": Database["public"]['Enums']["estado_membresia"],"facturas": number,"id": string,"movimientos": number,"nombre": string,"pago_en_revision": boolean,"pedidos": number,"personas": number,"piloto_hasta": string,"plan": string,"proximo_cobro": string,"slug": string,"telefono": string,"tipo": Database["public"]['Enums']["tipo_negocio"]
+            }[]
+                           },
+"soporte_pagos_pendientes":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "creado_en": string,"id": string,"monto": number,"negocio": string,"negocio_id": string,"referencia": string,"slug": string
+            }[]
+                           },
+"soporte_puede":
+{ Args: { "n": string }; Returns: boolean
+                           },
+"soporte_rechazar_pago":
+{ Args: { "p_nota": string,"p_pago": string }; Returns: undefined
+                           },
+"soy_deep":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "usar_cupon":
 { Args: { "p_codigo": string,"p_negocio": string }; Returns: {

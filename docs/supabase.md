@@ -29,7 +29,9 @@ igual.
   envíos, solo a clientes que aceptaron promociones.
 - `supabase/migrations/..._cobros.sql`: planes, suscripciones, pagos y el ciclo de estados de la
   membresía (ver `docs/cobros.md`).
-- `supabase/tests/`: 163 pruebas que se hacen pasar por dueños, empleados y visitantes y
+- `supabase/migrations/..._soporte.sql`: el equipo de Deep, el panel interno con verificación en
+  dos pasos y el acceso de soporte que da cada dueño (ver `docs/soporte.md`).
+- `supabase/tests/`: 182 pruebas que se hacen pasar por dueños, empleados y visitantes y
   comprueban qué puede ver y cambiar cada uno, incluidos los archivos.
 - `supabase/templates/codigo.html`: el correo con el código de 6 dígitos para entrar.
 - `src/lib/supabase/tipos.ts`: tipos generados desde la base de datos (`npm run db:tipos`).

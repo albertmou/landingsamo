@@ -71,3 +71,18 @@ export async function restaurarGuardado(f: FormData) {
   await supabase.rpc("restaurar_guardado", { p_respaldo: String(f.get("id")) });
   revalidatePath("/app", "layout");
 }
+
+// Soporte de Deep ---------------------------------------------------------------------
+export async function darAccesoSoporte() {
+  const { supabase, actual } = await contexto();
+  if (!actual) return;
+  await supabase.rpc("dar_acceso_soporte", { p_negocio: actual.id, p_horas: 48 });
+  revalidatePath("/app/negocio");
+}
+
+export async function quitarAccesoSoporte() {
+  const { supabase, actual } = await contexto();
+  if (!actual) return;
+  await supabase.rpc("quitar_acceso_soporte", { p_negocio: actual.id });
+  revalidatePath("/app/negocio");
+}

@@ -23,7 +23,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && request.nextUrl.pathname.startsWith("/app")) {
+  if (!user && (request.nextUrl.pathname.startsWith("/app") || request.nextUrl.pathname.startsWith("/soporte"))) {
     const entrar = request.nextUrl.clone();
     entrar.pathname = "/entrar";
     entrar.search = `?siguiente=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
@@ -33,5 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/entrar", "/invitacion/:path*"],
+  matcher: ["/app/:path*", "/soporte/:path*", "/soporte", "/entrar", "/invitacion/:path*"],
 };

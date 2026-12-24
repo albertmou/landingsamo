@@ -24,9 +24,14 @@ aprobadas. Crearlas en **WhatsApp Manager → Plantillas de mensajes**, idioma *
 estos nombres y variables **en este orden** (el código manda los parámetros así):
 
 **`recordatorio_cita`** (categoría Utilidad)
-> Hola {{1}}, te recordamos tu cita de {{2}} en {{3}} {{4}} a las {{5}}. Si necesitás cambiarla, respondé este mensaje.
+> Hola {{1}}, te recordamos tu cita de {{2}} en {{3}} {{4}} a las {{5}}. Para confirmarla o cambiarla, escribile al negocio al {{6}}.
 
-1 nombre del cliente · 2 servicio · 3 negocio · 4 «mañana» · 5 hora (ej. 9:00 a. m.)
+1 nombre del cliente · 2 servicio · 3 negocio · 4 «mañana» · 5 hora (ej. 9:00 a. m.) · 6 WhatsApp del negocio
+
+**Ojo con las respuestas:** los mensajes salen del número de Deep, así que si un cliente
+responde, la respuesta llega al WhatsApp de Deep y no al negocio. Por eso las plantillas mandan
+a escribirle al negocio. Conviene que el número de Deep tenga un mensaje de bienvenida o
+respuesta automática que diga lo mismo, y revisarlo cada día durante el piloto.
 
 **`aviso_pedido`** (categoría Utilidad)
 > Nuevo pedido en {{1}}: {{2}}, por ₡{{3}}. Abrí Deep → Pedidos para aceptarlo.

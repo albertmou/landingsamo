@@ -3,6 +3,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(31);
+-- Prueba aislada de otros datos: dentro de la transacción (que se deshace al final) no hay otros negocios.
+delete from public.negocios;
 
 -- Personas de prueba ------------------------------------------------------------
 -- Ana es dueña de la Soda A, Beto es dueño de la Pulpería B, Caro será empleada de A.
