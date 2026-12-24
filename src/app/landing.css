@@ -226,3 +226,31 @@ form.hoja{background:var(--superficie);color:var(--texto);border-radius:var(--r3
 .placa .junto{position:absolute;right:-14px;top:-14px;width:150px;height:94px;border-radius:18px;box-shadow:0 10px 30px rgb(6 33 42/.28)}
 @media(max-width:1000px){.probar ul{grid-template-columns:1fr 1fr}.compas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.probar ul{gap:28px 16px}.probar .simbolo{height:120px}.compas{grid-template-columns:repeat(3,minmax(0,1fr))}.placa .junto{right:0;width:112px;height:70px}}
+
+/* App con sesión */
+.app{background:var(--fondo);min-height:100svh;padding-bottom:72px}
+.app-cabeza{display:flex;align-items:center;gap:16px;padding:18px 0}
+.app-cabeza .marca{color:inherit;margin-right:auto}.app-cabeza .palabra{height:40px;width:auto}
+.app-negocio{font-weight:700}
+.app-elegir select{min-height:44px;border:2px solid var(--control);border-radius:12px;padding:6px 12px;background:var(--papel);color:var(--texto);font-weight:700}
+.app-salir svg,.app-enlace svg{width:18px;height:18px}
+.app-cuerpo{display:grid;gap:24px;max-width:860px;margin-top:12px}
+.app-titulo h1{font-size:clamp(34px,5vw,52px)}
+.app-titulo p{margin-top:8px;color:var(--texto-2)}
+.tarjeta{background:var(--superficie);border-radius:var(--r3);padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:inset 0 0 0 2px var(--linea)}
+.tarjeta h1{font-size:clamp(30px,4vw,44px)}
+.tarjeta h2{font-size:clamp(24px,3vw,32px)}
+.tarjeta h3{font-family:var(--font-display),sans-serif;font-size:21px;font-weight:700;margin-top:8px}
+.tarjeta a:not(.btn){color:var(--detalle);text-decoration:underline;text-underline-offset:3px}
+form.app-formulario{padding:0;background:none}
+.app-lista{display:grid}
+.app-lista li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:2px solid var(--linea)}
+.app-lista li:last-child{border-bottom:0}
+.app-dato{display:block;font-size:15px;color:var(--texto-2)}
+.app-quitar{color:var(--accion-texto)}
+.app-enlace{margin-top:16px;padding:18px;border-radius:16px;background:var(--hueco);display:grid;gap:12px}
+.app-url{font-family:ui-monospace,monospace;font-size:14px;word-break:break-all}
+.app-proximos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.app-proximos li{display:grid;gap:4px;padding:14px;border-radius:14px;background:var(--hueco)}
+.app-proximos svg{width:22px;height:22px;color:var(--detalle)}
+.app-entrar{max-width:560px}
