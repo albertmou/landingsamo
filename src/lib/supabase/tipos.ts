@@ -283,6 +283,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"respaldos": {
+                  Row: {
+                    "creado_en": string,"datos": NonNullable<Json>,"filas": number,"id": string,"motivo": string,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"datos": NonNullable<Json>,"filas": number,"id"?: string,"motivo": string,"negocio_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"datos"?: NonNullable<Json>,"filas"?: number,"id"?: string,"motivo"?: string,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "respaldos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"servicios": {
                   Row: {
                     "activo": boolean,"id": string,"minutos": number,"negocio_id": string,"nombre": string,"precio": number
@@ -329,11 +349,26 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "aceptar_invitacion":
+            "_guardar_respaldo":
+{ Args: { "p_motivo": string,"p_negocio": string }; Returns: string
+                           },
+"_respaldo":
+{ Args: { "p_negocio": string }; Returns: Json
+                           },
+"_restaurar":
+{ Args: { "p_datos": Json,"p_negocio": string }; Returns: number
+                           },
+"_tablas_respaldo":
+{ Args: Record<PropertyKey, never>; Returns: (string)[]
+                           },
+"aceptar_invitacion":
 { Args: { "p_token": string }; Returns: string
                            },
 "anotar":
 { Args: { "accion": string,"detalle"?: Json,"n": string }; Returns: undefined
+                           },
+"array_reverse":
+{ Args: { "a": unknown }; Returns: unknown
                            },
 "avanzar_pedido":
 { Args: { "p_id": string }; Returns: string
@@ -355,14 +390,25 @@ isOneToOne: false
               "id": string,"lineas": Json,"total": number
             }[]
                            },
+"dar_cupon":
+{ Args: { "p_cliente": string,"p_descuento": number,"p_dias"?: number,"p_motivo": string }; Returns: {
+              "codigo": string,"descuento": number,"vence": string
+            }[]
+                           },
 "es_dueno":
 { Args: { "n": string }; Returns: boolean
                            },
 "es_miembro":
 { Args: { "n": string }; Returns: boolean
                            },
+"exportar_respaldo":
+{ Args: { "p_negocio": string }; Returns: Json
+                           },
 "guardar_horario":
 { Args: { "p_filas": Json,"p_negocio": string }; Returns: undefined
+                           },
+"guardar_respaldo":
+{ Args: { "p_negocio": string }; Returns: string
                            },
 "registrar_factura":
 { Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
@@ -372,6 +418,20 @@ isOneToOne: false
                            },
 "reservar_cita_publica":
 { Args: { "p_acepta": boolean,"p_fecha": string,"p_hora": string,"p_nombre": string,"p_notas"?: string,"p_servicio": string,"p_slug": string,"p_telefono": string }; Returns: string
+                           },
+"respaldos_diarios":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"restaurar_guardado":
+{ Args: { "p_respaldo": string }; Returns: number
+                           },
+"restaurar_respaldo":
+{ Args: { "p_datos": Json,"p_negocio": string }; Returns: number
+                           },
+"usar_cupon":
+{ Args: { "p_codigo": string,"p_negocio": string }; Returns: {
+              "cliente": string,"descuento": number,"motivo": string
+            }[]
                            },
 "ver_agenda":
 { Args: { "p_dias"?: number,"p_slug": string }; Returns: {

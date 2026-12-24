@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const secciones = [
-  { href: "/app", nombre: "Inicio" },
+  { href: "/app", nombre: "Panel" },
   { href: "/app/agenda", nombre: "Agenda" },
   { href: "/app/pedidos", nombre: "Pedidos" },
   { href: "/app/catalogo", nombre: "Catálogo" },

@@ -21,7 +21,10 @@ igual.
   clientes) y las reservas sin cuenta (`reservar_cita_publica`). Una regla de la base de datos
   impide que dos citas activas se crucen. Marcar una cita como cumplida anota la venta y la visita
   del cliente; el estado no se puede cambiar a mano.
-- `supabase/tests/`: 99 pruebas que se hacen pasar por dueños, empleados y visitantes y
+- `supabase/migrations/..._panel_respaldos.sql`: cupones (`dar_cupon`, `usar_cupon`) y respaldos:
+  descargar, guardar, restaurar todo o nada (con una copia previa para deshacer) y un respaldo
+  diario por negocio, que guarda los últimos 14.
+- `supabase/tests/`: 119 pruebas que se hacen pasar por dueños, empleados y visitantes y
   comprueban qué puede ver y cambiar cada uno, incluidos los archivos.
 - `supabase/templates/codigo.html`: el correo con el código de 6 dígitos para entrar.
 - `src/lib/supabase/tipos.ts`: tipos generados desde la base de datos (`npm run db:tipos`).
@@ -65,8 +68,20 @@ Los correos con el código llegan al buzón de prueba en http://127.0.0.1:54324.
    `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase → Project Settings → API Keys) y volver a
    desplegar.
 
-La clave secreta (`service_role`) no se usa en la app y no debe ir nunca en una variable que
-empiece con `NEXT_PUBLIC_`.
+7. Agregar también estas variables, solo del servidor:
+   - `SUPABASE_SECRET_KEY`: la clave secreta (Project Settings → API Keys). La usan únicamente las
+     tareas programadas y los avisos de pasarelas, nunca una página.
+   - `CRON_SECRET`: un texto al azar largo. Vercel lo manda en cada tarea programada de
+     `vercel.json` (respaldo diario y recordatorios) y la ruta rechaza cualquier llamada sin él.
+   - `ANTHROPIC_API_KEY`: para leer facturas con IA.
+   - `NEXT_PUBLIC_WHATSAPP_SOPORTE`: el WhatsApp de soporte de Deep (8 dígitos), que aparece en
+     la página de ayuda.
+
+La clave secreta nunca debe ir en una variable que empiece con `NEXT_PUBLIC_`.
+
+Además del respaldo diario dentro de la base (página Respaldos de cada negocio), el plan Pro de
+Supabase guarda copias del proyecto completo durante 7 días. Una vez por trimestre conviene
+probar a restaurar un respaldo en un negocio de prueba.
 
 ## Reglas de permisos
 

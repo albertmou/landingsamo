@@ -403,3 +403,20 @@ form.app-formulario{padding:0;background:none}
 .hoja .app-check input{width:22px;height:22px;min-height:0;padding:0;flex:none;border-radius:4px}
 .app-citas>li{grid-template-columns:104px 1fr}
 .app-cita-hora strong{white-space:nowrap}
+
+/* App: semana 5 */
+.app-titulo nav.botones svg,.app-tarea svg{width:18px;height:18px}
+.app-pasos ol{display:grid;gap:10px;list-style:none;padding:0;margin:8px 0 0}
+.app-pasos li{display:flex;gap:10px;align-items:flex-start}
+.app-pasos li svg{width:22px;height:22px;flex:none;color:var(--control)}
+.app-pasos li[data-hecho] svg{color:var(--bien)}
+.app-pasos li[data-hecho] span{text-decoration:line-through;color:var(--texto-2)}
+.app-tarea{align-items:center;flex-wrap:wrap}
+.app-tarea>span{display:grid;gap:2px;min-width:0;flex:1 1 240px}
+.app-dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.app-buscar [role=status]{flex-basis:100%;margin:6px 0 0}
+.app-buscar{flex-wrap:wrap}
+.app-pregunta{border-top:2px solid var(--linea);padding:12px 0}
+.app-pregunta:first-of-type{border-top:0}
+.app-pregunta summary{font-weight:700;cursor:pointer;min-height:32px}
+.app-pregunta p{margin:8px 0 0;color:var(--texto-2)}
