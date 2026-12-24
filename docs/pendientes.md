@@ -29,8 +29,8 @@ todavía no está conectada». No se rompe nada al unir.
 
 ## 2. Producción: Supabase y Vercel (1 a 2 horas) · guía: `docs/supabase.md`
 
-1. Crear el proyecto en supabase.com: **plan Pro** (incluye respaldos y verificación en dos
-   pasos), región EE. UU. este.
+1. Crear el proyecto en supabase.com: **plan Pro** (incluye copias diarias del proyecto completo),
+   región EE. UU. este.
 2. Aplicar las migraciones: `npx supabase link` y `npx supabase db push`.
 3. **Authentication**:
    - Site URL y Redirect URLs con el dominio.

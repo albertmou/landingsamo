@@ -76,3 +76,5 @@ negocio tiene la suya, generada a partir de su nombre.
 
 Las cuentas por negocio, el equipo y las invitaciones usan Supabase. Cómo correrlo en local y
 conectarlo en producción: `docs/supabase.md`.
+
+**Para arrancar el piloto:** ver [`docs/pendientes.md`](docs/pendientes.md) (cuentas, variables y trámites pendientes).
