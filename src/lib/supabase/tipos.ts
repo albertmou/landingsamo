@@ -245,14 +245,14 @@ isOneToOne: false
                   ]
                 },"pedidos": {
                   Row: {
-                    "acepta": boolean,"creado_en": string,"estado": string,"fecha": string,"hora": string,"id": string,"lineas": NonNullable<Json>,"negocio_id": string,"nombre": string,"notas": string,"telefono": string | null,"total": number
+                    "acepta": boolean,"consumo": Json | null,"creado_en": string,"estado": string,"fecha": string,"hora": string,"id": string,"lineas": NonNullable<Json>,"negocio_id": string,"nombre": string,"notas": string,"telefono": string | null,"total": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "acepta"?: boolean,"creado_en"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"lineas": NonNullable<Json>,"negocio_id": string,"nombre": string,"notas"?: string,"telefono"?: string | null,"total": number
+                    "acepta"?: boolean,"consumo"?: Json | null,"creado_en"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"lineas": NonNullable<Json>,"negocio_id": string,"nombre": string,"notas"?: string,"telefono"?: string | null,"total": number
                   }
                   Update: {
-                    "acepta"?: boolean,"creado_en"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"lineas"?: NonNullable<Json>,"negocio_id"?: string,"nombre"?: string,"notas"?: string,"telefono"?: string | null,"total"?: number
+                    "acepta"?: boolean,"consumo"?: Json | null,"creado_en"?: string,"estado"?: string,"fecha"?: string,"hora"?: string,"id"?: string,"lineas"?: NonNullable<Json>,"negocio_id"?: string,"nombre"?: string,"notas"?: string,"telefono"?: string | null,"total"?: number
                   }
                   Relationships: [
                     {
@@ -335,8 +335,19 @@ isOneToOne: false
 "anotar":
 { Args: { "accion": string,"detalle"?: Json,"n": string }; Returns: undefined
                            },
+"avanzar_pedido":
+{ Args: { "p_id": string }; Returns: string
+                           },
+"cancelar_pedido":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "crear_negocio":
 { Args: { "p_nombre": string,"p_telefono"?: string,"p_tipo": Database["public"]['Enums']["tipo_negocio"] }; Returns: string
+                           },
+"crear_pedido_publico":
+{ Args: { "p_acepta": boolean,"p_lineas": Json,"p_nombre": string,"p_notas": string,"p_slug": string,"p_telefono": string }; Returns: {
+              "id": string,"lineas": Json,"total": number
+            }[]
                            },
 "es_dueno":
 { Args: { "n": string }; Returns: boolean
@@ -346,6 +357,11 @@ isOneToOne: false
                            },
 "registrar_factura":
 { Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
+                           },
+"ver_catalogo":
+{ Args: { "p_slug": string }; Returns: {
+              "abierto": boolean,"articulos": Json,"negocio": string,"telefono": string,"tipo": Database["public"]['Enums']["tipo_negocio"]
+            }[]
                            },
 "ver_invitacion":
 { Args: { "p_token": string }; Returns: {

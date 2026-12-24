@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import {
@@ -11,6 +11,7 @@ import {
   revisarNegocio,
   type Errores,
 } from "@/lib/cuentas/cuentas";
+import { origen } from "@/lib/cuentas/origen";
 import { contexto } from "@/lib/cuentas/sesion";
 import { COOKIE_NEGOCIO } from "@/lib/supabase/config";
 
@@ -20,13 +21,6 @@ const UN_ANO = 60 * 60 * 24 * 365;
 
 async function abrirNegocio(id: string) {
   (await cookies()).set(COOKIE_NEGOCIO, id, { path: "/", httpOnly: true, sameSite: "lax", secure: true, maxAge: UN_ANO });
-}
-
-async function origen() {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
-  return `${proto}://${host}`;
 }
 
 export async function crearNegocio(_: Estado, formulario: FormData): Promise<Estado> {
