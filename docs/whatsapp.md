@@ -10,6 +10,7 @@ desde el WhatsApp del negocio (botón «Enviar por WhatsApp»).
 | --- | --- | --- |
 | Recordatorio de cita | El día antes, a las 9 a. m. (tarea diaria `/api/cron/recordatorios`) | `recordatorio_cita` |
 | Aviso de pedido nuevo al dueño | Al instante, cuando entra un pedido por el catálogo | `aviso_pedido` |
+| Aviso de cobro al dueño | Cada día que la membresía está atrasada (siempre, no se desactiva) | `aviso_cobro` |
 | Campaña de marketing | Cuando el dueño toca «Enviar por WhatsApp automático» (o el día programado, a las 9 a. m.) | `promocion` |
 
 Cada mensaje entra a la tabla `mensajes` una sola vez (no se repite aunque la tarea corra dos
@@ -36,6 +37,11 @@ estos nombres y variables **en este orden** (el código manda los parámetros as
 > Hola {{1}}, un mensaje de {{2}}: {{3}}
 
 1 nombre del cliente · 2 negocio · 3 el mensaje de la campaña, ya con su cupón
+
+**`aviso_cobro`** (categoría Utilidad)
+> Deep: la membresía de {{1}} está pendiente (₡{{2}}). Pagá antes del {{3}} para seguir usando todo. Abrí Deep → Membresía.
+
+1 negocio · 2 monto · 3 fecha límite (o «hoy»)
 
 Meta revisa las plantillas de Marketing con más cuidado y cobra más por cada mensaje de esa
 categoría. Si rechaza `promocion` por ser muy abierta, se puede proponer un texto más fijo y

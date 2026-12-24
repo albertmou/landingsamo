@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Send } from "lucide-react";
 import Confirmar from "@/app/components/app/Confirmar";
-import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
-import { contexto } from "@/lib/cuentas/sesion";
+import MarcoApp, { NoIncluido, Pendiente } from "@/app/components/app/MarcoApp";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { ESTADOS_MENSAJE, PUBLICOS, resultadosCampana, type Publico } from "@/lib/negocio/marketing";
 import { colones, fechaLarga } from "@/lib/motores/fechas";
 import { supabaseConfigurado } from "@/lib/supabase/config";
@@ -20,6 +20,7 @@ export default async function CampanaPage({ params }: { params: Promise<{ id: st
   const { supabase, user, negocios, actual } = await contexto();
   if (!user) redirect(`/entrar?siguiente=/app/marketing/${id}`);
   if (!actual) redirect("/app");
+  if (!incluye(actual, "marketing")) return <MarcoApp negocios={negocios} actual={actual}><NoIncluido modulo="el marketing" /></MarcoApp>;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { data: k } = await supabase.from("campanas").select("*").eq("negocio_id", actual.id).eq("id", id).maybeSingle();
   if (!k) notFound();

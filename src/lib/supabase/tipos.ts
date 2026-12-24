@@ -309,6 +309,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"pagos": {
+                  Row: {
+                    "comprobante_electronico": string | null,"creado_en": string,"estado": string,"evento_id": string | null,"id": string,"metodo": string,"monto": number,"negocio_id": string,"nota": string | null,"periodo_hasta": string | null,"plan_id": string,"referencia": string,"reportado_por": string | null,"revisado_en": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "comprobante_electronico"?: string | null,"creado_en"?: string,"estado"?: string,"evento_id"?: string | null,"id"?: string,"metodo": string,"monto": number,"negocio_id": string,"nota"?: string | null,"periodo_hasta"?: string | null,"plan_id": string,"referencia": string,"reportado_por"?: string | null,"revisado_en"?: string | null
+                  }
+                  Update: {
+                    "comprobante_electronico"?: string | null,"creado_en"?: string,"estado"?: string,"evento_id"?: string | null,"id"?: string,"metodo"?: string,"monto"?: number,"negocio_id"?: string,"nota"?: string | null,"periodo_hasta"?: string | null,"plan_id"?: string,"referencia"?: string,"reportado_por"?: string | null,"revisado_en"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pagos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pagos_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "planes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"pedidos": {
                   Row: {
                     "acepta": boolean,"consumo": Json | null,"creado_en": string,"estado": string,"fecha": string,"hora": string,"id": string,"lineas": NonNullable<Json>,"negocio_id": string,"nombre": string,"notas": string,"telefono": string | null,"total": number
@@ -328,6 +354,20 @@ isOneToOne: false
       referencedRelation: "negocios"
       referencedColumns: ["id"]
     }
+                  ]
+                },"planes": {
+                  Row: {
+                    "activo": boolean,"descripcion": string,"id": string,"modulos": (string)[],"nombre": string,"orden": number,"precio": number,"usuarios": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"descripcion"?: string,"id": string,"modulos": (string)[],"nombre": string,"orden"?: number,"precio": number,"usuarios": number
+                  }
+                  Update: {
+                    "activo"?: boolean,"descripcion"?: string,"id"?: string,"modulos"?: (string)[],"nombre"?: string,"orden"?: number,"precio"?: number,"usuarios"?: number
+                  }
+                  Relationships: [
+                    
                   ]
                 },"productos": {
                   Row: {
@@ -389,6 +429,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"suscripciones": {
+                  Row: {
+                    "actualizada": string,"atrasada_desde": string | null,"borrar_desde": string | null,"cancelada_en": string | null,"metodo": string,"negocio_id": string,"plan_id": string,"proveedor_id": string | null,"proximo_cobro": string | null,"solo_lectura_desde": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizada"?: string,"atrasada_desde"?: string | null,"borrar_desde"?: string | null,"cancelada_en"?: string | null,"metodo"?: string,"negocio_id": string,"plan_id"?: string,"proveedor_id"?: string | null,"proximo_cobro"?: string | null,"solo_lectura_desde"?: string | null
+                  }
+                  Update: {
+                    "actualizada"?: string,"atrasada_desde"?: string | null,"borrar_desde"?: string | null,"cancelada_en"?: string | null,"metodo"?: string,"negocio_id"?: string,"plan_id"?: string,"proveedor_id"?: string | null,"proximo_cobro"?: string | null,"solo_lectura_desde"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "suscripciones_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: true
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "suscripciones_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "planes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"visitas": {
                   Row: {
                     "cliente_id": string,"detalle": string,"fecha": string,"id": string,"monto": number,"negocio_id": string,"ref": string
@@ -415,8 +481,14 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "_guardar_respaldo":
+            "_aprobar_pago":
+{ Args: { "p_pago": string }; Returns: undefined
+                           },
+"_guardar_respaldo":
 { Args: { "p_motivo": string,"p_negocio": string }; Returns: string
+                           },
+"_rechazar_pago":
+{ Args: { "p_nota": string,"p_pago": string }; Returns: undefined
                            },
 "_respaldo":
 { Args: { "p_negocio": string }; Returns: Json
@@ -442,11 +514,17 @@ isOneToOne: false
 "cambiar_estado_cita":
 { Args: { "p_estado": string,"p_id": string }; Returns: undefined
                            },
+"cancelar_membresia":
+{ Args: { "p_negocio": string }; Returns: undefined
+                           },
 "cancelar_pedido":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "canjear_premio":
 { Args: { "p_cliente": string }; Returns: undefined
+                           },
+"ciclo_membresias":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "crear_negocio":
 { Args: { "p_nombre": string,"p_telefono"?: string,"p_tipo": Database["public"]['Enums']["tipo_negocio"] }; Returns: string
@@ -466,6 +544,9 @@ isOneToOne: false
               "cliente_id": string,"codigo": string,"vence": string
             }[]
                            },
+"elegir_plan":
+{ Args: { "p_negocio": string,"p_plan": string }; Returns: undefined
+                           },
 "encolar_campana":
 { Args: { "p_campana": string }; Returns: number
                            },
@@ -484,8 +565,17 @@ isOneToOne: false
 "guardar_respaldo":
 { Args: { "p_negocio": string }; Returns: string
                            },
+"negocio_escribible":
+{ Args: { "n": string }; Returns: boolean
+                           },
+"pago_de_pasarela":
+{ Args: { "p_aprobado": boolean,"p_evento": string,"p_monto": number,"p_negocio": string,"p_referencia": string }; Returns: string
+                           },
 "registrar_factura":
 { Args: { "p_archivo": string,"p_datos": Json,"p_en_caja": boolean,"p_lineas": Json,"p_negocio": string,"p_origen": string }; Returns: string
+                           },
+"reportar_pago":
+{ Args: { "p_negocio": string,"p_referencia": string }; Returns: string
                            },
 "reprogramar_cita":
 { Args: { "p_fecha": string,"p_hora": string,"p_id": string }; Returns: undefined

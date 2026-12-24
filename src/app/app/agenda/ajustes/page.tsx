@@ -3,9 +3,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { ArrowLeft } from "lucide-react";
-import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
+import MarcoApp, { NoIncluido, Pendiente } from "@/app/components/app/MarcoApp";
 import { origen } from "@/lib/cuentas/origen";
-import { contexto } from "@/lib/cuentas/sesion";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { supabaseConfigurado } from "@/lib/supabase/config";
 import Compartir from "../../catalogo/Compartir";
 import HorarioForm from "./HorarioForm";
@@ -19,6 +19,7 @@ export default async function AjustesAgenda() {
   const { supabase, user, negocios, actual } = await contexto();
   if (!user) redirect("/entrar?siguiente=/app/agenda/ajustes");
   if (!actual) redirect("/app");
+  if (!incluye(actual, "agenda")) return <MarcoApp negocios={negocios} actual={actual}><NoIncluido modulo="la agenda" /></MarcoApp>;
 
   const [{ data: servicios }, { data: horarios }] = await Promise.all([
     supabase.from("servicios").select("id, nombre, minutos, precio, activo").eq("negocio_id", actual.id).order("nombre"),

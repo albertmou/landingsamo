@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, Settings } from "lucide-react";
-import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
-import { contexto } from "@/lib/cuentas/sesion";
+import MarcoApp, { NoIncluido, Pendiente } from "@/app/components/app/MarcoApp";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { ahoraCR, diaCorto, duracion, ESTADOS_CITA, etiquetaDia, horarioDesdeFilas, mensajeRecordatorio, type EstadoCitaDB } from "@/lib/negocio/agenda";
 import { colones, hora12, sumarDias } from "@/lib/motores/fechas";
 import { supabaseConfigurado } from "@/lib/supabase/config";
@@ -18,6 +18,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
   const { supabase, user, negocios, actual } = await contexto();
   if (!user) redirect("/entrar?siguiente=/app/agenda");
   if (!actual) redirect("/app");
+  if (!incluye(actual, "agenda")) return <MarcoApp negocios={negocios} actual={actual}><NoIncluido modulo="la agenda" /></MarcoApp>;
 
   const ahora = ahoraCR();
   const hoy = ahora.fecha;

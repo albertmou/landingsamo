@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
-import { contexto } from "@/lib/cuentas/sesion";
+import MarcoApp, { NoIncluido, Pendiente } from "@/app/components/app/MarcoApp";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { colones } from "@/lib/motores/fechas";
 import { hoyCR } from "@/lib/negocio/caja";
 import { supabaseConfigurado } from "@/lib/supabase/config";
@@ -18,6 +18,7 @@ export default async function InventarioPage() {
   const { supabase, user, negocios, actual } = await contexto();
   if (!user) redirect("/entrar?siguiente=/app/inventario");
   if (!actual) redirect("/app");
+  if (!incluye(actual, "inventario")) return <MarcoApp negocios={negocios} actual={actual}><NoIncluido modulo="el inventario" /></MarcoApp>;
 
   const [{ data: productos }, { data: facturas }] = await Promise.all([
     supabase.from("productos").select("id, nombre, unidad, existencias, minimo, ultimo_costo, proveedor, actualizado").eq("negocio_id", actual.id).order("nombre"),

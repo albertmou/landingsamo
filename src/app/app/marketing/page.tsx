@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
-import { contexto } from "@/lib/cuentas/sesion";
+import MarcoApp, { NoIncluido, Pendiente } from "@/app/components/app/MarcoApp";
+import { contexto, incluye } from "@/lib/cuentas/sesion";
 import { ahoraCR, clientesConFicha } from "@/lib/negocio/agenda";
 import { destinatarios, ESTADOS_MENSAJE, PUBLICOS, resultadosCampana, TIPOS_MENSAJE, type Publico } from "@/lib/negocio/marketing";
 import { colones, fechaLarga } from "@/lib/motores/fechas";
@@ -17,6 +17,7 @@ export default async function MarketingPage() {
   const { supabase, user, negocios, actual } = await contexto();
   if (!user) redirect("/entrar?siguiente=/app/marketing");
   if (!actual) redirect("/app");
+  if (!incluye(actual, "marketing")) return <MarcoApp negocios={negocios} actual={actual}><NoIncluido modulo="el marketing" /></MarcoApp>;
   if (actual.rol !== "dueno") return <MarcoApp negocios={negocios} actual={actual}><p className="app-nota">El marketing lo maneja la persona dueña del negocio.</p></MarcoApp>;
 
   const hoy = ahoraCR().fecha;
