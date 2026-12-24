@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { enviarSinReiniciar } from "@/app/components/app/enviar";
 import { TIPOS_NEGOCIO } from "@/lib/cuentas/cuentas";
 import { crearNegocio, type Estado } from "./acciones";
 
@@ -21,7 +22,7 @@ export default function CrearNegocio() {
     <section className="tarjeta" aria-labelledby="crear-titulo">
       <h1 id="crear-titulo">Creá tu negocio</h1>
       <p className="lead">Con esto arrancás. Después podés invitar a tu equipo y cargar tus productos.</p>
-      <form action={accion} className="hoja app-formulario" noValidate>
+      <form onSubmit={enviarSinReiniciar(accion)} className="hoja app-formulario" noValidate>
         <div>
           <label htmlFor="n-nombre">Nombre del negocio</label>
           <input id="n-nombre" name="nombre" required autoComplete="organization" {...marcar("nombre")} />

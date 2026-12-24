@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarCheck, Package, ShoppingBag, Wallet } from "lucide-react";
+import { CalendarCheck, Package, ShoppingBag, Users, Wallet } from "lucide-react";
 import MarcoApp, { Pendiente } from "@/app/components/app/MarcoApp";
 import { ROLES, TIPOS_NEGOCIO } from "@/lib/cuentas/cuentas";
 import { contexto } from "@/lib/cuentas/sesion";
@@ -13,11 +13,12 @@ import QuitarMiembro from "./QuitarMiembro";
 const fecha = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-const proximos = [
-  { icon: Wallet, nombre: "Caja", demo: "/demos/caja" },
-  { icon: Package, nombre: "Inventario y facturas", demo: "/demos/inventario" },
-  { icon: ShoppingBag, nombre: "Catálogo y pedidos", demo: "/demos/menu" },
-  { icon: CalendarCheck, nombre: "Citas", demo: "/demos/citas" },
+const accesos = [
+  { icon: CalendarCheck, nombre: "Agenda", texto: "Citas de hoy y recordatorios", href: "/app/agenda" },
+  { icon: ShoppingBag, nombre: "Pedidos", texto: "Lo que piden por el link o el QR", href: "/app/pedidos" },
+  { icon: Users, nombre: "Clientes", texto: "Quién vuelve y quién se aleja", href: "/app/clientes" },
+  { icon: Wallet, nombre: "Caja", texto: "Ventas y gastos del mes", href: "/app/caja" },
+  { icon: Package, nombre: "Inventario", texto: "Facturas y existencias", href: "/app/inventario" },
 ];
 
 export default async function AppPage() {
@@ -116,15 +117,14 @@ export default async function AppPage() {
         )}
       </section>
 
-      <section className="tarjeta" aria-labelledby="sigue-titulo">
-        <h2 id="sigue-titulo">Lo que viene</h2>
-        <p>Estas herramientas se activan en tu cuenta en las próximas semanas. Mientras tanto, podés probarlas en las demos.</p>
+      <section className="tarjeta" aria-labelledby="accesos-titulo">
+        <h2 id="accesos-titulo">Ir a</h2>
         <ul className="app-proximos">
-          {proximos.map(({ icon: Icon, nombre, demo }) => (
+          {accesos.map(({ icon: Icon, nombre, texto, href }) => (
             <li key={nombre}>
               <Icon aria-hidden="true" />
-              <span>{nombre}</span>
-              <Link href={demo}>Ver la demo</Link>
+              <Link href={href}><strong>{nombre}</strong></Link>
+              <span className="app-dato">{texto}</span>
             </li>
           ))}
         </ul>

@@ -1,11 +1,17 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { enviarSinReiniciar } from "@/app/components/app/enviar";
 import { EXPENSE_CATEGORIES } from "@/app/demos/caja/insights";
 import { anotarMovimiento, type EstadoForm } from "../negocio-acciones";
 
 export default function FormMovimiento({ hoy }: { hoy: string }) {
-  const [estado, accion, enviando] = useActionState<EstadoForm, FormData>(anotarMovimiento, {});
+  const [clave, setClave] = useState(0);
+  const [estado, accion, enviando] = useActionState<EstadoForm, FormData>(async (previo, datos) => {
+    const r = await anotarMovimiento(previo, datos);
+    if (r.ok) setClave((k) => k + 1);
+    return r;
+  }, {});
   const [tipo, setTipo] = useState<"venta" | "gasto">("venta");
   const formulario = useRef<HTMLFormElement>(null);
   const concepto = useRef<HTMLInputElement>(null);
@@ -27,7 +33,7 @@ export default function FormMovimiento({ hoy }: { hoy: string }) {
   });
 
   return (
-    <form ref={formulario} action={accion} className="hoja app-formulario" noValidate>
+    <form ref={formulario} onSubmit={enviarSinReiniciar(accion)} className="hoja app-formulario" noValidate key={clave}>
       <fieldset className="app-tipo">
         <legend>¿Qué querés anotar?</legend>
         {(["venta", "gasto"] as const).map((t) => (
