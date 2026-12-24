@@ -1,0 +1,70 @@
+# Base de datos y cuentas (Supabase)
+
+La app con sesión (`/app`, `/entrar`, `/invitacion/...`) usa Supabase: Postgres con seguridad
+por fila, cuentas con código por correo y, más adelante, archivos. Sin las variables de
+entorno, esas páginas muestran "La app todavía no está conectada" y el resto del sitio sigue
+igual.
+
+## Qué hay en el repositorio
+
+- `supabase/migrations/`: el esquema completo. `..._cuentas.sql` (negocios, miembros,
+  invitaciones, bitácora) y `..._modulos.sql` (productos, facturas, caja, catálogo, pedidos,
+  clientes, citas). Toda tabla lleva `negocio_id` y seguridad por fila.
+- `supabase/tests/seguridad.test.sql`: 31 pruebas que se hacen pasar por dueños, empleados y
+  visitantes y comprueban qué puede ver y cambiar cada uno.
+- `supabase/templates/codigo.html`: el correo con el código de 6 dígitos para entrar.
+- `src/lib/supabase/tipos.ts`: tipos generados desde la base de datos (`npm run db:tipos`).
+
+## Desarrollo local
+
+Necesita Docker.
+
+```bash
+npx supabase start -x realtime,storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
+npx supabase db reset      # aplica las migraciones desde cero
+npm run test:db            # pruebas de seguridad
+```
+
+Crear `.env.local` con lo que imprime `supabase start`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY>
+```
+
+Los correos con el código llegan al buzón de prueba en http://127.0.0.1:54324.
+
+## Producción (una vez)
+
+1. Crear el proyecto en [supabase.com](https://supabase.com), plan Pro, región de EE. UU. este.
+2. Aplicar las migraciones:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <id-del-proyecto>
+   npx supabase db push
+   ```
+3. En **Authentication → URL Configuration**: Site URL con el dominio de Deep y, en
+   Redirect URLs, `https://<dominio>/**`.
+4. En **Authentication → Email Templates**, en "Magic Link" y "Confirm signup": asunto
+   "Tu código para entrar a Deep" y el contenido de `supabase/templates/codigo.html`.
+5. En **Authentication → SMTP Settings**: conectar un servicio de correo propio (por ejemplo
+   Resend). El correo que trae Supabase envía muy pocos mensajes por hora y no alcanza para
+   el piloto.
+6. En Vercel → Settings → Environment Variables, agregar `NEXT_PUBLIC_SUPABASE_URL` y
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase → Project Settings → API Keys) y volver a
+   desplegar.
+
+La clave secreta (`service_role`) no se usa en la app y no debe ir nunca en una variable que
+empiece con `NEXT_PUBLIC_`.
+
+## Reglas de permisos
+
+| Quién | Puede |
+| --- | --- |
+| Dueño | Todo en su negocio: datos, equipo, invitaciones, bitácora, borrar registros |
+| Empleado | Leer y anotar en los módulos; en la caja ve solo lo que él anotó; no borra ni invita |
+| Persona sin sesión | Solo ver una invitación con su enlace |
+| Otro negocio | Nada |
+
+Además, nadie puede cambiar el estado de la membresía desde la app (lo cambia Deep con los
+cobros), un dueño no puede quitarse a sí mismo y cada cuenta puede tener hasta 3 negocios.
