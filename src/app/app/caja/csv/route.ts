@@ -1,9 +1,11 @@
 import { contexto } from "@/lib/cuentas/sesion";
+import { supabaseConfigurado } from "@/lib/supabase/config";
 import { csvCaja, filasACaja, mesValido, rangoConAnterior } from "@/lib/negocio/caja";
 
 // CSV del mes para el contador. La seguridad por fila decide qué filas salen:
 // el dueño exporta todo; un empleado, solo lo que anotó.
 export async function GET(request: Request) {
+  if (!supabaseConfigurado) return new Response("La app todavía no está conectada.", { status: 503 });
   const { supabase, user, actual } = await contexto();
   if (!user || !actual) return new Response("Necesitás iniciar sesión.", { status: 401 });
   const mes = mesValido(new URL(request.url).searchParams.get("mes"));
