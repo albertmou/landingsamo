@@ -43,6 +43,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"campana_envios": {
+                  Row: {
+                    "campana_id": string,"cliente_id": string,"cupon": string | null,"enviado_en": string | null,"id": string,"mensaje": string,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "campana_id": string,"cliente_id": string,"cupon"?: string | null,"enviado_en"?: string | null,"id"?: string,"mensaje": string,"negocio_id": string
+                  }
+                  Update: {
+                    "campana_id"?: string,"cliente_id"?: string,"cupon"?: string | null,"enviado_en"?: string | null,"id"?: string,"mensaje"?: string,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "campana_envios_campana_id_negocio_id_fkey"
+      columns: ["campana_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "campanas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "campana_envios_cliente_id_negocio_id_fkey"
+      columns: ["cliente_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "clientes"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"campanas": {
+                  Row: {
+                    "automatica": boolean,"creada_en": string,"creada_por": string | null,"descuento": number | null,"dias": number | null,"enviar_en": string,"id": string,"negocio_id": string,"nombre": string,"publico": string,"texto": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "automatica"?: boolean,"creada_en"?: string,"creada_por"?: string | null,"descuento"?: number | null,"dias"?: number | null,"enviar_en"?: string,"id"?: string,"negocio_id": string,"nombre": string,"publico": string,"texto": string
+                  }
+                  Update: {
+                    "automatica"?: boolean,"creada_en"?: string,"creada_por"?: string | null,"descuento"?: number | null,"dias"?: number | null,"enviar_en"?: string,"id"?: string,"negocio_id"?: string,"nombre"?: string,"publico"?: string,"texto"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "campanas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"citas": {
                   Row: {
                     "acepta": boolean,"creado_en": string,"creado_por": string | null,"estado": string,"fecha": string,"fin": string | null,"hora": string,"id": string,"inicio": string | null,"minutos": number,"negocio_id": string,"nombre": string,"notas": string,"precio": number,"recordada": boolean,"servicio_id": string | null,"telefono": string
@@ -189,6 +235,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"mensajes": {
+                  Row: {
+                    "creado_en": string,"enviado_en": string | null,"enviar_en": string,"error": string | null,"estado": string,"id": string,"intentos": number,"negocio_id": string,"parametros": NonNullable<Json>,"plantilla": string,"proveedor_id": string | null,"ref": string,"telefono": string,"texto": string,"tipo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"enviado_en"?: string | null,"enviar_en"?: string,"error"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id": string,"parametros"?: NonNullable<Json>,"plantilla": string,"proveedor_id"?: string | null,"ref": string,"telefono": string,"texto": string,"tipo": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"enviado_en"?: string | null,"enviar_en"?: string,"error"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id"?: string,"parametros"?: NonNullable<Json>,"plantilla"?: string,"proveedor_id"?: string | null,"ref"?: string,"telefono"?: string,"texto"?: string,"tipo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mensajes_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"miembros": {
                   Row: {
                     "correo": string | null,"creado_en": string,"negocio_id": string,"nombre": string | null,"rol": Database["public"]['Enums']["rol_miembro"],"usuario_id": string
@@ -231,14 +297,14 @@ isOneToOne: false
                   ]
                 },"negocios": {
                   Row: {
-                    "creado_en": string,"estado": Database["public"]['Enums']["estado_membresia"],"id": string,"nombre": string,"piloto_hasta": string | null,"slug": string,"telefono": string | null,"tipo": Database["public"]['Enums']["tipo_negocio"]
+                    "avisos": NonNullable<Json>,"creado_en": string,"estado": Database["public"]['Enums']["estado_membresia"],"id": string,"nombre": string,"piloto_hasta": string | null,"slug": string,"telefono": string | null,"tipo": Database["public"]['Enums']["tipo_negocio"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_membresia"],"id"?: string,"nombre": string,"piloto_hasta"?: string | null,"slug": string,"telefono"?: string | null,"tipo": Database["public"]['Enums']["tipo_negocio"]
+                    "avisos"?: NonNullable<Json>,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_membresia"],"id"?: string,"nombre": string,"piloto_hasta"?: string | null,"slug": string,"telefono"?: string | null,"tipo": Database["public"]['Enums']["tipo_negocio"]
                   }
                   Update: {
-                    "creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_membresia"],"id"?: string,"nombre"?: string,"piloto_hasta"?: string | null,"slug"?: string,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_negocio"]
+                    "avisos"?: NonNullable<Json>,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_membresia"],"id"?: string,"nombre"?: string,"piloto_hasta"?: string | null,"slug"?: string,"telefono"?: string | null,"tipo"?: Database["public"]['Enums']["tipo_negocio"]
                   }
                   Relationships: [
                     
@@ -394,6 +460,14 @@ isOneToOne: false
 { Args: { "p_cliente": string,"p_descuento": number,"p_dias"?: number,"p_motivo": string }; Returns: {
               "codigo": string,"descuento": number,"vence": string
             }[]
+                           },
+"dar_cupones":
+{ Args: { "p_clientes": (string)[],"p_descuento": number,"p_dias": number,"p_motivo": string }; Returns: {
+              "cliente_id": string,"codigo": string,"vence": string
+            }[]
+                           },
+"encolar_campana":
+{ Args: { "p_campana": string }; Returns: number
                            },
 "es_dueno":
 { Args: { "n": string }; Returns: boolean

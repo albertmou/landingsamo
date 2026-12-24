@@ -5,7 +5,7 @@ import { crearCliente } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/tipos";
 
 type Negocio = Database["public"]["Tables"]["negocios"]["Row"];
-export type MiNegocio = Pick<Negocio, "id" | "nombre" | "tipo" | "telefono" | "estado" | "piloto_hasta" | "slug"> & {
+export type MiNegocio = Pick<Negocio, "id" | "nombre" | "tipo" | "telefono" | "estado" | "piloto_hasta" | "slug" | "avisos"> & {
   rol: Database["public"]["Enums"]["rol_miembro"];
 };
 
@@ -19,7 +19,7 @@ export async function contexto() {
 
   const { data } = await supabase
     .from("miembros")
-    .select("rol, negocios (id, nombre, tipo, telefono, estado, piloto_hasta, slug)")
+    .select("rol, negocios (id, nombre, tipo, telefono, estado, piloto_hasta, slug, avisos)")
     .eq("usuario_id", user.id)
     .order("creado_en");
   const negocios: MiNegocio[] = (data ?? []).flatMap((m) => (m.negocios ? [{ ...m.negocios, rol: m.rol }] : []));

@@ -35,7 +35,7 @@ export default function MarcoApp({
           </form>
         )}
       </header>
-      {actual && <NavApp />}
+      {actual && <NavApp dueno={actual.rol === "dueno"} />}
       <main className="ancho app-cuerpo">{children}</main>
     </div>
   );
